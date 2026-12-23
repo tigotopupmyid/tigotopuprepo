@@ -1,47 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- HOME -->
+ 
+
+    <!-- HOME -->
   <url>
-    <loc>https://tigohost.my.id/site/index.html</loc>
+    <loc>https://tigotopup.my.id/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
+
   <!-- KATALOG & TOP UP -->
   <url>
-    <loc>https://tigohost.my.id/site/halaman_menu_coin.html</loc>
+    <loc>https://tigotopup.my.id/halaman_menu_coin.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/topup_coin.html</loc>
+    <loc>https://tigotopup.my.id/topup_coin.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/Halaman_game.html</loc>
+    <loc>https://tigotopup.my.id/Halaman_game.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/Halaman_mobile.html</loc>
+    <loc>https://tigotopup.my.id/Halaman_mobile.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/dating_apps.html</loc>
+    <loc>https://tigotopup.my.id/dating_apps.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/voucher.html</loc>
+    <loc>https://tigotopup.my.id/voucher.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -49,31 +52,31 @@
 
   <!-- BONUS & INFORMASI -->
   <url>
-    <loc>https://tigohost.my.id/site/Bonus_html.html</loc>
+    <loc>https://tigotopup.my.id/Bonus_html.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/pengertian_bonus.html</loc>
+    <loc>https://tigotopup.my.id/pengertian_bonus.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/FAQ.HTML</loc>
+    <loc>https://tigotopup.my.id/FAQ.HTML</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/Pusat_Bantuan.html</loc>
+    <loc>https://tigotopup.my.id/Pusat_Bantuan.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/Syarat&amp;Ketentuan_topup.html</loc>
+    <loc>https://tigotopup.my.id/Syarat&amp;Ketentuan_topup.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
@@ -81,49 +84,49 @@
 
   <!-- AKUN & RIWAYAT (OPSIONAL / PERTIMBANGKAN NOINDEX) -->
   <url>
-    <loc>https://tigohost.my.id/site/login_topup.html</loc>
+    <loc>https://tigotopup.my.id/login_topup.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/register_topup.html</loc>
+    <loc>https://tigotopup.my.id/register_topup.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/profil_saya.html</loc>
+    <loc>https://tigotopup.my.id/profil_saya.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/Data&amp;Verifikasi.html</loc>
+    <loc>https://tigotopup.my.id/Data&amp;Verifikasi.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/keamanan_akun.html</loc>
+    <loc>https://tigotopup.my.id/keamanan_akun.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/notifikasi.html</loc>
+    <loc>https://tigotopup.my.id/notifikasi.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/riwayat_bonus.html</loc>
+    <loc>https://tigotopup.my.id/riwayat_bonus.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tigohost.my.id/site/status-users.html</loc>
+    <loc>https://tigotopup.my.id/status-users.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

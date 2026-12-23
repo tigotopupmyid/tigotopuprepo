@@ -1,11 +1,11 @@
 User-agent: *
 Allow: /
 
-Disallow: /site/ADMIN_TOPUP/
-Disallow: /site/assets/
-Disallow: /site/profil_saya.html
-Disallow: /site/keamanan_akun.html
-Disallow: /site/riwayat_bonus.html
-Disallow: /site/status-users.html
+Disallow: /ADMIN_TOPUP/
+Disallow: /assets/
+Disallow: /profil_saya.html
+Disallow: /keamanan_akun.html
+Disallow: /riwayat_bonus.html
+Disallow: /status-users.html
 
-Sitemap: https://tigohost.my.id/sitemap.xml
+Sitemap: https://tigotopup.my.id/sitemap.xml
