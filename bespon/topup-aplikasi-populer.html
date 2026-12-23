@@ -1272,7 +1272,7 @@
         const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
         const hargaAwal = Number(item.hargaAwal ?? 0);
         const hasPromo = hargaAwal > 0 && hargaSampul > 0 && hargaSampul < hargaAwal;
-        const targetUrl = `../halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
+        const targetUrl = `../../halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
 
         return `
           <a class="app-card" href="${targetUrl}" title="Top up ${escapeHtml(nama)}">
