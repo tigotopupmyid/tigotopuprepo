@@ -1,0 +1,167 @@
+<button id="buatDummy">Buat 50 Data Dummy</button>
+
+<script type="module">
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+push,
+set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+apiKey:"AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+authDomain:"users-96dc5.firebaseapp.com",
+databaseURL:"https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const dataEwallet = [
+{
+    logoBank: "https://logo.clearbit.com/dana.id",
+    Bank: "DANA",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/ovo.id",
+    Bank: "OVO",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/gopay.co.id",
+    Bank: "GoPay",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/shopeepay.co.id",
+    Bank: "ShopeePay",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/linkaja.id",
+    Bank: "LinkAja",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/astrapay.com",
+    Bank: "AstraPay",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/isaku.co.id",
+    Bank: "i.saku",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/sakuku.com",
+    Bank: "Sakuku",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/motionpay.id",
+    Bank: "MotionPay",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/maximindonesia.co.id",
+    Bank: "Maxim Wallet",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/paytren.com",
+    Bank: "Paytren",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/spinjam.com",
+    Bank: "SPinjam",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/aladinbank.id",
+    Bank: "Aladin Wallet",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/blu.id",
+    Bank: "blu by BCA Digital",
+    Provider: "E-Wallet"
+},
+{
+    logoBank: "https://logo.clearbit.com/doku.com",
+    Bank: "DOKU",
+    Provider: "E-Wallet"
+}
+];
+// ==============================
+// Upload ke Firebase
+// Node : BANK-Brimo
+// ==============================
+
+// ==============================
+// Upload E-Wallet ke Firebase
+// Node : BANK-Brimo
+// ==============================
+
+const btn = document.getElementById("buatDummy");
+
+btn.addEventListener("click", async () => {
+
+    btn.disabled = true;
+    btn.textContent = "Sedang Upload...";
+
+    try {
+
+        const bankRef = ref(db, "BANK-Brimo");
+
+        for (const item of dataEwallet) {
+
+            const newRef = push(bankRef);
+
+            await set(newRef, {
+                logoBank: item.logoBank,
+                Bank: item.Bank,
+                Provider: item.Provider
+            });
+
+        }
+
+        alert(`✅ Berhasil menambahkan ${dataEwallet.length} E-Wallet ke BANK-Brimo`);
+
+    } catch (err) {
+
+        console.error(err);
+        alert("❌ Gagal upload : " + err.message);
+
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Buat 15 Data Dummy";
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Profil Saya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    background:#f5f6fb;
+    min-height:100vh;
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+img{
+    -webkit-user-drag:none;
+}
+
+input,textarea,select{
+    user-select:text;
+    -webkit-user-select:text;
+}
+
+/* HEADER */
+
+.cover{
+    position:relative;
+    width:100%;
+    height:230px;
+    background:#5c27fe;
+    overflow:hidden;
+}
+
+.cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-box{
+    position:relative;
+    margin-top:-70px;
+    text-align:center;
+}
+
+.profile-box img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    border:5px solid #fff;
+    object-fit:cover;
+    background:#fff;
+}
+
+.card{
+    width:95%;
+    max-width:700px;
+    margin:20px auto;
+    background:#fff;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.name{
+    text-align:center;
+    margin-top:15px;
+}
+
+.name h2{
+    color:#222;
+    font-size:25px;
+    overflow-wrap:anywhere;
+}
+
+.name p{
+    color:#777;
+    margin-top:5px;
+}
+
+.info{
+    margin-top:25px;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid #eee;
+    gap:12px;
+}
+
+.item:last-child{
+    border-bottom:none;
+}
+
+.item .label{
+    color:#777;
+    font-size:14px;
+}
+
+.item .value{
+    color:#222;
+    font-weight:600;
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+.menu{
+    margin-top:20px;
+}
+
+.menu a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-decoration:none;
+    color:#222;
+    padding:18px 0;
+    border-bottom:1px solid #eee;
+}
+
+.menu a:last-child{
+    border-bottom:none;
+}
+
+.logout{
+    width:100%;
+    border:none;
+    background:#ff3b30;
+    color:#fff;
+    padding:16px;
+    border-radius:15px;
+    margin-top:25px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.loading{
+    text-align:center;
+    padding:80px 20px;
+    color:#777;
+}
+
+/* SALDO UTAMA */
+
+.saldo-card{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 18px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#0c85ff,#2563eb);
+    color:#fff;
+    box-shadow:0 12px 30px rgba(12,133,255,.25);
+    margin-top:12px;
+    gap:10px;
+}
+
+.saldo-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    position:relative;
+    z-index:1;
+    min-width:0;
+}
+
+.saldo-icon{
+    flex-shrink:0;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:rgba(255,255,255,.18);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.saldo-label{
+    font-size:13px;
+    opacity:.85;
+    font-weight:500;
+}
+
+.saldo-value{
+    margin-top:3px;
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:.3px;
+    overflow-wrap:anywhere;
+}
+
+.saldo-badge{
+    position:relative;
+    z-index:1;
+    flex-shrink:0;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.18);
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.saldo-card::after{
+    content:"";
+    position:absolute;
+    left:-30px;
+    bottom:-30px;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+}
+
+/* BONUS SALDO */
+
+.bonus-card{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:16px 18px;
+    border-radius:18px;
+    margin-top:12px;
+    color:#fff;
+    background:linear-gradient(135deg,#7138ed,#a855f7);
+    box-shadow:0 12px 30px rgba(124,58,237,.20);
+}
+
+.bonus-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+    position:relative;
+    z-index:1;
+}
+
+.bonus-icon{
+    flex-shrink:0;
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:rgba(255,255,255,.18);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.bonus-label{
+    font-size:13px;
+    font-weight:500;
+    opacity:.9;
+}
+
+.bonus-value{
+    margin-top:3px;
+    font-size:18px;
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
+
+.bonus-info{
+    position:relative;
+    z-index:1;
+    flex-shrink:0;
+    font-size:11px;
+    font-weight:600;
+    padding:6px 10px;
+    border-radius:20px;
+    background:rgba(255,255,255,.18);
+    cursor:pointer;
+}
+
+.bonus-description{
+    margin-top:9px;
+    font-size:11px;
+    color:#777;
+    line-height:1.6;
+}
+
+/* POPUP LOGOUT */
+
+.confirm-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+    z-index:999999;
+    backdrop-filter:blur(4px);
+}
+
+.confirm-popup.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.confirm-box{
+    width:320px;
+    max-width:90%;
+    background:#fff;
+    border-radius:22px;
+    padding:24px;
+    text-align:center;
+    animation:pop .25s;
+}
+
+@keyframes pop{
+    from{transform:scale(.85);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.confirm-icon{
+    width:64px;
+    height:64px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:#ffe8e8;
+    color:#ef4444;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+}
+
+.confirm-box h3{
+    font-size:20px;
+    font-weight:700;
+}
+
+.confirm-box p{
+    margin:10px 0 24px;
+    font-size:14px;
+    color:#666;
+    line-height:1.5;
+}
+
+.confirm-btns{
+    display:flex;
+    gap:10px;
+}
+
+.confirm-btns button{
+    flex:1;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+#cancelConfirm{
+    background:#ececec;
+    color:#444;
+}
+
+#yesConfirm{
+    background:#ef4444;
+    color:#fff;
+}
+
+/* BANNER MINI 327 */
+
+#bannermin327Container{
+    padding:12px;
+}
+
+#bannermin327List{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.bannermin327-card{
+    display:block;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid #0c85ff;
+    transition:.25s;
+    text-decoration:none;
+}
+
+.bannermin327-card:hover{
+    transform:translateY(-2px);
+}
+
+.bannermin327-image{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:12px;
+}
+
+.bannermin327-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+
+.bannermin327-footer{
+    padding:10px 14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    color:#777;
+    background:#1ea7ff;
+}
+
+.bannermin327-go{
+    font-weight:700;
+    color:#fff;
+}
+
+.bannermin327-update{
+    color:#fff;
+    font-size:12px;
+    font-weight:500;
+}
+
+.bannermin327-loading{
+    height:145px;
+    margin-bottom:14px;
+    border-radius:20px;
+    background:linear-gradient(90deg,#eee,#fafafa,#eee);
+    background-size:300% 100%;
+    animation:bannermin327Load 1s linear infinite;
+}
+
+@keyframes bannermin327Load{
+    0%{background-position:100% 0}
+    100%{background-position:-100% 0}
+}
+
+@media(max-width:600px){
+    .cover{height:180px}
+    .profile-box img{width:110px;height:110px}
+    .name h2{font-size:22px}
+    .card{padding:20px}
+    .bonus-value,.saldo-value{font-size:16px}
+}
+
+.info .label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.info .label i{
+    width:16px;
+    color:#bb0493;
+    font-size:13px;
+    text-align:center;
+}
+
+.menu a span:first-child{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    font-weight:500;
+}
+
+.menu a span:first-child i{
+    width:22px;
+    text-align:center;
+    color:#bb0493;
+    font-size:16px;
+}
+
+.menu a > i{
+    font-size:12px;
+    color:#aaa;
+}
+
+#notifBadge{
+    position:absolute;
+    right:25px;
+    top:10px;
+    background:#ef4444;
+    color:#fff;
+    font-size:10px;
+    padding:2px 6px;
+    border-radius:10px;
+    display:none;
+    min-width:16px;
+    text-align:center;
+}
+
+.logout{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="content">
+    <div class="loading">Memuat data profil...</div>
+</div>
+
+<!-- BANNER MINI -->
+
+<div id="bannermin327Container">
+    <div id="bannermin327Loading">
+        <div class="bannermin327-loading"></div>
+        <div class="bannermin327-loading"></div>
+        <div class="bannermin327-loading"></div>
+    </div>
+    <div id="bannermin327List"></div>
+</div>
+
+<!-- POPUP LOGOUT -->
+
+<div id="confirmPopup" class="confirm-popup">
+    <div class="confirm-box">
+        <div class="confirm-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+
+        <h3>Keluar Akun</h3>
+        <p>Apakah kamu yakin ingin keluar dari akun?</p>
+
+        <div class="confirm-btns">
+            <button id="cancelConfirm">Batal</button>
+            <button id="yesConfirm">Keluar</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update,
+    set,
+    push,
+    onValue,
+    runTransaction
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* =========================
+   FIREBASE
+========================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    authDomain: "users-96dc5.firebaseapp.com",
+    databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+/* =========================
+   IDENTITAS LOGIN
+========================= */
+
+const usersid = localStorage.getItem("usersid");
+
+const content = document.getElementById("content");
+
+if(!usersid){
+    location.href = "login_topup.html";
+    throw new Error("Pengguna belum login.");
+}
+
+
+/* =========================
+   FORMAT RUPIAH
+========================= */
+
+function formatRupiah(angka){
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+}
+
+
+/* =========================
+   WAKTU SERVER FIREBASE
+========================= */
+
+let serverTimeOffset = 0;
+
+async function loadServerTime(){
+
+    try{
+
+        const snap = await get(
+            ref(db,".info/serverTimeOffset")
+        );
+
+        if(snap.exists()){
+            serverTimeOffset = Number(snap.val()) || 0;
+        }
+
+    }catch(error){
+        console.error("Gagal membaca waktu server:",error);
+    }
+
+}
+
+function getServerTime(){
+    return Date.now() + serverTimeOffset;
+}
+
+
+/* =========================
+   SISTEM BONUS
+========================= */
+
+const BONUS_PER_INTERVAL = 300;
+const BONUS_INTERVAL = 3000;
+const BONUS_CYCLE = 60 * 60 * 1000;
+const BONUS_PER_HOUR = 360000;
+
+/* BATAS MAKSIMAL BONUS SEUMUR PROGRAM */
+const BONUS_MAX_TOTAL = 10000000;
+
+let bonusTimer = null;
+let bonusProcessing = false;
+let currentUser = null;
+let lastKnownCycleStart = 0;
+
+
+/* =========================
+   PROSES BONUS + RIWAYAT
+========================= */
+
+async function processBonus(){
+
+    if(bonusProcessing || !usersid) return;
+
+    bonusProcessing = true;
+
+    try{
+
+        const now = getServerTime();
+
+        const userRef = ref(
+            db,
+            `users_topup/${usersid}`
+        );
+
+        const result = await runTransaction(
+            userRef,
+            (userData)=>{
+
+                if(!userData) return userData;
+
+                const data = {...userData};
+
+                let cycleStart = Number(
+                    data.bonusCycleStartAt || 0
+                );
+
+                if(!cycleStart || !Number.isFinite(cycleStart)){
+                    cycleStart = now;
+                }
+
+                /*
+                 * TOTAL BONUS YANG SUDAH PERNAH DIPEROLEH.
+                 *
+                 * Untuk akun lama yang belum mempunyai
+                 * bonusTotalDiterima, bonusSaldo yang
+                 * sedang berjalan ikut dihitung.
+                 */
+
+                let totalBonus = Number(
+                    data.bonusTotalDiterima ??
+                    data.bonusSaldo ??
+                    0
+                );
+
+                if(!Number.isFinite(totalBonus) || totalBonus < 0){
+                    totalBonus = 0;
+                }
+
+                totalBonus = Math.min(
+                    totalBonus,
+                    BONUS_MAX_TOTAL
+                );
+
+                let oldBonusSaldo = Number(
+                    data.bonusSaldo || 0
+                );
+
+                if(!Number.isFinite(oldBonusSaldo) || oldBonusSaldo < 0){
+                    oldBonusSaldo = 0;
+                }
+
+                oldBonusSaldo = Math.min(
+                    oldBonusSaldo,
+                    totalBonus
+                );
+
+                const elapsed = Math.max(
+                    0,
+                    now - cycleStart
+                );
+
+                const completedCycles = Math.floor(
+                    elapsed / BONUS_CYCLE
+                );
+
+                let payout = 0;
+
+                /*
+                 * PEMINDAHAN BONUS SETIAP 1 JAM.
+                 *
+                 * Bonus yang sudah terkumpul dipindahkan
+                 * ke saldo utama.
+                 */
+
+                if(completedCycles > 0){
+
+                    const totalCycleEarning =
+                        completedCycles * BONUS_PER_HOUR;
+
+                    /*
+                     * Bonus yang sudah berada di bonusSaldo
+                     * sebelumnya sudah masuk ke totalBonus.
+                     *
+                     * Karena itu hanya kekurangan bonus
+                     * siklus yang ditambahkan ke total.
+                     */
+
+                    const newCycleEarning = Math.max(
+                        0,
+                        totalCycleEarning - oldBonusSaldo
+                    );
+
+                    const remainingLimit = Math.max(
+                        0,
+                        BONUS_MAX_TOTAL - totalBonus
+                    );
+
+                    const allowedNewEarning = Math.min(
+                        newCycleEarning,
+                        remainingLimit
+                    );
+
+                    totalBonus += allowedNewEarning;
+
+                    /*
+                     * Payout mencakup bonus lama yang
+                     * masih tersimpan dan tambahan yang
+                     * diizinkan oleh batas maksimal.
+                     */
+
+                    payout = Math.min(
+                        totalCycleEarning,
+                        oldBonusSaldo + allowedNewEarning
+                    );
+
+                    if(payout > 0){
+
+                        data.saldo =
+                            Number(data.saldo || 0) + payout;
+
+                        data.bonusLastPayoutAt = now;
+                        data.bonusLastPayoutAmount = payout;
+                        data.bonusLastPayoutCycles = completedCycles;
+
+                    }
+
+                    cycleStart += completedCycles * BONUS_CYCLE;
+
+                    /*
+                     * BonusSaldo lama sudah dipindahkan.
+                     */
+
+                    oldBonusSaldo = 0;
+
+                }
+
+                /*
+                 * HITUNG BONUS BERJALAN.
+                 */
+
+                const remainingTime = Math.max(
+                    0,
+                    now - cycleStart
+                );
+
+                const completedIntervals = Math.floor(
+                    remainingTime / BONUS_INTERVAL
+                );
+
+                const earnedThisCycle =
+                    completedIntervals * BONUS_PER_INTERVAL;
+
+                /*
+                 * Total bonus selain bonusSaldo saat ini.
+                 *
+                 * Ini penting agar penghitung tidak
+                 * menghitung bonus yang sama dua kali.
+                 */
+
+                const bonusBeforeCurrentCycle = Math.max(
+                    0,
+                    totalBonus - oldBonusSaldo
+                );
+
+                const availableLimit = Math.max(
+                    0,
+                    BONUS_MAX_TOTAL - bonusBeforeCurrentCycle
+                );
+
+                /*
+                 * Bonus berjalan tidak boleh melewati
+                 * batas maksimal Rp10.000.000.
+                 *
+                 * Jika sisa batas hanya Rp100,
+                 * bonus terakhir hanya Rp100.
+                 */
+
+                const newBonusSaldo = Math.min(
+                    earnedThisCycle,
+                    availableLimit
+                );
+
+                const addedBonus = Math.max(
+                    0,
+                    newBonusSaldo - oldBonusSaldo
+                );
+
+                totalBonus =
+                    bonusBeforeCurrentCycle + newBonusSaldo;
+
+                data.bonusSaldo = newBonusSaldo;
+                data.bonusTotalDiterima = totalBonus;
+                data.bonusCycleStartAt = cycleStart;
+
+                /*
+                 * STATUS BONUS.
+                 */
+
+                data.bonusBatasTercapai =
+                    totalBonus >= BONUS_MAX_TOTAL;
+
+                /*
+                 * SIMPAN WAKTU DAN JUMLAH BONUS TERBARU
+                 * UNTUK RIWAYAT.
+                 */
+
+                if(addedBonus > 0){
+
+                    data.bonusLastIntervalAt =
+                        cycleStart +
+                        (completedIntervals * BONUS_INTERVAL);
+
+                    data.bonusLastIntervalAmount = addedBonus;
+
+                }
+
+                /*
+                 * JANGAN MENGUBAH SALDO NEGATIF
+                 * ATAU NILAI BONUS MELEBIHI BATAS.
+                 */
+
+                return data;
+
+            },
+            {
+                applyLocally:false
+            }
+        );
+
+        if(!result.committed || !result.snapshot.exists()){
+            return;
+        }
+
+        const updatedUser = result.snapshot.val();
+
+        const newCycleStart = Number(
+            updatedUser.bonusCycleStartAt || now
+        );
+
+
+        /* =========================
+           RIWAYAT BONUS MASUK
+        ========================= */
+
+        const latestIntervalAt = Number(
+            updatedUser.bonusLastIntervalAt || 0
+        );
+
+        const latestIntervalAmount = Number(
+            updatedUser.bonusLastIntervalAmount || 0
+        );
+
+        if(
+            latestIntervalAt > 0 &&
+            latestIntervalAmount > 0
+        ){
+
+            const historyId =
+                "bonus_masuk_" + latestIntervalAt;
+
+            const latestHistoryRef = ref(
+                db,
+                `History_Bonus/${usersid}/${historyId}`
+            );
+
+            const latestHistorySnap = await get(
+                latestHistoryRef
+            );
+
+            if(!latestHistorySnap.exists()){
+
+                await set(latestHistoryRef,{
+                    keterangan:"Bonus Saldo Masuk",
+                    jumlah:latestIntervalAmount,
+                    tipe:"bonus_masuk",
+                    waktu:latestIntervalAt
+                });
+
+            }
+
+        }
+
+
+        /* =========================
+           RIWAYAT PEMINDAHAN
+           BONUS KE SALDO UTAMA
+        ========================= */
+
+        const oldCycleStart = lastKnownCycleStart;
+
+        if(
+            oldCycleStart > 0 &&
+            newCycleStart > oldCycleStart
+        ){
+
+            const payoutAmount = Number(
+                updatedUser.bonusLastPayoutAmount || 0
+            );
+
+            const cyclesPassed = Math.round(
+                (newCycleStart - oldCycleStart) / BONUS_CYCLE
+            );
+
+            if(payoutAmount > 0){
+
+                const transferHistoryId =
+                    "bonus_transfer_" + newCycleStart;
+
+                const transferHistoryRef = ref(
+                    db,
+                    `History_Bonus/${usersid}/${transferHistoryId}`
+                );
+
+                const transferHistorySnap = await get(
+                    transferHistoryRef
+                );
+
+                if(!transferHistorySnap.exists()){
+
+                    await set(transferHistoryRef,{
+                        keterangan:"Bonus Dipindahkan ke Saldo Utama",
+                        jumlah:payoutAmount,
+                        tipe:"bonus_transfer",
+                        jumlahJam:cyclesPassed,
+                        waktu:now
+                    });
+
+                }
+
+            }
+
+        }
+
+        lastKnownCycleStart = newCycleStart;
+        currentUser = updatedUser;
+
+        updateSaldoDisplay(updatedUser);
+
+        /*
+         * JIKA TOTAL BONUS SUDAH 10 JUTA
+         * DAN TIDAK ADA BONUS TERSISA,
+         * HENTIKAN TIMER.
+         *
+         * Jika masih ada bonus yang menunggu
+         * pemindahan ke saldo utama, timer tetap
+         * berjalan sampai bonus tersebut dipindahkan.
+         */
+
+        const totalEarned = Number(
+            updatedUser.bonusTotalDiterima || 0
+        );
+
+        const pendingBonus = Number(
+            updatedUser.bonusSaldo || 0
+        );
+
+        if(
+            totalEarned >= BONUS_MAX_TOTAL &&
+            pendingBonus <= 0
+        ){
+
+            if(bonusTimer){
+                clearInterval(bonusTimer);
+                bonusTimer = null;
+            }
+
+        }
+
+    }catch(error){
+
+        console.error("Proses bonus gagal:",error);
+
+    }finally{
+
+        bonusProcessing = false;
+
+    }
+
+}
+
+
+/* =========================
+   TAMPILAN SALDO
+========================= */
+
+function updateSaldoDisplay(user){
+
+    const saldoElement =
+        document.getElementById("saldoValue");
+
+    const bonusElement =
+        document.getElementById("bonusSaldoValue");
+
+    const descriptionElement =
+        document.getElementById("bonusDescription");
+
+    if(saldoElement){
+
+        saldoElement.textContent =
+            formatRupiah(user.saldo);
+
+    }
+
+    if(bonusElement){
+
+        bonusElement.textContent =
+            formatRupiah(user.bonusSaldo);
+
+    }
+
+    if(descriptionElement){
+
+        const totalBonus = Number(
+            user.bonusTotalDiterima || 0
+        );
+
+        if(totalBonus >= BONUS_MAX_TOTAL){
+
+            descriptionElement.textContent =
+                "Batas maksimal bonus Rp10.000.000 telah tercapai. Bonus baru sudah dihentikan.";
+
+        }else{
+
+            descriptionElement.textContent =
+                "Bonus bertambah Rp300 setiap 3 detik. Setelah 1 jam, bonus dipindahkan ke Saldo Utama. Maksimal total bonus Rp10.000.000.";
+
+        }
+
+    }
+
+}
+
+
+/* =========================
+   JALANKAN SISTEM BONUS
+========================= */
+
+async function startBonusSystem(user){
+
+    currentUser = user;
+
+    lastKnownCycleStart = Number(
+        user.bonusCycleStartAt || 0
+    );
+
+    await loadServerTime();
+
+    /*
+     * LANGSUNG HITUNG SAAT PROFIL DIBUKA.
+     */
+
+    await processBonus();
+
+    /*
+     * HANYA JALANKAN TIMER JIKA BONUS
+     * BELUM SELESAI ATAU MASIH ADA
+     * BONUS YANG MENUNGGU PEMINDAHAN.
+     */
+
+    if(bonusTimer){
+        clearInterval(bonusTimer);
+        bonusTimer = null;
+    }
+
+    const latestTotal = Number(
+        currentUser?.bonusTotalDiterima || 0
+    );
+
+    const latestPending = Number(
+        currentUser?.bonusSaldo || 0
+    );
+
+    if(
+        latestTotal >= BONUS_MAX_TOTAL &&
+        latestPending <= 0
+    ){
+        return;
+    }
+
+    bonusTimer = setInterval(async()=>{
+
+        await processBonus();
+
+    },BONUS_INTERVAL);
+
+}
+
+
+/* =========================
+   BANNER MINI 327
+========================= */
+
+const bannermin327Wrap =
+    document.getElementById("bannermin327List");
+
+const bannermin327Loading =
+    document.getElementById("bannermin327Loading");
+
+onValue(
+    ref(db,"Bannermini33"),
+    (snapshot)=>{
+
+        bannermin327Loading.style.display = "none";
+        bannermin327Wrap.innerHTML = "";
+
+        if(!snapshot.exists()){
+
+            bannermin327Wrap.innerHTML = `
+                <div style="text-align:center;padding:30px;color:#888;">
+                    Belum ada banner.
+                </div>
+            `;
+
+            return;
+        }
+
+        const data = snapshot.val();
+
+        Object.keys(data).reverse().forEach(key=>{
+
+            const item = data[key] || {};
+
+            const a = document.createElement("a");
+
+            a.className = "bannermin327-card";
+            a.href = item["Link tujuan"] || "#";
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+
+            const image = document.createElement("div");
+            image.className = "bannermin327-image";
+
+            const img = document.createElement("img");
+            img.src = item.Bannermini || "";
+            img.loading = "lazy";
+            img.alt = "Banner";
+
+            image.appendChild(img);
+
+            const footer = document.createElement("div");
+            footer.className = "bannermin327-footer";
+
+            const updated = document.createElement("span");
+            updated.className = "bannermin327-update";
+            updated.textContent = item["Diperbaharui oleh"] || "";
+
+            const go = document.createElement("span");
+            go.className = "bannermin327-go";
+            go.textContent = "Buka →";
+
+            footer.appendChild(updated);
+            footer.appendChild(go);
+
+            a.appendChild(image);
+            a.appendChild(footer);
+
+            bannermin327Wrap.appendChild(a);
+
+        });
+
+    },
+    (error)=>{
+        console.error("Banner gagal dimuat:",error);
+        bannermin327Loading.style.display = "none";
+    }
+);
+
+
+/* =========================
+   MEMUAT PROFIL
+========================= */
+
+async function loadProfil(){
+
+    try{
+
+        const snap = await get(
+            ref(db,`users_topup/${usersid}`)
+        );
+
+        if(!snap.exists()){
+
+            localStorage.removeItem("usersid");
+            localStorage.removeItem("user_topup");
+
+            location.href = "login_topup.html";
+            return;
+        }
+
+        const user = snap.val();
+
+        currentUser = user;
+
+        localStorage.setItem(
+            "user_topup",
+            JSON.stringify(user)
+        );
+
+        const fotoSampul =
+            user.fotoSampul ||
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb";
+
+        const fotoProfil =
+            user.profil ||
+            "https://ui-avatars.com/api/?name=U";
+
+        content.innerHTML = `
+
+            <div class="cover">
+
+                <img
+                    src="${fotoSampul}"
+                    onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb'"
+                    alt="Sampul"
+                >
+
+            </div>
+
+            <div class="profile-box">
+
+                <img
+                    src="${fotoProfil}"
+                    onerror="this.src='https://ui-avatars.com/api/?name=U'"
+                    alt="Profil"
+                >
+
+            </div>
+
+            <div class="card">
+
+                <div class="name">
+
+                    <h2 id="profileEmail"></h2>
+
+                    <p>Akun Top Up Coin</p>
+
+                </div>
+
+                <div class="info">
+
+                    <div class="item">
+                        <div class="label">
+                            <i class="fa-solid fa-user"></i>
+                            User ID
+                        </div>
+                        <div class="value" id="profileUserId"></div>
+                    </div>
+
+                    <div class="item">
+                        <div class="label">
+                            <i class="fa-solid fa-envelope"></i>
+                            Email
+                        </div>
+                        <div class="value" id="profileEmailInfo"></div>
+                    </div>
+
+                    <div class="item">
+                        <div class="label">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            WhatsApp
+                        </div>
+                        <div class="value" id="profileWhatsapp"></div>
+                    </div>
+
+                    <!-- SALDO UTAMA -->
+
+                    <div class="saldo-card">
+
+                        <div class="saldo-left">
+
+                            <div class="saldo-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="saldo-label">
+                                    Saldo Utama
+                                </div>
+
+                                <div class="saldo-value" id="saldoValue">
+                                    ${formatRupiah(user.saldo)}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="saldo-badge"
+                            id="isiSaldoButton"
+                        >
+                            Tarik Saldo
+                        </div>
+
+                    </div>
+
+                    <!-- BONUS SALDO -->
+
+                    <div class="bonus-card">
+
+                        <div class="bonus-left">
+
+                            <div class="bonus-icon">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="bonus-label">
+                                    Bonus Saldo
+                                </div>
+
+                                <div class="bonus-value" id="bonusSaldoValue">
+                                    ${formatRupiah(user.bonusSaldo)}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="bonus-info"
+                             onclick="location.href='Bonus_html.html'">
+                            Riwayat Bonus ›
+                        </div>
+
+                    </div>
+
+                    <div class="bonus-description" id="bonusDescription">
+                        Bonus bertambah Rp300 setiap 3 detik.
+                        Setelah 1 jam, bonus akan dipindahkan ke Saldo Utama.
+                    </div>
+
+                    <div class="item">
+
+                        <div class="label">Bergabung</div>
+
+                        <div class="value" id="profileJoinDate"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- MENU -->
+
+                <div class="menu">
+
+                    <a href="edit_profil.html">
+                        <span>
+                            <i class="fa-solid fa-user-pen"></i>
+                            Edit Profil
+                        </span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+
+                    <a href="History_topup_saya.html">
+                        <span>
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            Riwayat Pesanan
+                        </span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+
+                    <a
+                        href="notifikasi.html"
+                        id="notifMenu"
+                        style="position:relative;"
+                    >
+                        <span>
+                            <i class="fa-solid fa-bell"></i>
+                            Notifikasi
+                        </span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                        <span id="notifBadge">0</span>
+                    </a>
+
+                </div>
+
+                <button
+                    class="logout"
+                    id="logoutBtn"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        `;
+
+        /*
+         * ISI TEKS DATA PENGGUNA.
+         */
+
+        document.getElementById("profileEmail").textContent =
+            user.email || "-";
+
+        document.getElementById("profileEmailInfo").textContent =
+            user.email || "-";
+
+        document.getElementById("profileUserId").textContent =
+            user.usersid || usersid;
+
+        document.getElementById("profileWhatsapp").textContent =
+            user.whatsapp || "-";
+
+        document.getElementById("profileJoinDate").textContent =
+            user.dibuatPada
+                ? new Date(user.dibuatPada).toLocaleDateString("id-ID")
+                : "-";
+
+
+        /*
+         * TOMBOL ISI SALDO.
+         */
+
+        document.getElementById("isiSaldoButton").onclick = ()=>{
+            location.href = "Bonus_html.html";
+        };
+
+
+        /*
+         * JALANKAN SISTEM BONUS.
+         */
+
+        await startBonusSystem(user);
+
+
+        /*
+         * NOTIFIKASI.
+         */
+
+        await loadNotifBadge();
+
+        const notifMenu =
+            document.getElementById("notifMenu");
+
+        if(notifMenu){
+
+            notifMenu.addEventListener("click",async()=>{
+
+                const uid = localStorage.getItem("usersid");
+
+                if(!uid) return;
+
+                try{
+
+                    const notificationSnap = await get(
+                        ref(db,`notifications/${uid}`)
+                    );
+
+                    if(!notificationSnap.exists()) return;
+
+                    const data = notificationSnap.val();
+
+                    const updates = {};
+
+                    for(const key in data){
+
+                        updates[`notifications/${uid}/${key}/read`] = true;
+
+                    }
+
+                    await update(ref(db),updates);
+
+                    const badge =
+                        document.getElementById("notifBadge");
+
+                    if(badge){
+                        badge.style.display = "none";
+                    }
+
+                }catch(error){
+
+                    console.error("Gagal memperbarui notifikasi:",error);
+
+                }
+
+            });
+
+        }
+
+
+        /*
+         * LOGOUT POPUP.
+         */
+
+        const popup =
+            document.getElementById("confirmPopup");
+
+        document.getElementById("logoutBtn").onclick = ()=>{
+            popup.classList.add("show");
+        };
+
+        document.getElementById("cancelConfirm").onclick = ()=>{
+            popup.classList.remove("show");
+        };
+
+        document.getElementById("yesConfirm").onclick = ()=>{
+
+            if(bonusTimer){
+                clearInterval(bonusTimer);
+                bonusTimer = null;
+            }
+
+            localStorage.removeItem("usersid");
+            localStorage.removeItem("user_topup");
+
+            location.href = "login_topup.html";
+
+        };
+
+        popup.onclick = (e)=>{
+
+            if(e.target === popup){
+                popup.classList.remove("show");
+            }
+
+        };
+
+    }catch(error){
+
+        console.error("Gagal memuat profil:",error);
+
+        content.innerHTML = `
+            <div class="loading">
+                Gagal memuat profil. Silakan muat ulang halaman.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   NOTIFIKASI BADGE
+========================= */
+
+async function loadNotifBadge(){
+
+    const badge =
+        document.getElementById("notifBadge");
+
+    if(!badge || !usersid) return;
+
+    try{
+
+        const snap = await get(
+            ref(db,`notifications/${usersid}`)
+        );
+
+        if(!snap.exists()){
+
+            badge.style.display = "none";
+            return;
+
+        }
+
+        const data = snap.val();
+
+        let count = 0;
+
+        Object.values(data).forEach(item=>{
+
+            if(
+                item.read === false ||
+                item.read === "false" ||
+                item.read == null
+            ){
+                count++;
+            }
+
+        });
+
+        if(count > 0){
+
+            badge.style.display = "inline-block";
+            badge.innerText = count;
+
+        }else{
+
+            badge.style.display = "none";
+
+        }
+
+    }catch(error){
+
+        console.error("Gagal memuat badge notifikasi:",error);
+
+    }
+
+}
+
+
+/* =========================
+   JALANKAN PROFIL
+========================= */
+
+loadProfil();
+
+
+/* =========================
+   PROTEKSI
+========================= */
+
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("cut",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+
+document.addEventListener("dragstart",e=>{
+    if(e.target.tagName === "IMG"){
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("keydown",e=>{
+
+    if(
+        (e.ctrlKey && ["s","u","c"].includes(e.key.toLowerCase())) ||
+        e.key === "F12"
+    ){
+        e.preventDefault();
+    }
+
+});
+
+let lastTouch = 0;
+
+document.addEventListener("touchend",e=>{
+
+    const now = Date.now();
+
+    if(now - lastTouch < 300){
+        e.preventDefault();
+    }
+
+    lastTouch = now;
+
+},{passive:false});
+
+document.addEventListener("gesturestart",e=>e.preventDefault());
+
+</script>
+
+</body>
+</html>

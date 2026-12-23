@@ -1,0 +1,2187 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#5c27fe">
+<title>Checkout Top Up Coin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+    --primary:#5c27fe;
+    --primary-dark:#4817df;
+    --primary-light:#f3efff;
+    --text:#242333;
+    --muted:#858397;
+    --border:#eeedf3;
+    --bg:#f5f6fa;
+    --green:#16a36a;
+    --red:#e34b59;
+    --shadow:0 5px 24px rgba(35,25,80,.055);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+img{
+    -webkit-user-drag:none;
+}
+
+input,textarea,select{
+    user-select:text;
+    -webkit-user-select:text;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+/* HEADER */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    width:100%;
+    padding:15px 18px;
+    background:linear-gradient(115deg,#5120ed,#7951ff);
+    color:#fff;
+    box-shadow:0 4px 18px rgba(76,35,220,.18);
+}
+
+.header-inner{
+    max-width:800px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.header-icon{
+    width:39px;
+    height:39px;
+    border-radius:13px;
+    background:rgba(255,255,255,.17);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+}
+
+.header-text{
+    flex:1;
+}
+
+.header-title{
+    font-size:17px;
+    font-weight:700;
+    line-height:1.4;
+}
+
+.header-subtitle{
+    font-size:10px;
+    color:rgba(255,255,255,.78);
+    margin-top:2px;
+}
+
+/* LAYOUT */
+
+.container{
+    width:100%;
+    max-width:800px;
+    margin:auto;
+    padding:15px 15px 35px;
+}
+
+.card{
+    background:#fff;
+    border-radius:17px;
+    padding:17px;
+    margin-bottom:13px;
+    border:1px solid rgba(235,233,245,.8);
+    box-shadow:var(--shadow);
+}
+
+.title{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:16px;
+    color:#29263a;
+}
+
+.title-icon{
+    width:29px;
+    height:29px;
+    border-radius:9px;
+    background:var(--primary-light);
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+}
+
+/* INFORMATION NOTICE */
+
+.notice-card{
+    position:relative;
+    overflow:hidden;
+    padding:15px;
+    border:1px solid #e5dcff;
+    background:linear-gradient(135deg,#faf8ff,#f2edff);
+}
+
+.notice-card:after{
+    content:"";
+    position:absolute;
+    width:115px;
+    height:115px;
+    right:-45px;
+    top:-55px;
+    border-radius:50%;
+    background:rgba(113,75,255,.08);
+}
+
+.notice-content{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+}
+
+.notice-icon{
+    flex-shrink:0;
+    width:37px;
+    height:37px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#e7ddff;
+    color:var(--primary);
+    font-size:15px;
+}
+
+.notice-heading{
+    font-size:12px;
+    font-weight:700;
+    color:#5127d4;
+    margin-bottom:4px;
+}
+
+.notice-description{
+    font-size:10px;
+    line-height:1.8;
+    color:#71688c;
+}
+
+/* PRODUCT */
+.product-info-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.product-info-row img {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    object-fit: contain !important;
+    border-radius: 9px;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+.product-info-text {
+    flex: 1 !important;
+    min-width: 0 !important;
+    text-align: left !important;
+}
+
+.product-info-text h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    text-align: left;
+}
+
+.product-info-text p {
+    font-size: 10px;
+    line-height: 1.45;
+    margin: 0;
+    text-align: left;
+}
+
+/* COIN */
+
+.coin-item{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.coin-item img{
+    width:55px;
+    height:55px;
+    border-radius:14px;
+    object-fit:cover;
+    background:#f5f3fa;
+}
+
+.coin-name{
+    font-size:13px;
+    font-weight:700;
+}
+
+.coin-price{
+    color:var(--primary);
+    font-size:15px;
+    font-weight:800;
+    margin-top:4px;
+}
+
+/* FORM */
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin-bottom:14px;
+}
+
+.form-group:last-child{
+    margin-bottom:0;
+}
+
+.form-label{
+    font-size:11px;
+    font-weight:600;
+    color:#5f5b70;
+}
+
+.form-input{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #e8e6ef;
+    background:#fff;
+    border-radius:11px;
+    outline:none;
+    font-size:12px;
+    color:var(--text);
+    transition:.2s;
+}
+
+.form-input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(92,39,254,.08);
+}
+
+.form-input[readonly]{
+    background:#f7f7fa;
+    color:#777487;
+}
+
+.form-input::placeholder{
+    color:#b1afbc;
+}
+
+/* PAYMENT SELECTOR */
+
+.payment-summary{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:13px;
+    border:1px solid #e7e2f7;
+    border-radius:13px;
+    background:#fbfaff;
+    text-align:left;
+    transition:.2s;
+}
+
+.payment-summary:active{
+    transform:scale(.99);
+}
+
+.payment-summary-left{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-width:0;
+}
+
+.payment-summary-icon{
+    width:38px;
+    height:38px;
+    flex-shrink:0;
+    border-radius:11px;
+    background:#eee8ff;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.payment-summary-name{
+    font-size:12px;
+    font-weight:700;
+    color:#383348;
+}
+
+.payment-summary-hint{
+    font-size:10px;
+    color:#9692a4;
+    margin-top:3px;
+}
+
+.payment-summary-arrow{
+    color:var(--primary);
+    font-size:14px;
+}
+
+.selected-payment{
+    display:none;
+    align-items:center;
+    gap:10px;
+    margin-top:12px;
+    padding:11px;
+    border-radius:11px;
+    background:#f5f1ff;
+    border:1px solid #e7ddff;
+}
+
+.selected-payment.show{
+    display:flex;
+}
+
+.selected-payment img{
+    width:35px;
+    height:35px;
+    object-fit:contain;
+}
+
+.selected-payment-name{
+    font-size:12px;
+    font-weight:700;
+}
+
+.selected-payment-status{
+    font-size:10px;
+    color:var(--green);
+    margin-top:3px;
+}
+
+/* PAYMENT BOTTOM SHEET */
+
+.payment-overlay{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+    background:rgba(18,13,36,.48);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+}
+
+.payment-overlay.show{
+    display:flex;
+    animation:fadeIn .2s ease;
+}
+
+.payment-sheet{
+    width:100%;
+    max-width:600px;
+    max-height:82vh;
+    background:#fff;
+    border-radius:23px 23px 0 0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    animation:sheetUp .28s ease;
+    padding-bottom:env(safe-area-inset-bottom);
+}
+
+.sheet-handle{
+    width:42px;
+    height:4px;
+    background:#dedce5;
+    border-radius:20px;
+    margin:10px auto 4px;
+    flex-shrink:0;
+}
+
+.sheet-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 18px;
+    border-bottom:1px solid var(--border);
+}
+
+.sheet-title{
+    font-size:15px;
+    font-weight:700;
+}
+
+.sheet-subtitle{
+    font-size:10px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+.sheet-close{
+    width:33px;
+    height:33px;
+    border:none;
+    border-radius:10px;
+    background:#f3f2f7;
+    color:#6d687c;
+    font-size:14px;
+}
+
+.payment-search-wrap{
+    padding:12px 17px 5px;
+}
+
+.payment-search{
+    width:100%;
+    padding:11px 13px;
+    border:1px solid #eae8f0;
+    border-radius:11px;
+    outline:none;
+    font-size:11px;
+    background:#fafafd;
+}
+
+.payment-list-scroll{
+    flex:1;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:10px 17px 20px;
+    min-height:100px;
+}
+
+.payment-group-label{
+    font-size:10px;
+    font-weight:700;
+    color:#9692a4;
+    margin:9px 0 10px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.pay{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px;
+    margin-bottom:9px;
+    border:1px solid #eceaf2;
+    border-radius:13px;
+    background:#fff;
+    text-align:left;
+    transition:.18s;
+}
+
+.pay.active{
+    border:1.5px solid var(--primary);
+    background:#f8f5ff;
+}
+
+.pay-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:0;
+}
+
+.pay-logo{
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    object-fit:contain;
+    border:1px solid #f0eef5;
+    border-radius:11px;
+    padding:4px;
+    background:#fff;
+}
+
+.pay-name{
+    font-size:12px;
+    font-weight:700;
+    color:#383348;
+}
+
+.pay-status{
+    font-size:10px;
+    margin-top:4px;
+    color:var(--green);
+}
+
+.pay-status.maintenance{
+    color:var(--red);
+}
+
+.pay-radio{
+    width:19px;
+    height:19px;
+    border:1.5px solid #d5d1df;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.pay.active .pay-radio{
+    border-color:var(--primary);
+}
+
+.pay.active .pay-radio:after{
+    content:"";
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--primary);
+}
+
+.sheet-footer{
+    padding:12px 17px;
+    border-top:1px solid var(--border);
+    background:#fff;
+}
+
+.sheet-select-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+}
+
+.sheet-select-btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+/* SUMMARY */
+
+.summary{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:13px;
+    font-size:11px;
+    color:#777487;
+}
+
+.summary strong{
+    color:#39364a;
+    font-weight:600;
+}
+
+.discount-value{
+    color:var(--red)!important;
+}
+
+.summary-divider{
+    border:none;
+    border-top:1px dashed #e7e4ee;
+    margin:15px 0;
+}
+
+.summary.total{
+    margin-bottom:0;
+    color:#29263a;
+    font-size:13px;
+    font-weight:700;
+}
+
+.total-price{
+    color:var(--primary);
+    font-size:20px;
+    font-weight:800;
+}
+
+/* BUTTON */
+
+.btn{
+    width:100%;
+    border:none;
+    background:linear-gradient(110deg,#5521ed,#7950ff);
+    color:#fff;
+    padding:15px;
+    border-radius:13px;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 6px 15px rgba(92,39,254,.2);
+    transition:.2s;
+}
+
+.btn:active{
+    transform:scale(.985);
+}
+
+.btn:disabled{
+    opacity:.65;
+    cursor:not-allowed;
+}
+
+.secure-note{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    color:#9894a5;
+    font-size:9px;
+    margin-top:12px;
+}
+
+/* CONFIRMATION */
+
+.confirm-overlay{
+    position:fixed;
+    inset:0;
+    z-index:11000;
+    background:rgba(18,13,36,.52);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    backdrop-filter:blur(3px);
+}
+
+.confirm-overlay.show{
+    display:flex;
+    animation:fadeIn .2s ease;
+}
+
+.confirm-box{
+    width:100%;
+    max-width:420px;
+    max-height:85vh;
+    overflow-y:auto;
+    background:#fff;
+    border-radius:20px;
+    padding:20px;
+    animation:popIn .22s ease;
+}
+
+.confirm-heading{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-bottom:15px;
+}
+
+.confirm-heading-icon{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:#eee8ff;
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+}
+
+.confirm-title{
+    font-size:15px;
+    font-weight:700;
+}
+
+.confirm-subtitle{
+    color:#9692a4;
+    font-size:10px;
+    margin-top:3px;
+}
+
+.confirm-item{
+    background:#f8f7fb;
+    padding:13px;
+    border-radius:12px;
+    font-size:11px;
+    line-height:1.9;
+    color:#555166;
+    overflow-wrap:anywhere;
+}
+
+.confirm-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:17px;
+}
+
+.confirm-buttons button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:11px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.cancel{
+    background:#f0eff4;
+    color:#686477;
+}
+
+.confirm{
+    background:var(--primary);
+    color:#fff;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    z-index:12000;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    width:max-content;
+    max-width:90%;
+    padding:12px 17px;
+    border-radius:12px;
+    background:#292638;
+    color:#fff;
+    font-size:11px;
+    line-height:1.6;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    box-shadow:0 8px 25px #0002;
+    text-align:center;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.toast.success{
+    background:#16885b;
+}
+
+.toast.error{
+    background:#d83e50;
+}
+
+/* FAKE LOADING / SHIMMER */
+
+.skeleton{
+    position:relative;
+    overflow:hidden;
+    background:#eeedf3;
+    border-radius:9px;
+}
+
+.skeleton:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
+    animation:shimmer 1.25s infinite;
+}
+
+@keyframes shimmer{
+    100%{transform:translateX(100%)}
+}
+
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+@keyframes sheetUp{
+    from{transform:translateY(100%)}
+    to{transform:translateY(0)}
+}
+
+@keyframes popIn{
+    from{opacity:0;transform:scale(.96)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.loading-card{
+    padding:17px;
+    margin-bottom:13px;
+    background:#fff;
+    border-radius:17px;
+    box-shadow:var(--shadow);
+}
+
+.skeleton-line{
+    height:12px;
+    margin-bottom:12px;
+}
+
+.skeleton-product{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.skeleton-image{
+    width:65px;
+    height:65px;
+    flex-shrink:0;
+    border-radius:14px;
+}
+
+.skeleton-text{
+    flex:1;
+}
+
+.skeleton-text .skeleton{
+    height:11px;
+    margin-bottom:9px;
+}
+
+.loading-label{
+    text-align:center;
+    color:#9894a5;
+    font-size:10px;
+    margin:14px 0 4px;
+}
+
+/* EMPTY / ERROR */
+
+.empty-state{
+    padding:28px 15px;
+    text-align:center;
+}
+
+.empty-icon{
+    width:53px;
+    height:53px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 12px;
+    background:#f1edff;
+    border-radius:17px;
+    color:var(--primary);
+    font-size:20px;
+}
+
+.empty-state h3{
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.empty-state p{
+    font-size:10px;
+    line-height:1.7;
+    color:var(--muted);
+}
+
+@media(max-width:600px){
+    .container{
+        padding:12px 11px 30px;
+    }
+
+    .card{
+        padding:15px;
+        border-radius:15px;
+    }
+
+    .header{
+        padding:13px 15px;
+    }
+
+    .payment-sheet{
+        max-height:85vh;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+
+
+.title-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="header-icon">
+            <i class="fa-solid fa-arrow-left" onclick="history.back()"></i>
+        </div>
+        <div class="header-text">
+            <div class="header-title">Checkout</div>
+            <div class="header-subtitle">Selesaikan pembelian coin kamu</div>
+        </div>
+        <img src="assets/images/logo (1).png" alt="Logo" style="width:19px;height:19px;object-fit:contain;opacity:.9">
+    </div>
+</header>
+
+<main class="container" id="content">
+
+    <!-- FAKE LOADING AWAL -->
+    <div class="loading-card">
+        <div class="skeleton skeleton-line" style="width:35%"></div>
+        <div class="skeleton-product">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton-text">
+                <div class="skeleton" style="width:65%"></div>
+                <div class="skeleton" style="width:90%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-card">
+        <div class="skeleton skeleton-line" style="width:40%"></div>
+        <div class="skeleton-product">
+            <div class="skeleton skeleton-image" style="width:52px;height:52px"></div>
+            <div class="skeleton-text">
+                <div class="skeleton" style="width:70%"></div>
+                <div class="skeleton" style="width:40%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-label">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        Menyiapkan checkout...
+    </div>
+
+</main>
+
+<!-- PAYMENT BOTTOM SHEET -->
+
+<div class="payment-overlay" id="paymentOverlay">
+    <div class="payment-sheet">
+
+        <div class="sheet-handle"></div>
+
+        <div class="sheet-header">
+            <div>
+                <div class="sheet-title">Pilih Pembayaran</div>
+                <div class="sheet-subtitle">Pilih bank atau e-wallet yang tersedia</div>
+            </div>
+            <button class="sheet-close" id="closePayment">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="payment-search-wrap">
+            <input
+                type="search"
+                class="payment-search"
+                id="paymentSearch"
+                placeholder="Cari bank atau e-wallet...">
+        </div>
+
+        <div class="payment-list-scroll" id="paymentList">
+
+            <div class="loading-card">
+                <div class="skeleton skeleton-line" style="width:40%"></div>
+                <div class="skeleton-product">
+                    <div class="skeleton skeleton-image" style="width:43px;height:43px"></div>
+                    <div class="skeleton-text">
+                        <div class="skeleton" style="width:70%"></div>
+                        <div class="skeleton" style="width:40%"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="sheet-footer">
+            <button class="sheet-select-btn" id="confirmPaymentChoice" disabled>
+                Gunakan Metode Pembayaran
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- CONFIRMATION POPUP -->
+
+<div class="confirm-overlay" id="confirmPopup">
+    <div class="confirm-box">
+
+        <div class="confirm-heading">
+            <div class="confirm-heading-icon">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div>
+                <div class="confirm-title">Konfirmasi Pembelian</div>
+                <div class="confirm-subtitle">Periksa kembali detail pesanan kamu</div>
+            </div>
+        </div>
+
+        <div class="confirm-item" id="confirmText"></div>
+
+        <div class="confirm-buttons">
+            <button class="cancel" id="cancelConfirm">
+                Batalkan
+            </button>
+            <button class="confirm" id="yesConfirm">
+                Konfirmasi
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    push
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* ===================================
+   FIREBASE
+=================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    authDomain: "users-96dc5.firebaseapp.com",
+    databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const usersid = localStorage.getItem("usersid");
+
+const params = new URLSearchParams(window.location.search);
+const namaApp = params.get("app");
+const itemDipilih = params.get("item");
+
+const content = document.getElementById("content");
+
+let pembayaranDipilih = null;
+let metodePembayaranData = null;
+let appDataAktif = null;
+let itemAktif = null;
+let sedangMemproses = false;
+let sedangKonfirmasi = false;
+
+
+/* ===================================
+   HELPER
+=================================== */
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[char];
+    });
+}
+
+function formatRupiah(value){
+    return Number(value || 0).toLocaleString("id-ID");
+}
+
+function imageFallback(url,placeholder){
+    return url || placeholder;
+}
+
+function showEmpty(title,description){
+    content.innerHTML = `
+        <div class="card empty-state">
+            <div class="empty-icon">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3>${escapeHTML(title)}</h3>
+            <p>${escapeHTML(description)}</p>
+        </div>
+    `;
+}
+
+function showNotif(text,type="error"){
+    const toast = document.getElementById("toast");
+
+    toast.textContent = text;
+    toast.className = "toast show " + type;
+
+    clearTimeout(window.__checkoutToastTimer);
+
+    window.__checkoutToastTimer = setTimeout(()=>{
+        toast.className = "toast";
+    },3000);
+}
+
+
+/* ===================================
+   FAKE LOADING
+=================================== */
+
+function showCheckoutSkeleton(){
+    content.innerHTML = `
+        <div class="loading-card">
+            <div class="skeleton skeleton-line" style="width:40%"></div>
+            <div class="skeleton-product">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton-text">
+                    <div class="skeleton" style="width:65%"></div>
+                    <div class="skeleton" style="width:90%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-card">
+            <div class="skeleton skeleton-line" style="width:35%"></div>
+            <div class="skeleton-product">
+                <div class="skeleton skeleton-image" style="width:52px;height:52px"></div>
+                <div class="skeleton-text">
+                    <div class="skeleton" style="width:70%"></div>
+                    <div class="skeleton" style="width:40%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-card">
+            <div class="skeleton skeleton-line" style="width:45%"></div>
+            <div class="skeleton" style="height:45px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:45px"></div>
+        </div>
+
+        <div class="loading-label">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            Memuat informasi produk...
+        </div>
+    `;
+}
+
+function setButtonLoading(button,loading,text){
+    if(!button) return;
+
+    button.disabled = loading;
+
+    if(loading){
+        button.dataset.originalText = button.innerHTML;
+        button.innerHTML = `
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            ${text || "Memproses..."}
+        `;
+    }else{
+        button.innerHTML = button.dataset.originalText || "Bayar Sekarang";
+    }
+}
+
+
+/* ===================================
+   LOAD USER DATA
+=================================== */
+
+async function loadUserData(){
+
+    if(!usersid) return;
+
+    try{
+
+        const snap = await get(
+            ref(db,`users_topup/${usersid}`)
+        );
+
+        if(!snap.exists()) return;
+
+        const user = snap.val();
+
+        const wa = document.getElementById("whatsapp");
+        const email = document.getElementById("email");
+
+        if(wa){
+            wa.value = user.whatsapp || "";
+        }
+
+        if(email){
+            email.value = user.email || "";
+        }
+
+    }catch(err){
+        console.error("Gagal memuat data user:",err);
+        showNotif("Data akun belum berhasil dimuat.");
+    }
+}
+
+
+/* ===================================
+   LOAD CHECKOUT
+=================================== */
+
+async function loadCheckout(){
+
+    showCheckoutSkeleton();
+
+    if(!namaApp || !itemDipilih){
+        showEmpty(
+            "Data checkout tidak ditemukan",
+            "Silakan kembali dan pilih paket coin yang ingin dibeli."
+        );
+        return;
+    }
+
+    try{
+
+        const snap = await get(
+            ref(db,`Top-up_aplikasi/${namaApp}`)
+        );
+
+        if(!snap.exists()){
+            showEmpty(
+                "Aplikasi tidak ditemukan",
+                "Data aplikasi yang kamu pilih tidak tersedia."
+            );
+            return;
+        }
+
+        const appData = snap.val();
+
+        if(!appData || !appData[itemDipilih]){
+            showEmpty(
+                "Paket coin tidak ditemukan",
+                "Paket yang kamu pilih mungkin sudah tidak tersedia."
+            );
+            return;
+        }
+
+        const item = appData[itemDipilih];
+
+        if(Number(item.stock || 0) <= 0){
+            content.innerHTML = `
+                <div class="card empty-state">
+                    <div class="empty-icon" style="color:#e34b59;background:#fff0f1">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 style="color:#d83e50">Stock Coin Habis</h3>
+                    <p>Paket ini sudah habis. Silakan pilih paket lain.</p>
+                </div>
+            `;
+            return;
+        }
+
+        appDataAktif = appData;
+        itemAktif = item;
+
+        const hargaAwal = Number(item.hargaAwal || 0);
+        const hargaPromo = Number(item.hargaPromo || 0);
+        const diskon = Math.max(0,hargaAwal-hargaPromo);
+
+        const namaAplikasi = appData.nama || namaApp;
+
+        content.innerHTML = `
+
+            <!-- INFORMASI -->
+            <div class="card notice-card">
+                <div class="notice-content">
+                    <div class="notice-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <div class="notice-heading">Informasi Penting</div>
+                        <div class="notice-description">
+                            Pastikan ID akun dan nama akun aplikasi yang kamu masukkan sudah benar.
+                            Periksa kembali detail pesanan sebelum melanjutkan pembayaran.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUK -->
+            <div class="card">
+<div class="title">
+    <span class="title-icon">
+        <img src="assets/images/android.png" alt="Icon Produk">
+    </span>
+    Produk Aplikasi
+</div>
+
+<div class="product-info-row">
+    <img
+        src="${escapeHTML(imageFallback(appData.logoAplikasi,"https://via.placeholder.com/100"))}"
+        onerror="this.src='https://via.placeholder.com/100'"
+        alt="Logo Aplikasi">
+
+    <div class="product-info-text">
+        <h3>${escapeHTML(namaAplikasi)}</h3>
+        <p>${escapeHTML(appData.deskripsi || "Top up coin aplikasi")}</p>
+    </div>
+</div>
+            </div>
+
+            <!-- NOMINAL -->
+            <div class="card">
+                <div class="title">
+<span class="title-icon">
+    <img src="assets/images/dollar.png" alt="Icon Produk">
+</span>
+                    Nominal Coin
+                </div>
+
+                <div class="coin-item">
+                    <img
+                        src="${escapeHTML(imageFallback(item.logoCoin,"https://via.placeholder.com/60"))}"
+                        onerror="this.src='https://via.placeholder.com/60'">
+
+                    <div>
+                        <div class="coin-name">${escapeHTML(item.namaCoin || "-")}</div>
+                        <div class="coin-price">Rp ${formatRupiah(hargaPromo)}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATA AKUN -->
+            <div class="card">
+                <div class="title">
+                    <span class="title-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    Data Akun
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        ID AKUN ${escapeHTML(namaAplikasi)}
+                    </label>
+                    <input
+                        id="idAkun"
+                        class="form-input"
+                        required
+                        autocomplete="off"
+                        placeholder="Masukkan ID akun aplikasi">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nama akun aplikasi</label>
+                    <input
+                        id="namaAkun"
+                        class="form-input"
+                        required
+                        autocomplete="off"
+                        placeholder="Masukkan nama akun">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input
+                        id="email"
+                        class="form-input"
+                        readonly
+                        placeholder="Memuat email...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">WhatsApp</label>
+                    <input
+                        id="whatsapp"
+                        class="form-input"
+                        readonly
+                        placeholder="Memuat nomor WhatsApp...">
+                </div>
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="card">
+                <div class="title">
+                    <span class="title-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </span>
+                    Metode Pembayaran
+                </div>
+
+                <button type="button" class="payment-summary" id="openPayment">
+                    <div class="payment-summary-left">
+                        <div class="payment-summary-icon">
+                            <img src="assets/images/bdn.png" alt="Logo" style="width:19px;height:19px;object-fit:contain;opacity:.9">
+                        </div>
+                        <div>
+                            <div class="payment-summary-name" id="paymentSummaryName">
+                                Pilih metode pembayaran
+                            </div>
+                            <div class="payment-summary-hint" id="paymentSummaryHint">
+                                Bank dan e-wallet tersedia
+                            </div>
+                        </div>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right payment-summary-arrow"></i>
+                </button>
+
+                <div class="selected-payment" id="selectedPayment">
+                    <img id="selectedPaymentLogo" src="" alt="">
+                    <div>
+                        <div class="selected-payment-name" id="selectedPaymentName"></div>
+                        <div class="selected-payment-status">Metode pembayaran dipilih</div>
+                    </div>
+                    <i class="fa-solid fa-circle-check" style="color:#16a36a;margin-left:auto"></i>
+                </div>
+            </div>
+
+            <!-- RINGKASAN -->
+            <div class="card">
+                <div class="title">
+                    <span class="title-icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </span>
+                    Ringkasan Pembayaran
+                </div>
+
+                <div class="summary">
+                    <span>Harga Produk</span>
+                    <strong>Rp ${formatRupiah(hargaAwal)}</strong>
+                </div>
+
+                <div class="summary">
+                    <span>Diskon</span>
+                    <strong class="discount-value">- Rp 20%  ${formatRupiah(diskon)}</strong>
+                </div>
+
+                <hr class="summary-divider">
+
+                <div class="summary total">
+                    <span>Total Pembayaran</span>
+                    <span class="total-price">Rp ${formatRupiah(hargaPromo)}</span>
+                </div>
+            </div>
+
+            <button class="btn" id="bayarBtn">
+                <i class="fa-solid fa-lock"></i>
+                Bayar Sekarang
+            </button>
+
+            <div class="secure-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Transaksi diproses melalui sistem pembayaran
+            </div>
+        `;
+
+        // Data user dimuat setelah form tersedia
+        await loadUserData();
+
+        // Siapkan metode pembayaran
+        await loadPayment();
+
+        document.getElementById("bayarBtn").onclick = async ()=>{
+            await handleCheckout();
+        };
+
+        document.getElementById("openPayment").onclick = ()=>{
+            openPaymentSheet();
+        };
+
+    }catch(err){
+
+        console.error("Checkout error:",err);
+
+        showEmpty(
+            "Terjadi kesalahan",
+            "Data checkout gagal dimuat. Periksa koneksi internet lalu coba kembali."
+        );
+    }
+}
+
+
+/* ===================================
+   LOAD PAYMENT METHODS
+=================================== */
+
+async function loadPayment(){
+
+    const paymentList = document.getElementById("paymentList");
+
+    if(!paymentList) return;
+
+    paymentList.innerHTML = `
+        <div class="loading-card">
+            <div class="skeleton skeleton-line" style="width:40%"></div>
+            <div class="skeleton-product">
+                <div class="skeleton skeleton-image" style="width:43px;height:43px"></div>
+                <div class="skeleton-text">
+                    <div class="skeleton" style="width:70%"></div>
+                    <div class="skeleton" style="width:40%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="loading-label">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            Memuat metode pembayaran...
+        </div>
+    `;
+
+    try{
+
+        const snap = await get(
+            ref(db,"BANK_EWALLET")
+        );
+
+        if(!snap.exists()){
+            paymentList.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3>Belum ada metode pembayaran</h3>
+                    <p>Metode pembayaran belum tersedia saat ini.</p>
+                </div>
+            `;
+            return;
+        }
+
+        metodePembayaranData = [];
+
+        snap.forEach(child=>{
+            metodePembayaranData.push({
+                key:child.key,
+                data:child.val()
+            });
+        });
+
+        renderPaymentList();
+
+    }catch(err){
+
+        console.error("Payment error:",err);
+
+        paymentList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Gagal memuat pembayaran</h3>
+                <p>Periksa koneksi internet dan coba kembali.</p>
+            </div>
+        `;
+    }
+}
+
+
+/* ===================================
+   RENDER PAYMENT LIST
+=================================== */
+
+function renderPaymentList(){
+
+    const paymentList = document.getElementById("paymentList");
+
+    if(!paymentList || !metodePembayaranData) return;
+
+    const keyword = (
+        document.getElementById("paymentSearch")?.value || ""
+    ).toLowerCase().trim();
+
+    const filtered = metodePembayaranData.filter(({data})=>{
+        return String(data.namaBank || "").toLowerCase().includes(keyword);
+    });
+
+    if(filtered.length === 0){
+        paymentList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3>Metode tidak ditemukan</h3>
+                <p>Coba gunakan kata pencarian yang berbeda.</p>
+            </div>
+        `;
+        return;
+    }
+
+    paymentList.innerHTML = `
+        <div class="payment-group-label">Bank & E-Wallet</div>
+        ${filtered.map(({key,data})=>{
+
+            const maintenance = data.maintenance === true;
+            const active = pembayaranDipilih === key;
+
+            return `
+                <button
+                    type="button"
+                    class="pay ${active ? "active" : ""}"
+                    data-bank="${escapeHTML(key)}">
+
+                    <div class="pay-left">
+                        <img
+                            class="pay-logo"
+                            src="${escapeHTML(data.logo || "https://via.placeholder.com/60")}"
+                            onerror="this.src='https://via.placeholder.com/60'">
+
+                        <div>
+                            <div class="pay-name">${escapeHTML(data.namaBank || "Metode Pembayaran")}</div>
+                            <div class="pay-status ${maintenance ? "maintenance" : ""}">
+                                ${maintenance ? "Sedang Maintenance" : "Tersedia"}
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="pay-radio"></span>
+                </button>
+            `;
+        }).join("")}
+    `;
+
+    paymentList.querySelectorAll(".pay").forEach(el=>{
+
+        el.onclick = ()=>{
+
+            const key = el.dataset.bank;
+
+            const selected = metodePembayaranData.find(
+                item=>item.key === key
+            );
+
+            if(!selected) return;
+
+            if(selected.data.maintenance === true){
+                showNotif(
+                    `${selected.data.namaBank} sedang maintenance. Silakan pilih metode lain.`
+                );
+                return;
+            }
+
+            pembayaranDipilih = key;
+
+            renderPaymentList();
+            updateSelectedPayment();
+        };
+    });
+}
+
+
+/* ===================================
+   UPDATE SELECTED PAYMENT
+=================================== */
+
+function updateSelectedPayment(){
+
+    if(!metodePembayaranData || !pembayaranDipilih) return;
+
+    const selected = metodePembayaranData.find(
+        item=>item.key === pembayaranDipilih
+    );
+
+    if(!selected) return;
+
+    const data = selected.data;
+
+    const name = document.getElementById("paymentSummaryName");
+    const hint = document.getElementById("paymentSummaryHint");
+    const selectedBox = document.getElementById("selectedPayment");
+    const selectedName = document.getElementById("selectedPaymentName");
+    const selectedLogo = document.getElementById("selectedPaymentLogo");
+    const confirmButton = document.getElementById("confirmPaymentChoice");
+
+    if(name) name.textContent = data.namaBank || "Pembayaran";
+    if(hint) hint.textContent = "Metode pembayaran sudah dipilih";
+
+    if(selectedBox) selectedBox.classList.add("show");
+    if(selectedName) selectedName.textContent = data.namaBank || "Pembayaran";
+
+    if(selectedLogo){
+        selectedLogo.src = data.logo || "https://via.placeholder.com/60";
+    }
+
+    if(confirmButton){
+        confirmButton.disabled = false;
+    }
+}
+
+
+/* ===================================
+   PAYMENT SHEET
+=================================== */
+
+function openPaymentSheet(){
+
+    const overlay = document.getElementById("paymentOverlay");
+
+    if(!overlay) return;
+
+    overlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+
+    const search = document.getElementById("paymentSearch");
+
+    if(search){
+        search.value = "";
+        renderPaymentList();
+    }
+}
+
+function closePaymentSheet(){
+
+    document.getElementById("paymentOverlay").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("closePayment").onclick = closePaymentSheet;
+
+document.getElementById("paymentOverlay").addEventListener("click",e=>{
+    if(e.target.id === "paymentOverlay"){
+        closePaymentSheet();
+    }
+});
+
+document.getElementById("paymentSearch").addEventListener("input",()=>{
+    renderPaymentList();
+});
+
+document.getElementById("confirmPaymentChoice").onclick = ()=>{
+
+    if(!pembayaranDipilih){
+        showNotif("Silakan pilih metode pembayaran.");
+        return;
+    }
+
+    closePaymentSheet();
+};
+
+
+/* ===================================
+   HANDLE CHECKOUT
+=================================== */
+
+async function handleCheckout(){
+
+    if(sedangMemproses || sedangKonfirmasi) return;
+
+    const bayarBtn = document.getElementById("bayarBtn");
+
+    const idAkun = document.getElementById("idAkun")?.value.trim() || "";
+    const namaAkun = document.getElementById("namaAkun")?.value.trim() || "";
+
+    if(!namaAkun){
+        showNotif("Nama akun aplikasi wajib diisi.");
+        document.getElementById("namaAkun")?.focus();
+        return;
+    }
+
+    if(!idAkun){
+        showNotif("ID akun wajib diisi.");
+        document.getElementById("idAkun")?.focus();
+        return;
+    }
+
+    if(!pembayaranDipilih){
+        showNotif("Silakan pilih metode pembayaran.");
+        openPaymentSheet();
+        return;
+    }
+
+    sedangMemproses = true;
+    setButtonLoading(bayarBtn,true,"Memeriksa pembayaran...");
+
+    try{
+
+        const bankSnap = await get(
+            ref(db,`BANK_EWALLET/${pembayaranDipilih}`)
+        );
+
+        if(!bankSnap.exists()){
+            showNotif("Metode pembayaran tidak ditemukan.");
+            return;
+        }
+
+        const bank = bankSnap.val();
+
+        if(bank.maintenance === true){
+            showNotif(
+                `${bank.namaBank} sedang maintenance. Silakan pilih metode lain.`
+            );
+            return;
+        }
+
+        /* =====================
+           POPUP KONFIRMASI
+        ===================== */
+
+        document.getElementById("confirmText").innerHTML = `
+
+            <div style="font-size:11px;line-height:1.9">
+
+                <div style="font-weight:700;color:#5c27fe;margin-bottom:8px">
+                    Detail Pesanan
+                </div>
+
+                <div>Produk:
+                    <b>${escapeHTML(appDataAktif.nama || namaApp)}</b>
+                </div>
+
+                <div>ID Akun:
+                    <b>${escapeHTML(idAkun)}</b>
+                </div>
+
+                <div>Nama Akun:
+                    <b>${escapeHTML(namaAkun)}</b>
+                </div>
+
+                <div>Paket:
+                    <b>${escapeHTML(itemAktif.namaCoin)}</b>
+                </div>
+
+                <div>Nominal:
+                    <b style="color:#5c27fe">
+                        Rp ${formatRupiah(itemAktif.hargaPromo)}
+                    </b>
+                </div>
+
+                <div>Pembayaran:
+                    <b>${escapeHTML(bank.namaBank)}</b>
+                </div>
+
+                <hr style="margin:12px 0;border:none;border-top:1px solid #e7e4ee">
+
+                <div style="font-size:10px;color:#777487;line-height:1.8">
+                    Mohon periksa kembali identitas akun kamu.
+                    Pastikan ID akun aplikasi dan nama akun sudah benar.
+                    Setelah pembayaran berhasil diverifikasi, coin akan diproses
+                    sesuai data yang diberikan.
+                </div>
+
+            </div>
+        `;
+
+        document.getElementById("confirmPopup").classList.add("show");
+
+    }catch(err){
+
+        console.error("Pengecekan pembayaran gagal:",err);
+        showNotif("Gagal memeriksa metode pembayaran. Coba kembali.");
+
+    }finally{
+
+        sedangMemproses = false;
+        setButtonLoading(bayarBtn,false);
+    }
+}
+
+
+/* ===================================
+   CANCEL CONFIRMATION
+=================================== */
+
+document.getElementById("cancelConfirm").onclick = ()=>{
+
+    if(sedangKonfirmasi) return;
+
+    document.getElementById("confirmPopup").classList.remove("show");
+};
+
+
+/* ===================================
+   CONFIRM & SAVE TRANSACTION
+=================================== */
+
+document.getElementById("yesConfirm").onclick = async ()=>{
+
+    if(sedangKonfirmasi) return;
+
+    sedangKonfirmasi = true;
+
+    const yesButton = document.getElementById("yesConfirm");
+    const cancelButton = document.getElementById("cancelConfirm");
+
+    yesButton.disabled = true;
+    cancelButton.disabled = true;
+
+    yesButton.innerHTML = `
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        Memproses...
+    `;
+
+    try{
+
+        const idAkun = document.getElementById("idAkun").value.trim();
+        const namaAkun = document.getElementById("namaAkun").value.trim();
+
+        const bankSnap = await get(
+            ref(db,`BANK_EWALLET/${pembayaranDipilih}`)
+        );
+
+        if(!bankSnap.exists()){
+            throw new Error("Metode pembayaran tidak ditemukan.");
+        }
+
+        const bank = bankSnap.val();
+
+        if(bank.maintenance === true){
+            throw new Error(
+                `${bank.namaBank} sedang maintenance.`
+            );
+        }
+
+        const pembayaran = {
+
+            idAkun:idAkun,
+
+            namaAkun:namaAkun,
+
+            whatsapp:
+                document.getElementById("whatsapp").value,
+
+            email:
+                document.getElementById("email").value,
+
+            usersid:
+                localStorage.getItem("usersid"),
+
+            aplikasi:
+                appDataAktif.nama,
+
+            logoAplikasi:
+                appDataAktif.logoAplikasi,
+
+            paket:
+                itemAktif.namaCoin,
+
+            total:
+                itemAktif.hargaPromo,
+
+            metode:
+                pembayaranDipilih,
+
+            namaBank:
+                bank.namaBank,
+
+            noRekening:
+                bank.noRekening,
+
+            namaRekening:
+                bank.namaRekening,
+
+            logoBank:
+                bank.logo,
+
+            // DETAIL UNTUK NOTIFIKASI
+
+            produk:
+                appDataAktif.nama,
+
+            produkThumbnail:
+                appDataAktif.logoAplikasi,
+
+            itemNama:
+                itemAktif.namaCoin,
+
+            itemHarga:
+                itemAktif.hargaPromo,
+
+            paymentBank:
+                bank.namaBank,
+
+            paymentLogo:
+                bank.logo,
+
+            status:
+                "Menunggu Pembayaran",
+
+            read:true,
+
+            dibuatPada:
+                Date.now()
+
+        };
+
+
+        /* =====================
+           SIMPAN HISTORY USER
+        ===================== */
+
+        const uid = localStorage.getItem("usersid");
+
+        if(uid){
+
+            await push(
+                ref(db,`History_Topup/${uid}`),
+                pembayaran
+            );
+
+            /* =====================
+               KIRIM NOTIFIKASI
+            ===================== */
+
+            await set(
+                ref(db,`notifications/${uid}/${Date.now()}`),
+                {
+
+                    message:
+                    `Hai ${pembayaran.email}, kamu melakukan top up aplikasi ${appDataAktif.nama}, yuk bayar agar sistem dapat menambahkan coin ke akun kamu sesuai jumlah yaitu ${itemAktif.namaCoin}`,
+
+                    type:"topup_info",
+
+                    read:false,
+
+                    createdAt:Date.now(),
+
+                    // RINGKASAN
+
+                    idAkun:pembayaran.idAkun,
+
+                    namaAkun:pembayaran.namaAkun,
+
+                    aplikasi:pembayaran.aplikasi,
+
+                    logoAplikasi:pembayaran.logoAplikasi,
+
+                    paket:pembayaran.paket,
+
+                    total:pembayaran.total,
+
+                    metode:pembayaran.metode,
+
+                    namaBank:pembayaran.namaBank,
+
+                    namaRekening:pembayaran.namaRekening,
+
+                    noRekening:pembayaran.noRekening,
+
+                    logoBank:pembayaran.logoBank,
+
+                    status:pembayaran.status,
+
+                    // KIRIM SEMUA DATA
+
+                    orderData:pembayaran
+
+                }
+            );
+
+        }
+
+        sessionStorage.setItem(
+            "dataPembayaran",
+            JSON.stringify(pembayaran)
+        );
+
+        location.href = "Halaman_Pembayaran.html";
+
+    }catch(err){
+
+        console.error("Transaksi gagal:",err);
+
+        showNotif(
+            err.message || "Terjadi kesalahan saat menyimpan pesanan."
+        );
+
+        sedangKonfirmasi = false;
+
+        yesButton.disabled = false;
+        cancelButton.disabled = false;
+
+        yesButton.textContent = "Konfirmasi";
+    }
+};
+
+
+/* ===================================
+   START
+=================================== */
+
+loadCheckout();
+
+
+/* ===================================
+   PROTEKSI (DIPERTAHANKAN)
+=================================== */
+
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("cut",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+
+document.addEventListener("dragstart",e=>{
+    if(e.target.tagName==="IMG") e.preventDefault();
+});
+
+document.addEventListener("keydown",e=>{
+    if(
+        (e.ctrlKey && ["s","u","c"].includes(e.key.toLowerCase()))
+        || e.key==="F12"
+    ){
+        e.preventDefault();
+    }
+});
+
+let lastTouch=0;
+
+document.addEventListener("touchend",e=>{
+    let now=Date.now();
+
+    if(now-lastTouch<300){
+        e.preventDefault();
+    }
+
+    lastTouch=now;
+
+},{passive:false});
+
+document.addEventListener("gesturestart",e=>e.preventDefault());
+
+</script>
+
+</body>
+</html>

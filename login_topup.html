@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080d2c">
+<title>Login Akun | Top Up Coin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+
+    background-color: #080d2c;
+    background-image:
+        radial-gradient(ellipse at 15% 5%, rgba(92,39,254,.22), transparent 40%),
+        radial-gradient(ellipse at 90% 85%, rgba(114,65,255,.16), transparent 40%),
+        linear-gradient(135deg, #080d2c, #111438 55%, #090e2c);
+
+    color: #fff;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+input {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* BACKGROUND MOTIF */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* LOGIN CARD */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    min-height: 600px;
+    padding: 35px 27px 25px;
+
+    background: linear-gradient(
+        160deg,
+        rgba(19,25,68,.97),
+        rgba(8,13,42,.98)
+    );
+
+    border: 1px solid rgba(151,128,255,.20);
+    border-radius: 27px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.45),
+        0 0 40px rgba(92,39,254,.10);
+
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* DEKORASI CARD */
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -130px;
+    right: -110px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+
+    background: rgba(92,39,254,.13);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    bottom: -130px;
+    left: -100px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+
+    background: rgba(115,76,255,.12);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+/* LOGO DAN SAMBUTAN */
+
+.logo {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 22px;
+
+    padding: 5px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+
+    box-shadow: 0 8px 30px rgba(92,39,254,.25);
+}
+
+.logo h2 {
+    margin-top: 22px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.logo p {
+    margin-top: 8px;
+    color: #a7afd2;
+    font-size: 12px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* PEMBATAS */
+
+.form-divider {
+    position: relative;
+    z-index: 2;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(156,139,255,.3),
+        transparent
+    );
+    margin-bottom: 27px;
+}
+
+/* FORM */
+
+.form-group {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #e3e5f7;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    height: 53px;
+
+    padding: 0 45px 0 16px;
+
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+
+    outline: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+
+    transition: .25s;
+}
+
+.form-group input::placeholder {
+    color: #858eae;
+}
+
+.form-group input:focus {
+    background: rgba(92,39,254,.12);
+    border-color: #8059ff;
+
+    box-shadow: 0 0 0 3px rgba(92,39,254,.12);
+}
+
+.input-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #9ba5c9;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+/* TOMBOL LOGIN */
+
+.btn {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 53px;
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        #5c27fe,
+        #8055ff,
+        #632dff
+    );
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 22px rgba(92,39,254,.30),
+        inset 0 1px 0 rgba(255,255,255,.2);
+
+    transition: .25s;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(92,39,254,.40);
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+/* DAFTAR AKUN */
+
+.register {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    margin-top: 24px;
+
+    color: #a4adce;
+    font-size: 12px;
+}
+
+.register a {
+    color: #a58aff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 3px;
+}
+
+.register a:hover {
+    color: #fff;
+}
+
+/* FOOTER */
+
+.footer {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 34px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px 0;
+}
+
+.footer-links a {
+    position: relative;
+    padding: 4px 10px;
+
+    color: #a5aecb;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+
+    transition: .2s;
+}
+
+.footer-links a:hover {
+    color: #b59fff;
+}
+
+.footer-links a:not(:last-child)::after {
+    content: "•";
+    position: absolute;
+    right: -3px;
+    color: #657094;
+}
+
+.footer-copy {
+    margin-top: 17px;
+    text-align: center;
+
+    color: #747f9f;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* NOTIFIKASI */
+
+.show-notif {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(-100px);
+    opacity: 0;
+
+    transition: .35s;
+    z-index: 999999;
+    pointer-events: none;
+}
+
+.show-notif.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.show-notif-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 18px;
+    background: #fff;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    min-width: 270px;
+}
+
+.show-notif-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    background: #0c85ff;
+    color: white;
+}
+
+.show-notif-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+}
+
+.show-notif.success .show-notif-icon {
+    background: #16a34a;
+}
+
+.show-notif.error .show-notif-icon {
+    background: #ef4444;
+}
+
+.show-notif.warning .show-notif-icon {
+    background: #f59e0b;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 480px) {
+    body {
+        align-items: center;
+        padding: 15px 12px;
+    }
+
+    .card {
+        max-width: 430px;
+        padding: 30px 20px 22px;
+        border-radius: 23px;
+    }
+
+    .logo img {
+        width: 76px;
+        height: 76px;
+    }
+
+    .logo h2 {
+        font-size: 22px;
+    }
+
+    .logo p {
+        font-size: 11px;
+    }
+
+    .form-group input {
+        height: 51px;
+    }
+
+    .btn {
+        height: 52px;
+    }
+
+    .footer {
+        margin-top: 30px;
+    }
+}
+
+@media(max-height: 700px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .card {
+        margin: 10px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">
+
+        <img
+            src="https://res.cloudinary.com/yiqzinpc/image/upload/f_auto,q_auto:eco,w_1080,c_limit/v1789609932/npoiu8mombu2ytvn1jex.png"
+            alt="Logo">
+
+        <h2>Selamat Datang!</h2>
+
+        <p>
+            Silakan masuk ke akun Anda untuk melanjutkan pembelian coin.
+        </p>
+
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-group">
+
+        <label>Email</label>
+
+        <div class="input-wrapper">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan alamat email"
+                autocomplete="email">
+
+            <i class="fa-solid fa-envelope input-icon"></i>
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Password</label>
+
+        <div class="input-wrapper">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password">
+
+            <i class="fa-solid fa-lock input-icon"></i>
+
+        </div>
+
+    </div>
+
+    <button class="btn" id="btnLogin">
+        Masuk Sekarang
+    </button>
+
+    <div class="register">
+        Belum memiliki akun?
+        <a href="register_topup.html">
+            Daftar Sekarang
+        </a>
+    </div>
+
+    <footer class="footer">
+
+        <div class="footer-links">
+
+            <a href="beranda.html">Beranda</a>
+
+            <a href="FAQ.HTML">FAQ</a>
+
+            <a href="Pusat_Bantuan.html">Pusat Bantuan</a>
+
+            <a href="keamanan_akun.html">Keamanan Akun</a>
+
+            <a href="Syarat&Ketentuan_topup.html">Syarat & Ketentuan</a>
+
+        </div>
+
+        <div class="footer-copy">
+            © 2026 Tigohost Agency. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMNKU",
+  authDomain: "users-96dc5.firebaseapp.com",
+  databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const redirect =
+new URLSearchParams(location.search)
+.get("redirect");
+
+document
+.getElementById("btnLogin")
+.onclick = async ()=>{
+
+    const email =
+    document.getElementById("email")
+    .value.trim();
+
+    const password =
+    document.getElementById("password")
+    .value.trim();
+
+    if(!email){
+        showNotif("Email wajib diisi.","warning");
+        return;
+    }
+
+    if(!password){
+        showNotif("Password wajib diisi.","warning");
+        return;
+    }
+
+    try{
+
+        const snap =
+        await get(
+            ref(db,"users_topup")
+        );
+
+        if(!snap.exists()){
+            showNotif("Akun tidak ditemukan.","error");
+            return;
+        }
+
+        const users = snap.val();
+
+        let user = null;
+
+        Object.values(users)
+        .forEach(u=>{
+
+            if(
+                u.email === email &&
+                u.password === password
+            ){
+                user = u;
+            }
+
+        });
+
+        if(!user){
+            showNotif("Email atau password salah.","error");
+            return;
+        }
+
+        localStorage.setItem(
+            "usersid",
+            user.usersid
+        );
+
+        localStorage.setItem(
+            "user_topup",
+            JSON.stringify(user)
+        );
+
+        showNotif("Login berhasil.","success");
+
+        if(redirect){
+            location.href =
+            decodeURIComponent(
+                redirect
+            );
+        }else{
+            location.href =
+            "beranda.html";
+        }
+
+    }catch(err){
+
+        console.error(err);
+        showNotif(err.message,"error");
+
+    }
+
+};
+
+function showNotif(text,type="success"){
+
+    const notif =
+    document.getElementById("showNotif");
+
+    const icon =
+    document.getElementById("showNotifIcon");
+
+    const txt =
+    document.getElementById("showNotifText");
+
+    txt.textContent=text;
+
+    notif.className="show-notif "+type+" show";
+
+    if(type==="success"){
+
+        icon.innerHTML=
+        '<i class="fa-solid fa-check"></i>';
+
+    }
+
+    else if(type==="error"){
+
+        icon.innerHTML=
+        '<i class="fa-solid fa-xmark"></i>';
+
+    }
+
+    else{
+
+        icon.innerHTML=
+        '<i class="fa-solid fa-circle-info"></i>';
+
+    }
+
+    clearTimeout(window.notifTimer);
+
+    window.notifTimer=setTimeout(()=>{
+
+        notif.classList.remove("show");
+
+    },2500);
+
+}
+
+// PROTEKSI
+
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("cut",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+
+document.addEventListener("dragstart",e=>{
+    if(e.target.tagName==="IMG")e.preventDefault();
+});
+
+document.addEventListener("keydown",e=>{
+    if(
+        (e.ctrlKey&&["s","u","c"].includes(e.key.toLowerCase()))
+        ||e.key==="F12"
+    )e.preventDefault();
+});
+
+let lastTouch=0;
+
+document.addEventListener("touchend",e=>{
+    let now=Date.now();
+    if(now-lastTouch<300)e.preventDefault();
+    lastTouch=now;
+},{passive:false});
+
+document.addEventListener("gesturestart",e=>e.preventDefault());
+
+// PROTEKSI
+
+</script>
+
+<div id="showNotif" class="show-notif">
+
+    <div class="show-notif-box">
+
+        <div id="showNotifIcon" class="show-notif-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div id="showNotifText" class="show-notif-text">
+            Pesan
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

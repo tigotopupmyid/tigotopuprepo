@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0c85ff">
+<title>Top Up Coin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+    --primary:#0c85ff;
+    --primary-dark:#0874e5;
+    --purple:#5c27fe;
+    --text:#202938;
+    --muted:#8993a4;
+    --bg:#f4f7fb;
+    --white:#fff;
+    --border:#edf0f5;
+    --shadow:0 5px 22px rgba(24,48,84,.055);
+    --radius:18px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    user-select:none;
+    -webkit-user-select:none;
+    overflow-x:hidden;
+}
+
+img{
+    -webkit-user-drag:none;
+}
+
+input,textarea,select{
+    user-select:text;
+    -webkit-user-select:text;
+}
+
+button{
+    font-family:inherit;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    width:100%;
+    min-height:65px;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(110deg,#087cff,#0c91ff);
+    box-shadow:0 4px 18px rgba(12,133,255,.18);
+    border-radius:0 0 15px 15px;
+}
+
+.header img{
+    width:39px;
+    height:39px;
+    object-fit:cover;
+    border-radius:12px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.2);
+}
+
+.header h2{
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:-.3px;
+}
+
+.header small{
+    display:block;
+    color:rgba(255,255,255,.8);
+    font-size:10px;
+    font-weight:500;
+    margin-top:1px;
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container{
+    width:100%;
+    max-width:1100px;
+    margin:auto;
+    padding:22px 18px 30px;
+}
+
+/* ================================
+   TITLE
+================================ */
+
+.title{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    padding:22px 20px;
+    border:1px solid rgba(12,133,255,.07);
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+}
+
+.title::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:5px;
+    height:100%;
+    background:linear-gradient(180deg,#0c85ff,#65b5ff);
+}
+
+.title h3{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#202938;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.title h3 i{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border-radius:11px;
+    background:#eaf4ff;
+    color:var(--primary);
+    font-size:15px;
+}
+
+.title p{
+    color:#7d8796;
+    font-size:12px;
+    line-height:1.8;
+    margin-top:9px;
+    padding-left:44px;
+}
+
+/* ================================
+   COIN GRID
+================================ */
+
+.coin-list{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:15px;
+}
+
+.coin-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-width:0;
+    min-height:260px;
+    padding:17px 13px 14px;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #edf0f5;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+
+.coin-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,#0c85ff,#77c1ff);
+}
+
+.coin-card:not(.sold-out){
+    cursor:pointer;
+}
+
+.coin-card:not(.sold-out):hover{
+    transform:translateY(-4px);
+    border-color:#d5eaff;
+    box-shadow:0 12px 28px rgba(12,133,255,.12);
+}
+
+.coin-left{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    flex:1;
+}
+
+.coin-left img{
+    width:65px;
+    height:65px;
+    object-fit:contain;
+    margin:3px 0 12px;
+}
+
+.coin-info{
+    width:100%;
+    min-height:90px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.coin-info h4{
+    color:#252e3d;
+    font-size:13px;
+    line-height:1.5;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+
+.coin-info > span{
+    color:#a0a7b2;
+    font-size:11px;
+    margin-top:5px;
+    text-decoration:line-through;
+}
+
+.coin-price{
+    width:100%;
+    margin-top:auto;
+    padding-top:10px;
+    border-top:1px solid #f0f2f6;
+}
+
+.coin-price h3{
+    color:var(--primary);
+    font-size:16px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.coin-price button{
+    width:100%;
+    min-height:36px;
+    border:0;
+    border-radius:10px;
+    background:linear-gradient(110deg,#087cff,#279bff);
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.coin-price button:hover{
+    filter:brightness(.96);
+}
+
+.coin-price button:active{
+    transform:scale(.97);
+}
+
+.coin-price button:disabled{
+    background:#c8ced7;
+    color:#fff;
+    cursor:not-allowed;
+}
+
+.coin-card.sold-out{
+    opacity:.65;
+    filter:grayscale(.8);
+}
+
+/* BADGES */
+.product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 5px;
+}
+
+.badge-resmi,
+.badge-instan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 23px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.badge-resmi {
+    color: #1268ce;
+    background: #eaf4ff;
+}
+
+.badge-resmi i {
+    font-size: 10px;
+    line-height: 1;
+}
+
+.badge-instan {
+    color: #159957;
+    background: #e9fff2;
+}
+
+/* Gambar badge Instan */
+.badge-instan img {
+    display: block !important;
+    width: 14px !important;
+    height: 14px !important;
+    max-width: 14px !important;
+    max-height: 14px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Badge gambar tambahan */
+.badge-extra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    overflow: hidden;
+}
+
+.badge-extra img {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0;
+}
+/* RATING DAN TERJUAL */
+
+.product-meta{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:9px;
+    color:#818b9b;
+    font-size:10px;
+    font-weight:600;
+}
+
+.product-meta .rating{
+    color:#e9a600;
+}
+
+.product-meta .sold{
+    color:#718096;
+}
+
+.product-meta .divider{
+    color:#dce1e8;
+}
+
+/* ================================
+   FAKE LOADING SKELETON
+================================ */
+
+.skeleton{
+    position:relative;
+    overflow:hidden;
+    background:#edf0f4;
+}
+
+.skeleton::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
+    animation:skeletonShimmer 1.25s infinite;
+}
+
+@keyframes skeletonShimmer{
+    100%{transform:translateX(100%)}
+}
+
+.skeleton-card{
+    height:260px;
+    border-radius:18px;
+    background:#e9edf3;
+}
+
+.skeleton-image{
+    width:65px;
+    height:65px;
+    border-radius:15px;
+    margin:20px auto 15px;
+}
+
+.skeleton-line{
+    height:11px;
+    width:70%;
+    border-radius:10px;
+    margin:10px auto;
+}
+
+.skeleton-line.short{
+    width:45%;
+}
+
+.skeleton-button{
+    height:36px;
+    width:90%;
+    border-radius:10px;
+    margin:20px auto 0;
+}
+
+/* ================================
+   EMPTY / ERROR
+================================ */
+
+.loading{
+    grid-column:1/-1;
+    padding:45px 15px;
+    text-align:center;
+    color:#8b95a4;
+    font-size:13px;
+}
+
+.loading i{
+    display:block;
+    color:var(--primary);
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.empty-state{
+    grid-column:1/-1;
+    padding:40px 20px;
+    text-align:center;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:18px;
+    color:#8791a0;
+    box-shadow:var(--shadow);
+}
+
+.empty-state i{
+    font-size:35px;
+    color:#b8c5d5;
+    margin-bottom:12px;
+}
+
+.empty-state h4{
+    color:#465266;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.empty-state p{
+    font-size:11px;
+}
+
+/* ================================
+   RATING BOX
+================================ */
+
+#ratingBox{
+    margin-top:20px;
+}
+
+.rating-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:var(--shadow);
+}
+
+.rating-heading{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#293447;
+    font-size:15px;
+    font-weight:800;
+}
+
+.rating-heading i{
+    color:#ffb400;
+}
+
+.rating-summary{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:14px;
+    margin-bottom:16px;
+}
+
+.rating-number{
+    color:#f2aa00;
+    font-size:38px;
+    line-height:1;
+    font-weight:900;
+}
+
+.rating-stars{
+    color:#ffb400;
+    font-size:17px;
+    letter-spacing:2px;
+}
+
+.rating-subtitle{
+    color:#8c96a5;
+    font-size:11px;
+    margin-top:4px;
+}
+
+.rating-row{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-top:9px;
+    color:#768193;
+    font-size:11px;
+}
+
+.rating-row i{
+    color:#ffb400;
+    font-size:10px;
+}
+
+.rating-bar{
+    flex:1;
+    height:7px;
+    background:#edf0f4;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.rating-bar-fill{
+    height:100%;
+    background:#ffb400;
+    border-radius:20px;
+}
+
+/* ================================
+   RECOMMENDATION SECTIONS
+================================ */
+
+.suka365-box,
+.rekomen365-box{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto 25px;
+    padding:0 18px;
+}
+
+.suka365-title,
+.rekomen365-title{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    width:fit-content;
+    max-width:100%;
+    padding:10px 17px;
+    margin:0 0 13px;
+    color:#fff;
+    background:linear-gradient(110deg,#087cff,#39a3ff);
+    border-radius:10px 18px 18px 10px;
+    font-size:13px;
+    font-weight:800;
+    box-shadow:0 5px 15px rgba(12,133,255,.13);
+}
+
+.suka365-title::before{
+    content:"\f005";
+    font-family:"Font Awesome 6 Free";
+    font-weight:900;
+}
+
+.rekomen365-title::before{
+    content:"\f108";
+    font-family:"Font Awesome 6 Free";
+    font-weight:900;
+}
+
+.suka365-list{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:11px;
+    padding:3px;
+}
+
+.suka365-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    min-height:68px;
+    padding:10px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:.2s;
+}
+
+.suka365-item:hover,
+.rekomen365-item:hover{
+    transform:translateY(-2px);
+    border-color:#d7eaff;
+}
+
+.suka365-item img{
+    flex-shrink:0;
+    width:40px;
+    height:40px;
+    object-fit:cover;
+    border-radius:11px;
+    background:#f1f4f8;
+}
+
+.suka365-name{
+    min-width:0;
+    color:#344054;
+    font-size:11px;
+    font-weight:800;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.rekomen365-list{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:12px;
+}
+
+.rekomen365-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+    min-height:70px;
+    padding:10px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:.2s;
+}
+
+.rekomen365-item img{
+    flex-shrink:0;
+    width:43px;
+    height:43px;
+    object-fit:cover;
+    border-radius:11px;
+    background:#f1f4f8;
+}
+
+.rekomen365-name{
+    min-width:0;
+    color:#344054;
+    font-size:11px;
+    font-weight:800;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+/* ================================
+   NAVIGATION FAKE LOADING
+================================ */
+
+.page-loading{
+    position:fixed;
+    inset:0;
+    z-index:999998;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(5px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .2s,visibility .2s;
+}
+
+.page-loading.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.page-loading-logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:58px;
+    height:58px;
+    border-radius:18px;
+    background:#eaf4ff;
+    color:var(--primary);
+    font-size:26px;
+    margin-bottom:17px;
+    animation:loadingPulse 1s ease-in-out infinite;
+}
+
+.page-loading h3{
+    color:#273449;
+    font-size:15px;
+    font-weight:800;
+}
+
+.page-loading p{
+    color:#9099a8;
+    font-size:11px;
+    margin-top:5px;
+}
+
+.page-loading-bar{
+    width:180px;
+    height:4px;
+    overflow:hidden;
+    background:#e8edf4;
+    border-radius:10px;
+    margin-top:18px;
+}
+
+.page-loading-bar::after{
+    content:"";
+    display:block;
+    width:40%;
+    height:100%;
+    background:var(--primary);
+    border-radius:10px;
+    animation:loadingBar 1s ease-in-out infinite;
+}
+
+@keyframes loadingBar{
+    0%{transform:translateX(-110%)}
+    100%{transform:translateX(360%)}
+}
+
+@keyframes loadingPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+}
+
+/* ================================
+   BONUS EVENT POPUP
+================================ */
+
+.bonus-popup{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .3s,visibility .3s;
+}
+
+.bonus-popup.active{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+
+.bonus-popup-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.76);
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+}
+
+.bonus-popup-content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    width:min(760px,100%);
+    max-height:90vh;
+    transform:scale(.92) translateY(15px);
+    opacity:0;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;
+}
+
+.bonus-popup.active .bonus-popup-content{
+    transform:scale(1) translateY(0);
+    opacity:1;
+}
+
+.bonus-popup-header{
+    width:100%;
+    padding:5px 15px 0;
+    text-align:center;
+    color:#fff;
+}
+
+.bonus-popup-label{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 15px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    color:#ffe58a;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+.bonus-popup-header h2{
+    color:#fff;
+    font-size:clamp(25px,5vw,42px);
+    line-height:1.15;
+    font-weight:900;
+    letter-spacing:-.8px;
+    text-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+
+.bonus-popup-header h2 span{
+    display:block;
+    color:#ffdf65;
+}
+
+.bonus-popup-header p{
+    margin-top:10px;
+    color:rgba(255,255,255,.88);
+    font-size:clamp(12px,2vw,15px);
+    font-weight:500;
+    line-height:1.6;
+}
+
+.bonus-popup-header p strong{
+    color:#ffe477;
+    font-weight:900;
+}
+
+.bonus-popup-line{
+    width:65px;
+    height:3px;
+    border-radius:10px;
+    background:linear-gradient(90deg,#ffdf65,#fff);
+    margin:15px auto 0;
+}
+
+.bonus-popup-image{
+    display:block;
+    width:100%;
+    max-width:920px;
+    max-height:58vh;
+    object-fit:contain;
+    border-radius:18px;
+    box-shadow:0 25px 80px rgba(0,0,0,.55);
+    cursor:pointer;
+}
+
+.bonus-popup-close{
+    position:absolute;
+    top:-13px;
+    right:-13px;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50%;
+    background:rgba(15,15,18,.94);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+    transition:.2s;
+}
+
+.bonus-popup-close:hover{
+    transform:rotate(90deg);
+    background:#111;
+}
+
+/* BONUS PRIZE */
+
+.bonus-prize-box{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:fit-content;
+    max-width:100%;
+    margin:17px auto 5px;
+    padding:12px 27px;
+    border:2px solid #ffe36b;
+    border-radius:16px;
+    background:linear-gradient(135deg,#7a1600,#d62800,#ff7b00,#a51b00);
+    background-size:250% 250%;
+    box-shadow:0 0 15px rgba(255,196,0,.6),0 0 30px rgba(255,100,0,.4);
+    animation:prizeGlow 2s ease-in-out infinite,prizeGradient 5s ease infinite;
+}
+
+.bonus-prize-caption{
+    color:#fff2a3;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.bonus-prize-box strong{
+    color:#fff36a;
+    font-size:clamp(30px,6vw,45px);
+    font-weight:900;
+    line-height:1.2;
+    animation:prizeTextPulse 1.5s ease-in-out infinite;
+}
+
+.bonus-prize-footer{
+    color:#fff;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-align:center;
+}
+
+@keyframes prizeGlow{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.04)}
+}
+
+@keyframes prizeGradient{
+    0%{background-position:0 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0 50%}
+}
+
+@keyframes prizeTextPulse{
+    0%,100%{opacity:1;filter:brightness(1)}
+    50%{opacity:.85;filter:brightness(1.3)}
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media(max-width:900px){
+    .coin-list{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+
+    .rekomen365-list{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px){
+    .header{
+        min-height:59px;
+        padding:10px 15px;
+    }
+
+    .header img{
+        width:35px;
+        height:35px;
+    }
+
+    .header h2{
+        font-size:16px;
+    }
+
+    .container{
+        padding:15px 12px 25px;
+    }
+
+    .title{
+        padding:17px 15px;
+        border-radius:16px;
+        margin-bottom:15px;
+    }
+
+    .title h3{
+        font-size:16px;
+        gap:8px;
+    }
+
+    .title h3 i{
+        width:30px;
+        height:30px;
+        font-size:13px;
+    }
+
+    .title p{
+        font-size:10px;
+        line-height:1.7;
+        padding-left:38px;
+    }
+
+    .coin-list{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .coin-card{
+        min-height:235px;
+        padding:13px 9px 11px;
+        border-radius:15px;
+    }
+
+    .coin-left img{
+        width:55px;
+        height:55px;
+        margin:2px 0 10px;
+    }
+
+    .coin-info{
+        min-height:86px;
+    }
+
+    .coin-info h4{
+        font-size:11px;
+    }
+
+    .coin-info > span{
+        font-size:10px;
+    }
+
+    .coin-price h3{
+        font-size:14px;
+    }
+
+    .coin-price button{
+        min-height:34px;
+        font-size:11px;
+    }
+
+    .product-meta{
+        font-size:9px;
+        gap:4px;
+    }
+
+    .badge-resmi,.badge-instan{
+        font-size:8px;
+        padding:3px 5px;
+    }
+
+    .suka365-box,.rekomen365-box{
+        padding:0 12px;
+        margin-bottom:20px;
+    }
+
+    .suka365-title,.rekomen365-title{
+        font-size:11px;
+        padding:9px 13px;
+    }
+
+    .suka365-list{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+    }
+
+    .suka365-item{
+        min-height:59px;
+        padding:8px;
+        gap:7px;
+    }
+
+    .suka365-item img{
+        width:34px;
+        height:34px;
+    }
+
+    .suka365-name{
+        font-size:10px;
+    }
+
+    .rekomen365-list{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+    }
+
+    .rekomen365-item{
+        min-height:60px;
+        padding:8px;
+        gap:7px;
+    }
+
+    .rekomen365-item img{
+        width:35px;
+        height:35px;
+    }
+
+    .rekomen365-name{
+        font-size:10px;
+    }
+
+    .rating-card{
+        padding:15px;
+    }
+
+    .bonus-popup{
+        padding:15px;
+    }
+
+    .bonus-popup-content{
+        gap:12px;
+        max-height:85vh;
+    }
+
+    .bonus-popup-header{
+        padding:8px 5px 0;
+    }
+
+    .bonus-popup-label{
+        font-size:9px;
+        padding:6px 12px;
+        margin-bottom:9px;
+    }
+
+    .bonus-popup-header h2{
+        font-size:27px;
+    }
+
+    .bonus-popup-header p{
+        font-size:11px;
+        margin-top:7px;
+    }
+
+    .bonus-popup-line{
+        margin-top:11px;
+    }
+
+    .bonus-popup-image{
+        max-height:48vh;
+        border-radius:13px;
+    }
+
+    .bonus-popup-close{
+        width:36px;
+        height:36px;
+        top:-10px;
+        right:-5px;
+        font-size:14px;
+    }
+
+    .bonus-prize-box{
+        padding:10px 18px;
+        margin-top:12px;
+    }
+
+    .bonus-prize-box strong{
+        font-size:30px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+    }
+}
+
+
+
+
+
+/* ================================
+   TOP PEMBELIAN MINGGU INI
+================================ */
+.top-weekly-box {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 22px;
+    padding: 0 18px;
+}
+
+.top-weekly-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+}
+
+.top-weekly-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.top-weekly-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.top-weekly-title i {
+    color: var(--primary);
+}
+
+.top-weekly-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.top-weekly-list::-webkit-scrollbar {
+    display: none;
+}
+
+.top-buyer-card {
+    flex: 0 0 calc((100% - 40px) / 5);
+    min-width: 60px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.top-buyer-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #087cff, #39a3ff);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px rgba(12, 133, 255, 0.22);
+}
+
+.top-buyer-sub {
+    width: 100%;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* POPUP TOPMINGGUAN */
+.topmingguan-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.topmingguan-backdrop.is-open {
+    display: flex;
+}
+
+.topmingguan-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 82vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--text);
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+}
+
+.topmingguan-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topmingguan-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 36px;
+    margin-bottom: 14px;
+}
+
+.topmingguan-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #087cff, #39a3ff);
+    color: #fff;
+    font-size: 21px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topmingguan-email {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.topmingguan-userid {
+    font-size: 12px;
+    color: var(--muted);
+    word-break: break-all;
+}
+
+.topmingguan-history-heading {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.topmingguan-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.topmingguan-history-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+}
+
+.topmingguan-history-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.topmingguan-history-sub {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #475569;
+}
+
+.topmingguan-empty {
+    text-align: center;
+    padding: 18px 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media(max-width:600px){
+    .top-weekly-box{
+        padding:0 2px;
+        margin-bottom:18px;
+    }
+
+    .top-buyer-card{
+        flex:0 0 calc((100% - 32px) / 5);
+        min-width:54px;
+    }
+
+    .top-buyer-avatar{
+        width:42px;
+        height:42px;
+        font-size:15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <img
+        id="logoAplikasi"
+        src="assets/images/page_error_icon.png"
+        alt="Logo Aplikasi"
+    >
+
+    <div>
+        <h2 id="namaAplikasi">Memuat...</h2>
+        <small>Top Up Coin & Layanan Digital</small>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+    <section class="title">
+<h3>
+    <img src="assets/images/android.png" alt="Logo" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;">
+    Pilih Nominal Coin
+</h3>
+
+        <p>
+            Pilih paket coin yang ingin dibeli.
+            <br>
+            Bonus dan diskon hanya berlaku untuk pembelian pertama.
+            Setelah itu, pembelian berikutnya akan menggunakan harga normal.
+        </p>
+
+
+        
+    </section>
+
+<section class="top-weekly-box" aria-label="TOP Pembelian minggu ini">
+    <div class="top-weekly-card">
+        <div class="top-weekly-header">
+            <h3 class="top-weekly-title">
+                <i class="fa-solid fa-crown"></i>
+                TOP Pembelian minggu ini
+            </h3>
+        </div>
+        <div id="topWeeklyBuyersList" class="top-weekly-list"></div>
+    </div>
+</section>
+
+
+<div id="topmingguanModal" class="topmingguan-backdrop" aria-hidden="true">
+    <div class="topmingguan-dialog" role="dialog" aria-modal="true" aria-labelledby="topmingguanTitle">
+        <button type="button" id="topmingguanCloseBtn" class="topmingguan-close" aria-label="Tutup popup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="topmingguan-profile">
+            <div id="topmingguanAvatar" class="topmingguan-avatar">A</div>
+            <div class="topmingguan-meta">
+                <div id="topmingguanTitle" class="topmingguan-email">ab**@gmai...</div>
+                <div id="topmingguanUserId" class="topmingguan-userid">USR0000000000000</div>
+            </div>
+        </div>
+
+        <div class="topmingguan-history-heading">History Pembelian</div>
+        <div id="topmingguanHistoryList" class="topmingguan-history-list"></div>
+    </div>
+</div>
+
+
+
+
+
+    <div id="coinList" class="coin-list">
+        <div class="loading">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            Memuat paket coin...
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <div id="ratingBox"></div>
+
+</main>
+
+<!-- REKOMENDASI -->
+<section class="suka365-box">
+    <h3 class="suka365-title">
+        Rekomendasi Pilihan Untuk Kamu
+    </h3>
+
+    <div id="suka365List" class="suka365-list"></div>
+</section>
+
+<!-- APLIKASI LAIN -->
+<section class="rekomen365-box">
+    <h3 class="rekomen365-title">
+        Aplikasi & Layanan Lainnya
+    </h3>
+
+    <div id="rekomen365List" class="rekomen365-list"></div>
+</section>
+
+<!-- FAKE LOADING NAVIGASI -->
+<div class="page-loading" id="pageLoading">
+    <div class="page-loading-logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+    </div>
+
+    <h3>Menyiapkan Pesanan...</h3>
+    <p>Mohon tunggu, sedang mengarahkan kamu.</p>
+
+    <div class="page-loading-bar"></div>
+</div>
+
+<!-- BONUS EVENT POPUP -->
+<div id="bonusEventPopup" class="bonus-popup">
+
+    <div class="bonus-popup-overlay"></div>
+
+    <div class="bonus-popup-content">
+
+        <button
+            type="button"
+            class="bonus-popup-close"
+            id="bonusPopupClose"
+            aria-label="Tutup popup"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="bonus-popup-header">
+
+            <span class="bonus-popup-label">
+                <i class="fa-solid fa-gift"></i>
+                SPECIAL BONUS EVENT
+            </span>
+
+            <h2>
+                AYOOO <span>TOP-UP SEKARANG!</span>
+            </h2>
+
+            <p>
+                Dapatkan Perkalian <strong>BONUS UANG</strong>
+                dan nikmati keuntungan lebih besar!
+            </p>
+
+            <div class="bonus-prize-box">
+
+                <span class="bonus-prize-caption">
+                    <i class="fa-solid fa-trophy"></i>
+                    TOTAL BONUS HADIAH
+                </span>
+
+                <strong>Rp 10.000.000</strong>
+
+                <span class="bonus-prize-footer">
+                    <i class="fa-solid fa-sparkles"></i>
+                    KESEMPATAN BONUS MENANTIMU!
+                    <i class="fa-solid fa-sparkles"></i>
+                </span>
+
+            </div>
+
+            <div class="bonus-popup-line"></div>
+        </div>
+
+        <img
+            src="https://res.cloudinary.com/yiqzinpc/image/upload/f_auto,q_auto:eco,w_1080,c_limit/v1794986362/u51yc7ktq17rm4pwfvye.png"
+            alt="Bonus Event Top Up"
+            class="bonus-popup-image"
+            id="bonusPopupImage"
+        >
+
+    </div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* =========================================
+   FIREBASE CONFIGURATION
+========================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    authDomain: "users-96dc5.firebaseapp.com",
+    databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+/* =========================================
+   ELEMENT
+========================================= */
+
+const params = new URLSearchParams(location.search);
+const namaApp = params.get("app");
+
+const logoAplikasi = document.getElementById("logoAplikasi");
+const namaAplikasi = document.getElementById("namaAplikasi");
+const coinList = document.getElementById("coinList");
+
+const rekomen365List = document.getElementById("rekomen365List");
+const suka365List = document.getElementById("suka365List");
+
+const pageLoading = document.getElementById("pageLoading");
+
+
+/* =========================================
+   HELPER
+========================================= */
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[char];
+    });
+}
+
+function formatRupiah(value){
+    return "Rp " + Number(value || 0).toLocaleString("id-ID");
+}
+
+function safeImageURL(value,fallback=""){
+    const url = String(value || "").trim();
+
+    if(!url) return fallback;
+
+    try{
+        const parsed = new URL(url,location.href);
+
+        if(parsed.protocol === "https:" || parsed.protocol === "http:"){
+            return escapeHTML(parsed.href);
+        }
+    }catch(error){}
+
+    return fallback;
+}
+
+function showEmpty(element,title,message,icon="fa-box-open"){
+    element.innerHTML = `
+        <div class="empty-state">
+            <i class="fa-solid ${icon}"></i>
+            <h4>${escapeHTML(title)}</h4>
+            <p>${escapeHTML(message)}</p>
+        </div>
+    `;
+}
+
+
+/* =========================================
+   FAKE LOADING SKELETON
+========================================= */
+
+function showCoinSkeleton(){
+
+    coinList.innerHTML = Array.from({length:8},()=>`
+        <div class="skeleton-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-button"></div>
+        </div>
+    `).join("");
+
+}
+
+
+/* =========================================
+   FAKE LOADING NAVIGASI
+========================================= */
+
+function showPageLoading(){
+
+    pageLoading.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+}
+
+function hidePageLoading(){
+
+    pageLoading.classList.remove("active");
+    document.body.style.overflow = "";
+
+}
+
+
+/* =========================================
+   REKOMENDASI APLIKASI
+========================================= */
+
+const sukaRef = ref(db,"Top-up_aplikasi");
+
+onValue(sukaRef,(snap)=>{
+
+    suka365List.innerHTML = "";
+
+    if(!snap.exists()){
+        return;
+    }
+
+    snap.forEach((child)=>{
+
+        const g = child.val() || {};
+        const key = child.key;
+
+        const item = document.createElement("div");
+        item.className = "suka365-item";
+        item.dataset.appKey = key;
+
+        const image = safeImageURL(g.logoAplikasi,"");
+
+        item.innerHTML = `
+            ${image ? `
+                <img src="${image}" alt=""
+                     onerror="this.style.display='none'">
+            ` : ""}
+
+            <div class="suka365-name">
+                ${escapeHTML(g.nama || g.aplikasi || key)}
+            </div>
+        `;
+
+        suka365List.appendChild(item);
+
+    });
+
+});
+
+
+window.openSuka365 = function(key){
+
+    location.href =
+        `halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
+
+};
+
+suka365List.addEventListener("click",function(event){
+
+    const item = event.target.closest(".suka365-item");
+
+    if(!item) return;
+
+    const key = item.dataset.appKey;
+
+    if(key){
+        window.openSuka365(key);
+    }
+
+});
+
+
+/* =========================================
+   APLIKASI & LAYANAN LAINNYA
+========================================= */
+
+const mobileRef = ref(db,"Top-up game-Mobile");
+
+onValue(mobileRef,(snap)=>{
+
+    rekomen365List.innerHTML = "";
+
+    if(!snap.exists()){
+        return;
+    }
+
+    snap.forEach((child)=>{
+
+        const g = child.val() || {};
+        const id = child.key;
+
+        const nama = String(g.nama || "-");
+        const namaPendek = nama.split(" ").slice(0,5).join(" ")
+            + (nama.split(" ").length > 5 ? "..." : "");
+
+        const item = document.createElement("div");
+        item.className = "rekomen365-item";
+        item.dataset.mobileId = id;
+
+        const image = safeImageURL(g.thumbnail,"");
+
+        item.innerHTML = `
+            ${image ? `
+                <img src="${image}" alt=""
+                     onerror="this.style.display='none'">
+            ` : ""}
+
+            <div class="rekomen365-name">
+                ${escapeHTML(namaPendek)}
+            </div>
+        `;
+
+        rekomen365List.appendChild(item);
+
+    });
+
+});
+
+
+window.openRekomen365 = function(id){
+
+    location.href =
+        "Halaman_mobile.html?id=" + encodeURIComponent(id);
+
+};
+
+rekomen365List.addEventListener("click",function(event){
+
+    const item = event.target.closest(".rekomen365-item");
+
+    if(!item) return;
+
+    const id = item.dataset.mobileId;
+
+    if(id){
+        window.openRekomen365(id);
+    }
+
+});
+
+
+/* =========================================
+   LOAD DATA COIN
+========================================= */
+
+async function loadData(){
+
+    showCoinSkeleton();
+
+    const startTime = Date.now();
+
+    try{
+
+        if(!namaApp){
+
+            showEmpty(
+                coinList,
+                "Aplikasi tidak ditemukan",
+                "Silakan pilih aplikasi terlebih dahulu."
+            );
+
+            namaAplikasi.innerText = "Top Up Coin";
+
+            return;
+        }
+
+        const snap = await get(
+            ref(db,`Top-up_aplikasi/${namaApp}`)
+        );
+
+        /*
+           Minimal durasi skeleton agar loading
+           terasa halus seperti aplikasi marketplace.
+        */
+
+        const elapsed = Date.now() - startTime;
+        const minimumLoading = 650;
+
+        if(elapsed < minimumLoading){
+            await new Promise(resolve =>
+                setTimeout(resolve,minimumLoading - elapsed)
+            );
+        }
+
+        if(!snap.exists()){
+
+            showEmpty(
+                coinList,
+                "Data tidak ditemukan",
+                "Paket coin untuk aplikasi ini belum tersedia."
+            );
+
+            namaAplikasi.innerText = namaApp;
+
+            return;
+        }
+
+        const data = snap.val() || {};
+
+
+        /* =========================================
+           RATING SUMMARY
+        ========================================= */
+
+        let totalNilai = 0;
+        let jumlahProduk = 0;
+
+        let bintang = {
+            5:0,
+            4:0,
+            3:0,
+            2:0,
+            1:0
+        };
+
+        Object.entries(data).forEach(([key,item])=>{
+
+            if(!key.startsWith("item")) return;
+
+            item = item || {};
+
+            let rating = parseFloat(item.rating || 0);
+
+            if(rating > 0){
+
+                totalNilai += rating;
+                jumlahProduk++;
+
+                let bulat = Math.max(1,Math.min(5,Math.round(rating)));
+
+                if(bintang[bulat] !== undefined){
+                    bintang[bulat]++;
+                }
+
+            }
+
+        });
+
+        let rataRata = jumlahProduk
+            ? (totalNilai / jumlahProduk).toFixed(1)
+            : "0.0";
+
+
+        document.getElementById("ratingBox").innerHTML = `
+
+            <div class="rating-card">
+
+                <h3 class="rating-heading">
+                    <i class="fa-solid fa-star"></i>
+                    Ulasan Produk
+                </h3>
+
+                <div class="rating-summary">
+
+                    <div class="rating-number">
+                        ${rataRata}
+                    </div>
+
+                    <div>
+                        <div class="rating-stars">
+                            ★★★★★
+                        </div>
+
+                        <div class="rating-subtitle">
+                            Dari ${jumlahProduk} item
+                        </div>
+                    </div>
+
+                </div>
+
+                ${[5,4,3,2,1].map(n=>`
+
+                    <div class="rating-row">
+
+                        <span>${n}</span>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <div class="rating-bar">
+
+                            <div class="rating-bar-fill"
+                                style="width:${jumlahProduk ? (bintang[n]/jumlahProduk*100) : 0}%">
+                            </div>
+
+                        </div>
+
+                        <span>${bintang[n]}</span>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        `;
+
+
+        /* =========================================
+           NAMA DAN LOGO APLIKASI
+        ========================================= */
+
+        namaAplikasi.innerText = data.nama || namaApp;
+
+        logoAplikasi.src = safeImageURL(
+            data.logoAplikasi,
+            "assets/images/agencylogo.png"
+        );
+
+
+        /* =========================================
+           RENDER COIN
+        ========================================= */
+
+        coinList.innerHTML = "";
+
+        let jumlahItem = 0;
+
+        Object.entries(data).forEach(([key,item])=>{
+
+            if(!key.startsWith("item")) return;
+
+            item = item || {};
+            jumlahItem++;
+
+            const habis = Number(item.stock || 0) <= 0;
+
+            const namaCoin = escapeHTML(item.namaCoin || key);
+
+            const hargaAwal = formatRupiah(item.hargaAwal);
+            const hargaPromo = formatRupiah(item.hargaPromo);
+
+            const logoCoin = safeImageURL(
+                item.logoCoin,
+                "https://via.placeholder.com/60"
+            );
+
+            const rating = escapeHTML(item.rating || "0.0");
+            const terjual = escapeHTML(item.terjual || "0");
+
+            const badgeHTML = data.diverifikasi ? `
+
+                <div class="product-badges">
+
+                    <div class="badge-resmi">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Resmi
+                    </div>
+
+                    <div class="badge-instan">
+                        <img
+                            src="https://res.cloudinary.com/yiqzinpc/image/upload/f_auto,q_auto:eco,w_1080,c_limit/v1793091017/mm3zwmvntha2ty6wvwqu.webp"
+                            alt=""
+                        >
+                        Instan
+                    </div>
+
+                  
+
+                </div>
+
+            ` : "";
+
+
+            const card = document.createElement("div");
+
+            card.className = "coin-card" + (habis ? " sold-out" : "");
+
+            card.innerHTML = `
+
+                <div class="coin-left">
+
+                    <img
+                        src="${logoCoin}"
+                        alt="${namaCoin}"
+                        onerror="this.src='https://via.placeholder.com/60'"
+                    >
+
+                    <div class="coin-info">
+
+                        <h4>${namaCoin}</h4>
+
+                        <span>${hargaAwal}</span>
+
+                        ${badgeHTML}
+
+                        <div class="product-meta">
+
+                            <span class="rating">
+                                <i class="fa-solid fa-star"></i>
+                                ${rating}
+                            </span>
+
+                            <span class="divider">|</span>
+
+                            <span class="sold">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                ${terjual} Terjual
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="coin-price">
+
+                    <h3>${hargaPromo}</h3>
+
+                    ${
+                        habis
+                        ? `
+                            <button disabled>
+                                <i class="fa-solid fa-ban"></i>
+                                Stock Habis
+                            </button>
+                        `
+                        : `
+                            <button type="button" class="choose-coin-btn">
+                                Pilih Paket
+                            </button>
+                        `
+                    }
+
+                </div>
+
+            `;
+
+            if(!habis){
+
+                card.dataset.app = namaApp;
+                card.dataset.item = key;
+
+                card.addEventListener("click",function(event){
+
+                    if(event.target.closest("button") || event.target.closest(".coin-card")){
+
+                        window.cekLogin(
+                            card.dataset.app,
+                            card.dataset.item
+                        );
+
+                    }
+
+                });
+
+            }
+
+            coinList.appendChild(card);
+
+        });
+
+
+        if(jumlahItem === 0){
+
+            showEmpty(
+                coinList,
+                "Belum ada paket coin",
+                "Paket untuk aplikasi ini belum tersedia."
+            );
+
+        }
+
+    }catch(error){
+
+        console.error("Gagal memuat data coin:",error);
+
+        showEmpty(
+            coinList,
+            "Gagal memuat paket",
+            "Periksa koneksi internet kamu lalu coba kembali.",
+            "fa-triangle-exclamation"
+        );
+
+    }
+
+}
+
+loadData();
+
+
+/* =========================================
+   CEK LOGIN DAN CHECKOUT
+========================================= */
+
+window.cekLogin = function(appName,item){
+
+    const usersid = localStorage.getItem("usersid");
+
+    const checkoutURL =
+        `checkout.html?app=${encodeURIComponent(appName)}&item=${encodeURIComponent(item)}`;
+
+    showPageLoading();
+
+    if(!usersid){
+
+        const registerURL =
+            `register_topup.html?redirect=${encodeURIComponent(checkoutURL)}`;
+
+        setTimeout(()=>{
+            location.href = registerURL;
+        },500);
+
+        return;
+    }
+
+    setTimeout(()=>{
+        location.href = checkoutURL;
+    },500);
+
+};
+
+
+/* =========================================
+   PROTEKSI HALAMAN
+========================================= */
+
+document.addEventListener("contextmenu",e=>{
+    e.preventDefault();
+});
+
+document.addEventListener("copy",e=>{
+    e.preventDefault();
+});
+
+document.addEventListener("cut",e=>{
+    e.preventDefault();
+});
+
+document.addEventListener("selectstart",e=>{
+    e.preventDefault();
+});
+
+document.addEventListener("dragstart",e=>{
+
+    if(e.target.tagName === "IMG"){
+        e.preventDefault();
+    }
+
+});
+
+document.addEventListener("keydown",e=>{
+
+    if(
+        (e.ctrlKey && ["s","u","c"].includes(e.key.toLowerCase()))
+        || e.key === "F12"
+    ){
+        e.preventDefault();
+    }
+
+});
+
+
+let lastTouch = 0;
+
+document.addEventListener("touchend",e=>{
+
+    let now = Date.now();
+
+    if(now - lastTouch < 300){
+        e.preventDefault();
+    }
+
+    lastTouch = now;
+
+},{passive:false});
+
+
+document.addEventListener("gesturestart",e=>{
+    e.preventDefault();
+});
+
+
+/* =========================================
+   BONUS EVENT POPUP
+========================================= */
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    const popup = document.getElementById("bonusEventPopup");
+
+    const closeBtn = document.getElementById("bonusPopupClose");
+
+    const overlay = popup.querySelector(".bonus-popup-overlay");
+
+    const popupImage = document.getElementById("bonusPopupImage");
+
+
+    /* TAMPILKAN POPUP */
+
+    setTimeout(()=>{
+
+        popup.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    },500);
+
+
+    /* TUTUP POPUP */
+
+    function closeBonusPopup(){
+
+        popup.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    closeBtn.addEventListener("click",function(e){
+
+        e.stopPropagation();
+
+        closeBonusPopup();
+
+    });
+
+
+    overlay.addEventListener("click",function(){
+
+        closeBonusPopup();
+
+    });
+
+
+    popupImage.addEventListener("click",function(){
+
+        window.location.href = "pengertian_bonus.html";
+
+    });
+
+
+    document.addEventListener("keydown",function(e){
+
+        if(
+            e.key === "Escape" &&
+            popup.classList.contains("active")
+        ){
+
+            closeBonusPopup();
+
+        }
+
+    });
+
+});
+
+
+
+
+(function () {
+    const container = document.getElementById("topWeeklyBuyersList");
+    const modal = document.getElementById("topmingguanModal");
+    const closeBtn = document.getElementById("topmingguanCloseBtn");
+    const avatarEl = document.getElementById("topmingguanAvatar");
+    const emailEl = document.getElementById("topmingguanTitle");
+    const userIdEl = document.getElementById("topmingguanUserId");
+    const historyListEl = document.getElementById("topmingguanHistoryList");
+
+    if (!container || !modal) return;
+
+    let usersMap = new Map();
+    let historiesByUser = new Map();
+    let sessionShuffleOrder = null;
+    let activeUserId = null;
+
+    function maskEmail(email) {
+        if (typeof email !== "string" || !email.includes("@")) {
+            return "us**@gmai...";
+        }
+        const parts = email.trim().toLowerCase().split("@");
+        const local = parts[0] || "";
+        const domain = (parts[1] || "").split(".")[0] || "";
+        return `${local.slice(0, 2) || "u"}**@${domain.slice(0, 4) || "gmai"}...`;
+    }
+
+    function getInitial(user) {
+        const emailPrefix =
+            typeof user?.email === "string" ? user.email.trim().split("@")[0] : "";
+        const source = emailPrefix || user?.nama || user?.name || user?.usersid || "U";
+        const match = String(source).match(/[A-Za-z0-9]/);
+        return match ? match[0].toUpperCase() : "U";
+    }
+
+    function formatMonthTime(ts) {
+        const num = Number(ts) || 0;
+        if (!num) return "-";
+        const date = new Date(num);
+        const month = date.toLocaleString("id-ID", { month: "short" });
+        const time = date.toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        }).replace(".", ":");
+        return `${month} ${time}`;
+    }
+
+    function shuffleArray(items) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function getShuffledBuyers(items) {
+        const ids = items.map((item) => item.id);
+        if (!sessionShuffleOrder) {
+            sessionShuffleOrder = shuffleArray(ids);
+        } else {
+            const currentSet = new Set(ids);
+            sessionShuffleOrder = sessionShuffleOrder.filter((id) => currentSet.has(id));
+            const existingSet = new Set(sessionShuffleOrder);
+            sessionShuffleOrder = sessionShuffleOrder.concat(
+                shuffleArray(ids.filter((id) => !existingSet.has(id)))
+            );
+        }
+        const orderIndex = new Map(sessionShuffleOrder.map((id, idx) => [id, idx]));
+        return items
+            .slice()
+            .sort((a, b) => (orderIndex.get(a.id) ?? 0) - (orderIndex.get(b.id) ?? 0));
+    }
+
+    function normalizeHistoryItem(tx, fallbackUserId) {
+        return {
+            userId: tx?.usersid || tx?.userId || fallbackUserId,
+            app: tx?.aplikasi || tx?.produk || "Top-up",
+            item: tx?.itemNama || tx?.paket || "Coin",
+            price: Number(tx?.total ?? tx?.itemHarga ?? tx?.harga ?? 0) || 0,
+            status: "Berhasil",
+            createdAt: Number(tx?.dibuatPada || tx?.createdAt) || 0
+        };
+    }
+
+    function renderModalHistory(userId) {
+        const items = (historiesByUser.get(userId) || [])
+            .slice()
+            .sort((a, b) => b.createdAt - a.createdAt);
+
+        if (!items.length) {
+            historyListEl.innerHTML = `<div class="topmingguan-empty">Belum ada history pembelian.</div>`;
+            return;
+        }
+
+        historyListEl.innerHTML = items
+            .map(
+                (tx) => `
+                    <div class="topmingguan-history-item">
+                        <div class="topmingguan-history-top">
+                            <span>${escapeHTML(tx.app)} • ${escapeHTML(tx.item)}</span>
+                            <span>${escapeHTML(formatRupiah(tx.price))}</span>
+                        </div>
+                        <div class="topmingguan-history-sub">
+                            <span>Status: ${escapeHTML(tx.status)}</span>
+                            <span>${escapeHTML(formatMonthTime(tx.createdAt))}</span>
+                        </div>
+                    </div>
+                `
+            )
+            .join("");
+    }
+
+    function openTopmingguanPopup(userId) {
+        const user = usersMap.get(userId) || { id: userId, usersid: userId, email: "" };
+        activeUserId = userId;
+        avatarEl.textContent = getInitial(user);
+        emailEl.textContent = maskEmail(user.email);
+        userIdEl.textContent = user.usersid || user.id;
+        renderModalHistory(userId);
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeTopmingguanPopup() {
+        activeUserId = null;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    closeBtn?.addEventListener("click", closeTopmingguanPopup);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeTopmingguanPopup();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+            closeTopmingguanPopup();
+        }
+    });
+    container.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-topmingguan-user]");
+        if (card) openTopmingguanPopup(card.dataset.topmingguanUser);
+    });
+
+    function renderTopBuyers() {
+        if (!historiesByUser.size) {
+            container.innerHTML = "";
+            return;
+        }
+        const buyers = Array.from(historiesByUser.keys()).map((userId) => {
+            const user = usersMap.get(userId) || { id: userId, usersid: userId, email: "" };
+            return {
+                ...user,
+                id: userId,
+                initial: getInitial(user),
+                maskedEmail: maskEmail(user.email)
+            };
+        });
+        container.innerHTML = getShuffledBuyers(buyers)
+            .map(
+                (u) => `
+                    <button
+                        type="button"
+                        class="top-buyer-card"
+                        data-topmingguan-user="${escapeHTML(u.id)}"
+                        title="${escapeHTML(u.maskedEmail)}"
+                    >
+                        <div class="top-buyer-avatar">${escapeHTML(u.initial)}</div>
+                        <div class="top-buyer-sub">${escapeHTML(u.maskedEmail)}</div>
+                    </button>
+                `
+            )
+            .join("");
+    }
+
+    onValue(ref(db, "users_topup"), (snapshot) => {
+        const raw = snapshot.val();
+        usersMap.clear();
+        if (raw && typeof raw === "object") {
+            Object.entries(raw).forEach(([key, val]) => {
+                if (!val || typeof val !== "object") return;
+                const id = val.usersid || key;
+                usersMap.set(id, { id, ...val });
+            });
+        }
+        renderTopBuyers();
+        if (activeUserId && modal.classList.contains("is-open")) {
+            openTopmingguanPopup(activeUserId);
+        }
+    });
+
+    onValue(ref(db, "History_Topup"), (snapshot) => {
+        const raw = snapshot.val();
+        historiesByUser.clear();
+        if (raw && typeof raw === "object") {
+            Object.entries(raw).forEach(([userKey, bucket]) => {
+                if (!bucket || typeof bucket !== "object") return;
+                const pushTx = (tx) => {
+                    if (!tx || typeof tx !== "object") return;
+                    const normalized = normalizeHistoryItem(tx, userKey);
+                    const list = historiesByUser.get(normalized.userId) || [];
+                    list.push(normalized);
+                    historiesByUser.set(normalized.userId, list);
+                };
+                const isDirect = "total" in bucket || "itemHarga" in bucket || "usersid" in bucket;
+                if (isDirect) pushTx(bucket);
+                else Object.values(bucket).forEach(pushTx);
+            });
+        }
+        renderTopBuyers();
+        if (activeUserId && modal.classList.contains("is-open")) {
+            renderModalHistory(activeUserId);
+        }
+    });
+})();
+
+
+</script>
+
+</body>
+</html>

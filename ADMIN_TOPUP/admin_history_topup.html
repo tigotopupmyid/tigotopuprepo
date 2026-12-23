@@ -1,0 +1,1426 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Topup Panel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,Arial,sans-serif;
+}
+
+body{
+    background:#eef2ff;
+    color:#222;
+}
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:99;
+    background:linear-gradient(135deg,#5b24ff,#7a5cff);
+    color:#fff;
+    padding:18px;
+    font-size:20px;
+    font-weight:700;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.container{
+    padding:15px;
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:22px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    border:1px solid #ececff;
+    transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+}
+
+/* KARTU YANG DITANDAI SUKSES */
+.card.is-success{
+    background:#5dff95;
+    border:1px solid #86efac;
+    box-shadow:0 10px 30px rgba(22,163,74,.13);
+    color:#14532d;
+}
+
+.card.is-success .title{color:#14532d;}
+.card.is-success .subtitle{color:#39734e;}
+.card.is-success .label{color:#39734e;}
+.card.is-success .value{color:#14532d;}
+.card.is-success .total{color:#15803d;}
+.card.is-success .row{border-bottom-color:#bbf7d0;}
+.card.is-success .row:last-child{border-bottom:none;}
+.card.is-success .badge{
+    background:#bbf7d0;
+    color:#166534;
+}
+.card.is-success .logo{
+    background:#fff;
+    border-color:#bbf7d0;
+}
+
+.top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.avatar{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#eee;
+    border:2px solid #ddd;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    border-radius:14px;
+    background:#fff;
+    object-fit:contain;
+    border:1px solid #eee;
+    padding:6px;
+}
+
+.flex{
+    flex:1;
+    min-width:0;
+}
+
+.title{
+    font-size:17px;
+    font-weight:700;
+    color:#222;
+    overflow-wrap:anywhere;
+}
+
+.subtitle{
+    font-size:13px;
+    color:#777;
+    margin-top:2px;
+    overflow-wrap:anywhere;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:8px 0;
+    border-bottom:1px dashed #eee;
+    font-size:14px;
+}
+
+.row:last-child{border:none;}
+
+.label{color:#777;}
+
+.value{
+    font-weight:600;
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+.total{
+    font-size:18px;
+    font-weight:700;
+    color:#5b24ff;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:18px;
+}
+
+.btn{
+    flex:1;
+    min-width:100px;
+    border:none;
+    padding:12px;
+    border-radius:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover{transform:scale(.98);}
+
+.btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.approve{
+    background:#19b34a;
+    color:#fff;
+}
+
+.reject{
+    background:#ff3b30;
+    color:#fff;
+}
+
+.pending{
+    background:#ffc107;
+    color:#222;
+}
+
+.delete{
+    background:#111;
+    color:#fff;
+}
+
+/* TOMBOL PENANDA SUKSES */
+.success-toggle{
+    background:#16a34a;
+    color:#fff;
+}
+
+.success-toggle.active{
+    background:#14532d;
+    color:#fff;
+}
+
+.card.is-success .success-toggle{
+    background:#14532d;
+    color:#fff;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:99px;
+    font-size:12px;
+    font-weight:700;
+    display:inline-block;
+}
+
+.Sukses{
+    background:#d4ffe3;
+    color:#15803d;
+}
+
+.Gagal{
+    background:#ffe0e0;
+    color:#d11a2a;
+}
+
+.Pending{
+    background:#e0f1ff;
+    color:#007bff;
+}
+
+.Menunggu{
+    background:#fff4d8;
+    color:#b97700;
+}
+
+.empty{
+    padding:40px;
+    text-align:center;
+    color:#888;
+    font-size:15px;
+}
+
+.copy-info{
+    background:linear-gradient(135deg,#5b24ff,#7a5cff);
+    color:#fff;
+    flex:1 1 100%;
+}
+
+.copy-info:active{transform:scale(.98);}
+
+.restock-info{
+    background:linear-gradient(135deg,#f59e0b,#ea580c);
+    color:#fff;
+    flex:1 1 100%;
+}
+
+.wa-copy{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:9px 13px;
+    border:1px solid #bbf7d0;
+    border-radius:10px;
+    background:#ecfdf3;
+    color:#15803d;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+}
+
+.wa-copy i{
+    font-size:13px;
+    color:#16a34a;
+}
+
+.wa-copy:hover{
+    background:#dcfce7;
+    border-color:#86efac;
+    transform:translateY(-1px);
+    box-shadow:0 3px 10px rgba(22,163,74,.12);
+}
+
+.wa-copy:active{transform:scale(.96);}
+
+.wa-copy:focus-visible{
+    outline:3px solid rgba(34,197,94,.25);
+    outline-offset:2px;
+}
+
+.wa-copy.unavailable{
+    background:#f3f4f6;
+    color:#9ca3af;
+    border-color:#e5e7eb;
+    cursor:not-allowed;
+    box-shadow:none;
+    transform:none;
+}
+
+@media(max-width:480px){
+    .container{padding:10px;}
+    .card{
+        padding:14px;
+        border-radius:17px;
+    }
+    .top{gap:9px;}
+    .avatar{
+        width:48px;
+        height:48px;
+    }
+    .logo{
+        width:42px;
+        height:42px;
+    }
+    .row{font-size:13px;}
+    .btn{
+        padding:11px 8px;
+        font-size:12px;
+    }
+    .wa-copy{
+        padding:8px 9px;
+        font-size:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Admin Topup Panel
+</div>
+
+<div class="container" id="list">
+    Loading...
+</div>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update,
+    remove,
+    set
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+const firebaseConfig = {
+    apiKey:"AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    authDomain:"users-96dc5.firebaseapp.com",
+    databaseURL:"https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:"users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const listEl = document.getElementById("list");
+
+/*
+    PENANDA SUKSES DISIMPAN DI FIREBASE:
+    Admin_Topup_Success/{uid}/{id_transaksi}
+
+    Nilai true  = card hijau
+    Data dihapus = card putih
+*/
+
+
+/* ==========================================
+   TOGGLE PENANDA SUKSES FIREBASE
+========================================== */
+
+window.toggleSuccessCard = async(button,uid,id)=>{
+
+    if(button.disabled) return;
+
+    const card = button.closest(".card");
+    if(!card) return;
+
+    const successRef = ref(
+        db,
+        `Admin_Topup_Success/${uid}/${id}`
+    );
+
+    const sedangSukses = card.classList.contains("is-success");
+
+    button.disabled = true;
+
+    try{
+
+        if(sedangSukses){
+
+            // Hapus penanda sukses dari Firebase
+            await remove(successRef);
+
+            card.classList.remove("is-success");
+            button.classList.remove("active");
+            button.innerHTML = "✓ Sukses";
+
+        }else{
+
+            // Simpan penanda sukses ke Firebase
+            await set(successRef,true);
+
+            card.classList.add("is-success");
+            button.classList.add("active");
+            button.innerHTML = "✓ Sudah Sukses";
+
+        }
+
+    }catch(error){
+
+        console.error("Gagal menyimpan penanda sukses:",error);
+
+        alert(
+            "Gagal menyimpan penanda Sukses ke Firebase.\n\n" +
+            "Periksa koneksi internet dan Firebase Database Rules."
+        );
+
+    }finally{
+
+        button.disabled = false;
+
+    }
+
+};
+
+
+/* ==========================================
+   LOAD SEMUA TRANSAKSI
+========================================== */
+
+loadAll();
+
+async function loadAll(){
+
+    try{
+
+        const snap = await get(
+            ref(db,"History_Topup")
+        );
+
+        let usersData = {};
+
+        try{
+
+            const usersSnap = await get(
+                ref(db,"users_topup")
+            );
+
+            if(usersSnap.exists()){
+                usersData = usersSnap.val() || {};
+            }
+
+        }catch(error){
+
+            console.warn(
+                "Data profil users_topup tidak dapat dimuat:",
+                error
+            );
+
+        }
+
+        /*
+            Ambil seluruh penanda sukses dari Firebase.
+            Dengan demikian perangkat lain juga membaca
+            status warna card yang sama.
+        */
+
+        let successData = {};
+
+        try{
+
+            const successSnap = await get(
+                ref(db,"Admin_Topup_Success")
+            );
+
+            if(successSnap.exists()){
+                successData = successSnap.val() || {};
+            }
+
+        }catch(error){
+
+            console.warn(
+                "Data penanda sukses tidak dapat dimuat:",
+                error
+            );
+
+        }
+
+        if(!snap.exists()){
+
+            listEl.innerHTML = `
+                <div class="empty">Belum ada transaksi.</div>
+            `;
+
+            return;
+
+        }
+
+        const data = snap.val();
+        const transactions = [];
+
+        Object.entries(data).forEach(([uid,user])=>{
+
+            if(!user || typeof user !== "object") return;
+
+            Object.entries(user).forEach(([id,item])=>{
+
+                if(!item || typeof item !== "object") return;
+
+                const userProfile = usersData[uid] || {};
+
+                const nomorWa =
+                    item.nomorWa ||
+                    item.nomorWA ||
+                    item.noWa ||
+                    item.noWA ||
+                    item.whatsapp ||
+                    item.WhatsApp ||
+                    item.nomorhp ||
+                    item.nomorHp ||
+                    item.phone ||
+                    item.telepon ||
+                    userProfile.nomorWa ||
+                    userProfile.nomorWA ||
+                    userProfile.noWa ||
+                    userProfile.noWA ||
+                    userProfile.whatsapp ||
+                    userProfile.WhatsApp ||
+                    userProfile.nomorhp ||
+                    userProfile.nomorHp ||
+                    userProfile.phone ||
+                    userProfile.telepon ||
+                    "";
+
+                transactions.push({
+                    uid,
+                    id,
+                    item,
+                    nomorWa:String(nomorWa || "").trim(),
+                    timestamp:Number(item.dibuatPada || 0)
+                });
+
+            });
+
+        });
+
+        transactions.sort((a,b)=>b.timestamp-a.timestamp);
+
+        let html = "";
+
+        transactions.forEach(({uid,id,item,nomorWa})=>{
+
+            const isSuccess =
+                successData?.[uid]?.[id] === true;
+
+            const tanggal = item.dibuatPada
+                ? new Date(Number(item.dibuatPada)).toLocaleString("id-ID",{
+                    day:"2-digit",
+                    month:"long",
+                    year:"numeric",
+                    hour:"2-digit",
+                    minute:"2-digit",
+                    hour12:false
+                }).replace(/\./g,":")
+                : "-";
+
+            html += `
+                <div class="card ${isSuccess ? "is-success" : ""}">
+
+                    <div class="top">
+
+                        <img
+                            class="avatar"
+                            src="${item.profil || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'}"
+                        >
+
+                        <img
+                            class="logo"
+                            src="${item.logoAplikasi || item.produkThumbnail || 'https://cdn-icons-png.flaticon.com/512/1828/1828640.png'}"
+                        >
+
+                        <div class="flex">
+
+                            <div class="title">
+                                ${item.aplikasi || item.produk || "-"}
+                            </div>
+
+                            <div class="subtitle">
+                                ${item.email || "-"}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Nomor WhatsApp</div>
+
+                        <div class="value">
+                            ${nomorWa
+                                ? `<button type="button" class="wa-copy" onclick="copyWhatsApp('${encodeURIComponent(nomorWa)}')" title="Klik untuk menyalin nomor WhatsApp">${nomorWa}<small><i class="fa-solid fa-copy"></i></small></button>`
+                                : `<button type="button" class="wa-copy unavailable" disabled>Nomor tidak tersedia</button>`
+                            }
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Nama Akun</div>
+                        <div class="value">${item.namaAkun || "-"}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">ID Akun</div>
+                        <div class="value">${item.idAkun || "-"}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Paket</div>
+                        <div class="value">${item.paket || item.itemNama || "-"}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Pembayaran</div>
+                        <div class="value">${item.namaBank || "-"}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Total</div>
+                        <div class="total">
+                            Rp ${Number(item.total || 0).toLocaleString("id-ID")}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Tanggal & Waktu</div>
+                        <div class="value">${tanggal}</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="label">Status</div>
+
+                        <div>
+                            <span class="badge ${item.status || 'Pending'}">
+                                ${item.status || "-"}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+
+                        <button
+                            class="btn success-toggle ${isSuccess ? "active" : ""}"
+                            onclick="toggleSuccessCard(this,'${uid}','${id}')"
+                        >
+                            ${isSuccess ? "✓ Sudah Sukses" : "✓ Sukses"}
+                        </button>
+
+                        <button class="btn approve"
+                            onclick="approve('${uid}','${id}')">
+                            Approve
+                        </button>
+
+                        <button class="btn pending"
+                            onclick="pending('${uid}','${id}')">
+                            Pending
+                        </button>
+
+                        <button class="btn reject"
+                            onclick="reject('${uid}','${id}')">
+                            Tolak
+                        </button>
+
+                        <button class="btn delete"
+                            onclick="hapus('${uid}','${id}')">
+                            Hapus
+                        </button>
+
+                        <button class="btn copy-info"
+                            onclick="copyInfo('${uid}','${id}')">
+                            <i class="fa-solid fa-copy"></i> Salin Informasi
+                        </button>
+
+                        <button class="btn restock-info"
+                            onclick="copyRestockInfo('${uid}','${id}')">
+                            <i class="fa-solid fa-box-open"></i> Restok
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+        });
+
+        listEl.innerHTML = html;
+
+    }catch(error){
+
+        console.error("Gagal memuat transaksi:",error);
+
+        listEl.innerHTML = `
+            <div class="empty">
+                Gagal memuat data transaksi. Silakan muat ulang halaman.
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* ==========================================
+   SALIN NOMOR WHATSAPP
+========================================== */
+
+window.copyWhatsApp = async(encodedNumber)=>{
+
+    const nomor = decodeURIComponent(
+        encodedNumber || ""
+    ).trim();
+
+    if(!nomor){
+        alert("Nomor WhatsApp tidak tersedia.");
+        return;
+    }
+
+    try{
+
+        if(navigator.clipboard && window.isSecureContext){
+
+            await navigator.clipboard.writeText(nomor);
+
+        }else{
+
+            const temporaryInput = document.createElement("textarea");
+
+            temporaryInput.value = nomor;
+            temporaryInput.style.position = "fixed";
+            temporaryInput.style.opacity = "0";
+
+            document.body.appendChild(temporaryInput);
+            temporaryInput.select();
+
+            const berhasil = document.execCommand("copy");
+
+            temporaryInput.remove();
+
+            if(!berhasil){
+                throw new Error("Clipboard tidak tersedia");
+            }
+
+        }
+
+        alert("Nomor WhatsApp berhasil disalin: " + nomor);
+
+    }catch(error){
+
+        console.error("Gagal menyalin nomor WhatsApp:",error);
+
+        alert(
+            "Gagal menyalin nomor WhatsApp. Silakan salin secara manual: " +
+            nomor
+        );
+
+    }
+
+};
+
+
+/* ==========================================
+   UPDATE STATUS NOTIFIKASI
+========================================== */
+
+async function updateNotifStatus(uid,orderId,status){
+
+    if(!orderId) return;
+
+    const snap = await get(
+        ref(db,`notifications/${uid}`)
+    );
+
+    if(!snap.exists()) return;
+
+    const updates = {};
+
+    snap.forEach(child=>{
+
+        const n = child.val();
+
+        if(n.orderId && n.orderId === orderId){
+            updates[`${child.key}/status`] = status;
+        }
+
+    });
+
+    if(Object.keys(updates).length){
+
+        await update(
+            ref(db,`notifications/${uid}`),
+            updates
+        );
+
+    }
+
+}
+
+
+/* ==========================================
+   APPROVE
+========================================== */
+
+window.approve = async(uid,id)=>{
+
+    const ok = confirm("Approve transaksi ini?");
+
+    if(!ok) return;
+
+    const itemSnap = await get(
+        ref(db,`History_Topup/${uid}/${id}`)
+    );
+
+    if(!itemSnap.exists()) return;
+
+    const item = itemSnap.val();
+
+    await update(
+        ref(db,`History_Topup/${uid}/${id}`),
+        {
+            status:"Sukses"
+        }
+    );
+
+    await updateNotifStatus(
+        uid,
+        item.orderId,
+        "Sukses"
+    );
+
+    if(item.orderId){
+
+        const orderRef = ref(
+            db,
+            `Histori_top-up_mobile/${item.orderId}`
+        );
+
+        const orderSnap = await get(orderRef);
+
+        if(orderSnap.exists()){
+
+            await update(
+                orderRef,
+                {
+                    status:"Sukses"
+                }
+            );
+
+        }
+
+    }
+
+    await sendNotif(
+        uid,
+        "Sukses",
+        item
+    );
+
+    alert("Transaksi berhasil di Approve");
+
+    loadAll();
+
+};
+
+
+/* ==========================================
+   PENDING
+========================================== */
+
+window.pending = async(uid,id)=>{
+
+    const ok = confirm("Ubah menjadi Pending?");
+
+    if(!ok) return;
+
+    const itemSnap = await get(
+        ref(db,`History_Topup/${uid}/${id}`)
+    );
+
+    if(!itemSnap.exists()) return;
+
+    const item = itemSnap.val();
+
+    await update(
+        ref(db,`History_Topup/${uid}/${id}`),
+        {
+            status:"Menunggu Pembayaran"
+        }
+    );
+
+    await updateNotifStatus(
+        uid,
+        item.orderId,
+        "Menunggu Pembayaran"
+    );
+
+    if(item.orderId){
+
+        const orderRef = ref(
+            db,
+            `Histori_top-up_mobile/${item.orderId}`
+        );
+
+        const orderSnap = await get(orderRef);
+
+        if(orderSnap.exists()){
+
+            await update(
+                orderRef,
+                {
+                    status:"Menunggu Pembayaran"
+                }
+            );
+
+        }
+
+    }
+
+    await sendNotif(
+        uid,
+        "Pending",
+        item
+    );
+
+    alert("Status menjadi Pending");
+
+    loadAll();
+
+};
+
+
+/* ==========================================
+   REJECT
+========================================== */
+
+window.reject = async(uid,id)=>{
+
+    const ok = confirm("Tolak transaksi ini?");
+
+    if(!ok) return;
+
+    const itemSnap = await get(
+        ref(db,`History_Topup/${uid}/${id}`)
+    );
+
+    if(!itemSnap.exists()) return;
+
+    const item = itemSnap.val();
+
+    await update(
+        ref(db,`History_Topup/${uid}/${id}`),
+        {
+            status:"Gagal"
+        }
+    );
+
+    await updateNotifStatus(
+        uid,
+        item.orderId,
+        "Gagal"
+    );
+
+    if(item.orderId){
+
+        const orderRef = ref(
+            db,
+            `Histori_top-up_mobile/${item.orderId}`
+        );
+
+        const orderSnap = await get(orderRef);
+
+        if(orderSnap.exists()){
+
+            await update(
+                orderRef,
+                {
+                    status:"Gagal"
+                }
+            );
+
+        }
+
+    }
+
+    await sendNotif(
+        uid,
+        "Gagal",
+        item
+    );
+
+    alert("Transaksi berhasil ditolak");
+
+    loadAll();
+
+};
+
+
+/* ==========================================
+   HAPUS
+========================================== */
+
+window.hapus = async(uid,id)=>{
+
+    const ok = confirm(
+        "Yakin ingin menghapus transaksi ini?\n\nData tidak bisa dikembalikan."
+    );
+
+    if(!ok) return;
+
+    const itemSnap = await get(
+        ref(db,`History_Topup/${uid}/${id}`)
+    );
+
+    if(!itemSnap.exists()) return;
+
+    const item = itemSnap.val();
+
+    await remove(
+        ref(db,`History_Topup/${uid}/${id}`)
+    );
+
+    if(item.orderId){
+
+        const orderRef = ref(
+            db,
+            `Histori_top-up_mobile/${item.orderId}`
+        );
+
+        const orderSnap = await get(orderRef);
+
+        if(orderSnap.exists()){
+            await remove(orderRef);
+        }
+
+    }
+
+    // Hapus juga penanda sukses transaksi dari Firebase
+    await remove(
+        ref(db,`Admin_Topup_Success/${uid}/${id}`)
+    );
+
+    await sendNotif(
+        uid,
+        "Hapus",
+        item
+    );
+
+    alert("Transaksi berhasil dihapus.");
+
+    loadAll();
+
+};
+
+
+/* ==========================================
+   KIRIM NOTIFIKASI LENGKAP
+========================================== */
+
+async function sendNotif(uid,type,item){
+
+    let message = "";
+    let status = item.status || "-";
+
+    switch(type){
+
+        case "Sukses":
+
+            message =
+            `Hai ${item.email || "User"}, pembayaran kamu telah berhasil diverifikasi. Coin/produk akan segera diproses ke akun tujuan.`;
+
+            status = "Sukses";
+
+            break;
+
+        case "Pending":
+
+            message =
+            `Hai ${item.email || "User"}, pembayaran kamu sedang menunggu proses verifikasi admin. Mohon tunggu beberapa saat.`;
+
+            status = "Menunggu Pembayaran";
+
+            break;
+
+        case "Gagal":
+
+            message =
+            `Hai ${item.email || "User"}, pembayaran kamu ditolak. Silakan periksa kembali bukti transfer dan data pembayaran kamu.`;
+
+            status = "Gagal";
+
+            break;
+
+        case "Hapus":
+
+            message =
+            `Riwayat transaksi ini telah dihapus oleh Admin.`;
+
+            status = "Dihapus";
+
+            break;
+
+        default:
+
+            message = "Status transaksi diperbarui.";
+
+    }
+
+    await set(
+
+        ref(
+            db,
+            `notifications/${uid}/${Date.now()}`
+        ),
+
+        {
+
+            type:"topup_info",
+
+            message:message,
+
+            read:false,
+
+            createdAt:Date.now(),
+
+            status:status,
+
+            userId:item.usersid || uid,
+
+            email:item.email || "-",
+
+            profil:item.profil || "",
+
+            orderId:item.orderId || "",
+
+            aplikasi:
+                item.aplikasi ||
+                item.produk ||
+                "-",
+
+            logoAplikasi:
+                item.logoAplikasi ||
+                item.produkThumbnail ||
+                "",
+
+            produk:{
+
+                id:
+                    item.idProduk ||
+                    item.produk?.id ||
+                    "",
+
+                nama:
+                    item.aplikasi ||
+                    item.produk ||
+                    "-",
+
+                thumbnail:
+                    item.logoAplikasi ||
+                    item.produkThumbnail ||
+                    ""
+
+            },
+
+            item:{
+
+                nama:
+                    item.paket ||
+                    item.itemNama ||
+                    item.item?.nama ||
+                    "-",
+
+                harga:Number(
+                    item.total ||
+                    item.itemHarga ||
+                    item.item?.harga ||
+                    0
+                )
+
+            },
+
+            total:Number(
+                item.total ||
+                item.itemHarga ||
+                item.item?.harga ||
+                0
+            ),
+
+            payment:{
+
+                id:
+                    item.metode || "",
+
+                namaBank:
+                    item.namaBank || "-",
+
+                namaRekening:
+                    item.namaRekening || "-",
+
+                noRekening:
+                    item.noRekening || "-",
+
+                logo:
+                    item.logoBank || ""
+
+            },
+
+            namaBank:
+                item.namaBank || "-",
+
+            namaRekening:
+                item.namaRekening || "-",
+
+            noRekening:
+                item.noRekening || "-",
+
+            logoBank:
+                item.logoBank || "",
+
+            produkThumbnail:
+                item.logoAplikasi ||
+                item.produkThumbnail ||
+                "",
+
+            itemNama:
+                item.paket ||
+                item.itemNama ||
+                item.item?.nama ||
+                "-",
+
+            itemHarga:Number(
+                item.total ||
+                item.itemHarga ||
+                item.item?.harga ||
+                0
+            ),
+
+            orderData:item
+
+        }
+
+    );
+
+}
+
+
+/* ==========================================
+   FORMAT RUPIAH
+========================================== */
+
+function rupiah(x){
+
+    return Number(
+        x || 0
+    ).toLocaleString("id-ID");
+
+}
+
+
+/* ==========================================
+   FORMAT TANGGAL
+========================================== */
+
+function waktu(x){
+
+    return new Date(
+        x
+    ).toLocaleString("id-ID");
+
+}
+
+
+/* ==========================================
+   SALIN INFORMASI
+========================================== */
+
+window.copyInfo = async(uid,id)=>{
+
+    try{
+
+        const snap = await get(
+            ref(db,`History_Topup/${uid}/${id}`)
+        );
+
+        if(!snap.exists()){
+            alert("Data transaksi tidak ditemukan.");
+            return;
+        }
+
+        const item = snap.val();
+
+        const aplikasi = item.aplikasi || item.produk || "-";
+        const email = item.email || "-";
+        const namaAkun = item.namaAkun || "-";
+        const idAkun = item.idAkun || "-";
+        const paket = item.paket || item.itemNama || "-";
+        const pembayaran = item.namaBank || "-";
+        const total = Number(item.total || 0).toLocaleString("id-ID");
+
+        let status = item.status || "Menunggu Status";
+
+        if(status.toLowerCase() === "pending"){
+            status = "Menunggu Status";
+        }else if(status.toLowerCase() === "menunggu pembayaran"){
+            status = "Menunggu Pembayaran";
+        }
+
+        const teks = `**INFORMASI PEMBELIAN COIN**
+
+Kami melihat adanya pembelian coin aplikasi dengan rincian data sebagai berikut:
+
+*Nama Aplikasi:* ${aplikasi}
+*Email Akun:* ${email}
+*Nama Akun:* ${namaAkun}
+*ID Akun:* ${idAkun}
+*Paket:* ${paket}
+*Metode Pembayaran:* ${pembayaran}
+*Total Pembayaran:* Rp${total}
+*Status:* ${status}
+
+Mohon untuk melakukan pemeriksaan kembali terhadap rincian pembelian di atas. Apabila data tersebut sudah sesuai dan Anda ingin melanjutkan transaksi, silakan menyelesaikan pembayaran sesuai dengan detail yang tertera.`;
+
+        await navigator.clipboard.writeText(teks);
+
+        alert("Informasi transaksi berhasil disalin!");
+
+    }catch(error){
+
+        console.error("Gagal menyalin informasi:",error);
+
+        alert("Gagal menyalin. Pastikan halaman dibuka melalui HTTPS.");
+
+    }
+
+};
+
+
+/* ==========================================
+   SALIN PESAN RESTOK
+========================================== */
+
+window.copyRestockInfo = async(uid,id)=>{
+
+    try{
+
+        const snap = await get(
+            ref(db,`History_Topup/${uid}/${id}`)
+        );
+
+        if(!snap.exists()){
+            alert("Data transaksi tidak ditemukan.");
+            return;
+        }
+
+        const item = snap.val();
+
+        const aplikasi = item.aplikasi || item.produk || "-";
+        const email = item.email || "-";
+        const namaAkun = item.namaAkun || "-";
+        const idAkun = item.idAkun || "-";
+        const paket = item.paket || item.itemNama || "-";
+        const pembayaran = item.namaBank || "-";
+        const total = Number(item.total || 0).toLocaleString("id-ID");
+
+        let status = item.status || "Menunggu Status";
+
+        if(status.toLowerCase() === "pending"){
+            status = "Menunggu Status";
+        }else if(status.toLowerCase() === "menunggu pembayaran"){
+            status = "Menunggu Pembayaran";
+        }
+
+        const teks = `**INFORMASI RESTOK PEMBELIAN COIN APLIKASI**
+
+Kami informasikan bahwa paket tersebut saat ini **tidak tersedia atau telah habis**.
+
+Mohon untuk memilih paket COIN lainnya yang masih tersedia. Apabila harga paket yang dipilih lebih tinggi dari nominal pembayaran sebelumnya, Anda dapat **menambahkan kekurangan pembayaran** sesuai dengan selisih harga paket tersebut.
+
+*Nama Aplikasi:* ${aplikasi}
+*Email Akun:* ${email}
+*Nama Akun:* ${namaAkun}
+*ID Akun:* ${idAkun}
+*Paket:* ${paket}
+*Metode Pembayaran:* ${pembayaran}
+*Total Pembayaran:* Rp${total}
+*Status:* ${status}
+
+Mohon memilih paket pengganti terlebih dahulu agar proses pembelian dapat kami lanjutkan. Terima kasih atas perhatian dan kerja samanya.`;
+
+        await navigator.clipboard.writeText(teks);
+
+        alert("Pesan restok diamonds berhasil disalin!");
+
+    }catch(error){
+
+        console.error("Gagal menyalin pesan restok:",error);
+
+        alert("Gagal menyalin. Pastikan halaman dibuka melalui HTTPS.");
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>

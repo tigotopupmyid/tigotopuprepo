@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Edit Profil</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+
+
+
+
+
+*{
+-webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+img,
+div{
+-webkit-tap-highlight-color: transparent;
+}
+
+body{
+user-select:none;
+-webkit-user-select:none;
+}
+
+img{
+-webkit-user-drag:none;
+}
+
+input,
+textarea,
+select{
+user-select:text;
+-webkit-user-select:text;
+}
+
+
+
+.show-notif{
+
+position:fixed;
+
+top:20px;
+
+left:50%;
+
+transform:translateX(-50%) translateY(-100px);
+
+opacity:0;
+
+transition:.35s;
+
+z-index:999999;
+
+pointer-events:none;
+
+}
+
+.show-notif.show{
+
+transform:translateX(-50%) translateY(0);
+
+opacity:1;
+
+}
+
+.show-notif-box{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+padding:14px 18px;
+
+background:#fff;
+
+border-radius:18px;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.15);
+
+min-width:280px;
+
+font-family:Poppins,sans-serif;
+
+}
+
+.show-notif-icon{
+
+width:42px;
+
+height:42px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:18px;
+
+background:#0c85ff;
+
+color:#fff;
+
+flex-shrink:0;
+
+}
+
+.show-notif-text{
+
+font-size:14px;
+
+font-weight:600;
+
+color:#222;
+
+}
+
+.show-notif.success .show-notif-icon{
+
+background:#22c55e;
+
+}
+
+.show-notif.error .show-notif-icon{
+
+background:#ef4444;
+
+}
+
+.show-notif.warning .show-notif-icon{
+
+background:#f59e0b;
+
+}
+
+body{
+    font-family:Poppins;
+    background:#f5f6fb;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:20px;
+    max-width:500px;
+    margin:auto;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+h2{ margin-bottom:15px; }
+
+input{
+    width:90%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#5c27fe;
+    color:#fff;
+    font-weight:600;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.preview{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.preview img{
+    width:70px;
+    height:70px;
+    border-radius:10px;
+    object-fit:cover;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h2>Edit Profil</h2>
+
+<div class="preview">
+    <img id="profilImg">
+    <img id="sampulImg">
+</div>
+
+<input id="email" disabled>
+<input id="whatsapp" placeholder="WhatsApp">
+
+<hr>
+
+<h3>Ganti Password (opsional)</h3>
+
+<input type="password" id="oldPass" placeholder="Password lama (kosongkan jika tidak ganti)">
+<input type="password" id="newPass" placeholder="Password baru">
+<input type="password" id="confirmPass" placeholder="Ulangi password baru">
+
+<button class="btn" id="saveBtn">Simpan Perubahan</button>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+  authDomain: "users-96dc5.firebaseapp.com",
+  databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "users-96dc5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const uid = localStorage.getItem("usersid");
+
+/* ================= CLOUDINARY ================= */
+const CLOUD_NAME = "dowoq4a0i";
+const UPLOAD_PRESET = "fotousershost";
+
+/* ================= LOAD USER ================= */
+async function loadUser(){
+
+    const snap = await get(ref(db, `users_topup/${uid}`));
+    if(!snap.exists()) return;
+
+    const user = snap.val();
+
+    document.getElementById("email").value = user.email || "";
+    document.getElementById("whatsapp").value = user.whatsapp || "";
+
+    document.getElementById("profilImg").src = user.profil || "";
+    document.getElementById("sampulImg").src = user.fotoSampul || "";
+
+    window.userData = user || {};
+}
+
+loadUser();
+
+/* ================= UPLOAD CLOUDINARY ================= */
+async function uploadCloud(file){
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", UPLOAD_PRESET);
+
+    const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+        { method:"POST", body:formData }
+    );
+
+    const data = await res.json();
+    return data.secure_url;
+}
+
+/* ================= CHANGE PROFIL ================= */
+document.getElementById("profilImg").onclick = async () => {
+
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+
+    input.onchange = async (e) => {
+
+        const file = e.target.files[0];
+        if(!file) return;
+
+        const url = await uploadCloud(file);
+        document.getElementById("profilImg").src = url;
+
+        window.newProfil = url;
+    };
+
+    input.click();
+};
+
+/* ================= CHANGE SAMPUL ================= */
+document.getElementById("sampulImg").onclick = async () => {
+
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+
+    input.onchange = async (e) => {
+
+        const file = e.target.files[0];
+        if(!file) return;
+
+        const url = await uploadCloud(file);
+        document.getElementById("sampulImg").src = url;
+
+        window.newSampul = url;
+    };
+
+    input.click();
+};
+
+/* ================= SAVE ================= */
+document.getElementById("saveBtn").onclick = async () => {
+
+    if(!window.userData){
+        showNotif("Data user belum siap, coba refresh","error");
+        return;
+    }
+
+    const whatsapp = document.getElementById("whatsapp").value.trim();
+
+    const oldPass = document.getElementById("oldPass").value;
+    const newPass = document.getElementById("newPass").value;
+    const confirmPass = document.getElementById("confirmPass").value;
+
+    const updateData = {};
+
+    /* ================= WHATSAPP ================= */
+    if(whatsapp !== window.userData.whatsapp){
+        updateData.whatsapp = whatsapp;
+    }
+
+    /* ================= FOTO ================= */
+    if(window.newProfil) updateData.profil = window.newProfil;
+    if(window.newSampul) updateData.fotoSampul = window.newSampul;
+
+    /* ================= PASSWORD ================= */
+    const dbPass = String(window.userData.password || "");
+
+    if(oldPass || newPass || confirmPass){
+
+        if(!oldPass || !newPass || !confirmPass){
+            showNotif("Isi semua kolom password","warning");
+            return;
+        }
+
+        if(oldPass !== dbPass){
+            console.log("DEBUG:", dbPass, oldPass);
+            showNotif("Password lama salah","error");
+            return;
+        }
+
+        if(newPass !== confirmPass){
+            showNotif("Password baru tidak cocok","warning");
+            return;
+        }
+
+        updateData.password = newPass;
+    }
+
+    /* ================= VALIDASI ================= */
+    if(Object.keys(updateData).length === 0){
+        showNotif("Tidak ada perubahan data","warning");
+        return;
+    }
+
+    try{
+
+        await update(
+            ref(db, `users_topup/${uid}`),
+            updateData
+        );
+
+        showNotif("Profil berhasil diperbarui","success");
+
+        setTimeout(()=>{
+            location.href = "profil_saya.html";
+        },1200);
+
+    }catch(err){
+
+        console.error(err);
+
+        showNotif("Gagal memperbarui profil","error");
+
+    }
+
+};
+
+
+
+
+
+
+function showNotif(text,type="success"){
+
+const notif=document.getElementById("showNotif");
+const icon=document.getElementById("showNotifIcon");
+const txt=document.getElementById("showNotifText");
+
+txt.textContent=text;
+
+notif.className="show-notif "+type+" show";
+
+if(type==="success"){
+
+icon.innerHTML='<i class="fa-solid fa-check"></i>';
+
+}else if(type==="error"){
+
+icon.innerHTML='<i class="fa-solid fa-xmark"></i>';
+
+}else{
+
+icon.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i>';
+
+}
+
+clearTimeout(window.notifTimer);
+
+window.notifTimer=setTimeout(()=>{
+
+notif.classList.remove("show");
+
+},2500);
+
+}
+
+
+
+
+
+
+// PROTEKSI
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("cut",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+
+document.addEventListener("dragstart",e=>{
+if(e.target.tagName==="IMG")e.preventDefault();
+});
+
+document.addEventListener("keydown",e=>{
+if(
+(e.ctrlKey&&["s","u","c"].includes(e.key.toLowerCase()))
+||e.key==="F12"
+)e.preventDefault();
+});
+
+
+let lastTouch=0;
+
+document.addEventListener("touchend",e=>{
+let now=Date.now();
+if(now-lastTouch<300)e.preventDefault();
+lastTouch=now;
+},{passive:false});
+
+
+document.addEventListener("gesturestart",e=>e.preventDefault());
+// PROTEKSI
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+<!-- CUSTOM NOTIFICATION -->
+<div id="showNotif" class="show-notif">
+
+    <div class="show-notif-box">
+
+        <div id="showNotifIcon" class="show-notif-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div id="showNotifText" class="show-notif-text">
+            Pesan
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>
