@@ -756,7 +756,9 @@ function renderAppCard(item) {
 try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
-} catch (err) { console.warn(err); }
+} catch (err) {
+  console.warn("Cache gagal dibaca:", err);
+}
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
   const item = findAppEntry(snapshot.val());
@@ -764,8 +766,10 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
   try {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
-  } catch (err) { console.warn(err); }
-}, (err) {
+  } catch (err) {
+    console.warn("Cache gagal disimpan:", err);
+  }
+}, (err) => {
   console.error("Gagal memuat data:", err);
   if (!listEl.querySelector(".app-card")) {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
