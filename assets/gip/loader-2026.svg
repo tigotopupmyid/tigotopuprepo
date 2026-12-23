@@ -1,0 +1,124 @@
+<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        @keyframes kf_main_group {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+                animation-timing-function: cubic-bezier(0.02, 0.485, 0.58, 1.29);
+            }
+            15.15% {
+                transform: translateY(-12.1px) rotate(5.77deg);
+            }
+            24.24% {
+                transform: translateY(-19.37px) rotate(0deg);
+            }
+            60.61% {
+                transform: translateY(20.89px) rotate(0deg);
+                animation-timing-function: cubic-bezier(0.04, 0.54, 0.5, 1.09);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+        #main_group {
+            transform-origin: 143.16px 149.76px;
+            animation: kf_main_group 3.3s linear infinite;
+        }
+
+        @keyframes kf_path_blue_bottom {
+            0%, 100% {
+                d: path("M 57.06 177.12 L 57.13 263.88 L 169.36 264.47 L 57.06 177.12 Z");
+            }
+            24.24%, 69.70% {
+                d: path("M 57.13 177.17 L 169.36 177.17 L 169.36 263.88 L 57.13 177.17 Z");
+                animation-timing-function: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+            }
+            90.91% {
+                d: path("M 57.13 177.12 L 57.13 263.88 L 169.36 263.88 L 57.13 177.12 Z");
+                animation-timing-function: cubic-bezier(0.42, -0.29, 0.98, 0.515);
+            }
+        }
+        #path_blue_bottom {
+            animation: kf_path_blue_bottom 3.3s linear infinite;
+        }
+
+        @keyframes kf_path_blue_top {
+            0%, 100% {
+                d: path("M 169.36 121.94 L 57.13 122.45 L 57.06 176.17 L 169.36 121.94 Z");
+                animation-timing-function: cubic-bezier(0.04, 0.54, 0.5, 1.09);
+            }
+            24.24%, 57.58% {
+                d: path("M 169.36 122.45 L 169.36 177.23 L 57.13 177.17 L 169.36 122.45 Z");
+                animation-timing-function: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+            }
+            90.91% {
+                d: path("M 169.36 122.50 L 56.75 122.50 L 57.13 177.17 L 169.36 122.50 Z");
+                animation-timing-function: cubic-bezier(0.5, -0.09, 0.96, 0.46);
+            }
+        }
+        #path_blue_top {
+            animation: kf_path_blue_top 3.3s linear infinite;
+        }
+
+        @keyframes kf_path_dark_top {
+            0%, 100% {
+                d: path("M 169.36 65.90 L 169.36 36.12 L 229.27 36.12 L 169.36 65.90 Z");
+                fill: #434244;
+                animation-timing-function: cubic-bezier(0.6, -0.28, 0.77, 0.25);
+            }
+            24.24%, 66.67% {
+                d: path("M 169.36 65.90 L 169.36 103.70 L 229.27 36.12 L 169.36 65.90 Z");
+                fill: #3a3a3a;
+            }
+            90.91% {
+                d: path("M 169.36 65.90 L 169.36 36.12 L 229.27 36.12 L 169.36 65.90 Z");
+                fill: #434244;
+                animation-timing-function: cubic-bezier(0.23, 0.75, 0.4, 1.28);
+            }
+        }
+        #path_dark_top {
+            animation: kf_path_dark_top 3.3s linear infinite;
+        }
+
+        @keyframes kf_path_dark_body {
+            0%, 100% {
+                d: path("M 169.36 263.47 L 229.27 262.88 L 229.27 35.64 L 196.00 160.88 L 169.36 262.88 L 169.36 263.47 Z");
+                fill: #434244;
+            }
+            24.24%, 66.67% {
+                d: path("M 169.36 263.88 L 169.36 104.12 L 229.27 35.64 L 196.32 160.94 L 171.12 256.70 L 169.36 263.88 Z");
+                fill: #3a3a3a;
+                animation-timing-function: cubic-bezier(0.625, 0.01, 0.955, 0.815);
+            }
+            90.91% {
+                d: path("M 169.36 263.88 L 229.27 262.88 L 229.27 35.64 L 196.32 160.94 L 171.12 256.70 L 169.36 263.88 Z");
+                fill: #434244;
+                animation-timing-function: cubic-bezier(0.835, 0, 0.925, 0.18);
+            }
+        }
+        #path_dark_body {
+            animation: kf_path_dark_body 3.3s linear infinite;
+        }
+    </style>
+
+    <defs>
+        <linearGradient id="grad_blue_bottom" x1="0.135" y1="0.795" x2="0.739" y2="-0.07">
+            <stop offset="0%" stop-color="#00aeef"/>
+            <stop offset="100%" stop-color="#10a2ff"/>
+        </linearGradient>
+        <linearGradient id="grad_blue_top" x1="0.278" y1="0.276" x2="0.827" y2="1.394">
+            <stop offset="0%" stop-color="#00aeef"/>
+            <stop offset="100%" stop-color="#10a2ff"/>
+        </linearGradient>
+    </defs>
+
+    <g id="main_group">
+        <g transform="matrix(1.263881 0 0 1.263881 -37.787761 -39.582152)">
+            <polygon points="163.9,128.2 75.045,171.457 163.9,240.1" fill="#00aeef"/>
+            <polygon points="211.3,60.228 163.9,83.1 163.9,240.1" fill="#434244"/>
+        </g>
+        <path id="path_blue_bottom" d="M 57.06 177.12 L 57.13 263.88 L 169.36 264.47 L 57.06 177.12 Z" fill="url(#grad_blue_bottom)"/>
+        <path id="path_blue_top" d="M 169.36 121.94 L 57.13 122.45 L 57.06 176.17 L 169.36 121.94 Z" fill="url(#grad_blue_top)"/>
+        <path id="path_dark_top" d="M 169.36 65.90 L 169.36 36.12 L 229.27 36.12 L 169.36 65.90 Z" fill="#434244"/>
+        <path id="path_dark_body" d="M 169.36 263.47 L 229.27 262.88 L 229.27 35.64 L 196.00 160.88 L 169.36 262.88 L 169.36 263.47 Z" fill="#434244"/>
+    </g>
+</svg>

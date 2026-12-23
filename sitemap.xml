@@ -11,6 +11,12 @@
 
   <!-- KATALOG & TOP UP -->
   <url>
+    <loc>https://tigotopup.my.id/bespon/topup-aplikasi-populer.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://tigotopup.my.id/halaman_menu_coin.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
