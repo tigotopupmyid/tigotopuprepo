@@ -2,169 +2,443 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Notifikasi Saya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Notifikasi Saya — Tigo TopUp</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-
-
-
-
-*{
--webkit-tap-highlight-color: transparent;
+:root {
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --primary: #5c27fe;
+  --primary-dark: #4318d1;
+  --accent: #0c85ff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --unread-bg: #f6f3ff;
+  --success-bg: #dcfce7;
+  --success-fg: #15803d;
+  --danger-bg: #fee2e2;
+  --danger-fg: #b91c1c;
+  --warn-bg: #fef3c7;
+  --warn-fg: #b45309;
 }
 
-button,
-a,
-img,
-div{
--webkit-tap-highlight-color: transparent;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body{
-user-select:none;
--webkit-user-select:none;
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-img{
--webkit-user-drag:none;
+img {
+  -webkit-user-drag: none;
 }
 
-input,
-textarea,
-select{
-user-select:text;
--webkit-user-select:text;
-}
-
-
-
-
-body{
-    margin:0;
-    font-family:Arial;
-    background:#f7f5ff;
+input, textarea, select {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 /* HEADER */
-.header{
-    background:#6a00ff;
-    color:#fff;
-    padding:14px;
-    font-weight:bold;
-    font-size:16px;
-    position:sticky;
-    top:0;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  box-shadow: 0 6px 22px rgba(92, 39, 254, 0.22);
 }
 
-/* LIST */
-.container{
-    padding:12px;
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header-sub {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.mark-all-btn {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.mark-all-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+
+.notif-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .notif-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
 }
 
 /* CARD NOTIF */
-.card{
-    background:#fff;
-    border-radius:12px;
-    padding:12px;
-    margin-bottom:10px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.05);
-    cursor:pointer;
-    border-left:4px solid transparent;
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid transparent;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
 }
 
-.card.unread{
-    border-left:4px solid #6a00ff;
-    background:#faf8ff;
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 24px rgba(92, 39, 254, 0.08);
 }
 
-.title{
-    font-weight:bold;
-    font-size:13px;
-    margin-bottom:4px;
+.card.unread {
+  border-left-color: var(--primary);
+  background: var(--unread-bg);
 }
 
-.msg{
-    font-size:12px;
-    color:#444;
-    line-height:1.4;
+.card-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
-.time{
-    font-size:11px;
-    color:#999;
-    margin-top:6px;
+.card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* EMPTY */
-.empty{
-    text-align:center;
-    margin-top:50px;
-    color:#777;
+.card-body {
+  flex: 1;
+  min-width: 0;
 }
 
-/* POPUP */
-.popup{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.4);
-    display:none;
-    justify-content:center;
-    align-items:center;
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
-.popup-content{
-    background:#fff;
-    width:90%;
-    border-radius:12px;
-    padding:14px;
+.card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.close{
-    float:right;
-    cursor:pointer;
-    font-weight:bold;
-    color:#6a00ff;
+.unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
 }
+
+.card-msg {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.card-time {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.card-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* EMPTY / STATE */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 54px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* POPUP MODAL */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.popup-shell {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.close-btn {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px -44px 0;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.modal-hero {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  padding: 20px 20px 18px;
+  color: #fff;
+}
+
+.modal-hero h2 {
+  font-size: 17px;
+  font-weight: 700;
+  padding-right: 36px;
+}
+
+.modal-hero p {
+  font-size: 12.5px;
+  opacity: 0.92;
+  margin-top: 5px;
+  line-height: 1.55;
+}
+
+.modal-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-box {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px;
+  background: #fafbff;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.row-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.row-kv span {
+  color: var(--muted);
+}
+
+.row-kv strong {
+  color: var(--text);
+  text-align: right;
+}
+
+.masked {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.8px;
+  color: var(--primary-dark);
+}
+
+.bank-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.bank-head img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 5px;
+}
+
+.status-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-pill.ok { background: var(--success-bg); color: var(--success-fg); }
+.status-pill.err { background: var(--danger-bg); color: var(--danger-fg); }
+.status-pill.wait { background: var(--warn-bg); color: var(--warn-fg); }
 </style>
 </head>
 
 <body>
 
-<div class="header">
-Notifikasi Saya
-</div>
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-icon"><i class="fa-solid fa-bell"></i></div>
+      <div>
+        <div class="header-title">Notifikasi Saya</div>
+        <div class="header-sub">Riwayat &amp; status transaksi Tigo TopUp</div>
+      </div>
+    </div>
+    <button type="button" class="mark-all-btn" id="markAllRead" style="display:none;">
+      <i class="fa-solid fa-check-double"></i> Tandai Dibaca
+    </button>
+  </div>
+</header>
 
-<div class="container" id="list">
-Loading...
-</div>
+<main class="container">
+  <div class="notif-grid" id="list">
+    <div class="empty">Memuat notifikasi...</div>
+  </div>
+</main>
 
 <!-- POPUP -->
-<div class="popup" id="popup">
-    <div class="popup-content">
-        <span class="close" id="close">✕</span>
-        <div id="popupText"></div>
-    </div>
+<div class="popup" id="popup" role="dialog" aria-modal="true">
+  <div class="popup-shell">
+    <button type="button" class="close-btn" id="close" aria-label="Tutup">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div id="popupText"></div>
+  </div>
 </div>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-
-
 import {
-    getDatabase,
-    ref,
-    get,
-    update,
-    onValue
+  getDatabase,
+  ref,
+  get,
+  update,
+  onValue
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* FIREBASE */
 const firebaseConfig = {
   apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
   authDomain: "users-96dc5.firebaseapp.com",
@@ -176,640 +450,285 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 const uid = localStorage.getItem("usersid");
-
 const listEl = document.getElementById("list");
 const popup = document.getElementById("popup");
 const popupText = document.getElementById("popupText");
+const markAllBtn = document.getElementById("markAllRead");
 
-/* CLOSE POPUP */
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function maskRekening(val) {
+  const clean = String(val ?? "").replace(/\s+/g, "");
+  if (!clean || clean === "-") return "****";
+  if (clean.length <= 4) return "****";
+  return `${clean.slice(0, 2)}${"*".repeat(Math.min(6, clean.length - 4))}${clean.slice(-2)}`;
+}
+
+function maskNamaRekening(name) {
+  const s = String(name ?? "").trim();
+  if (!s || s === "-") return "****";
+  return s.split(/\s+/).map(part => {
+    if (part.length <= 1) return "*";
+    if (part.length === 2) return part[0] + "*";
+    return part[0] + "*".repeat(part.length - 2) + part.slice(-1);
+  }).join(" ");
+}
+
+function maskHarga(val) {
+  const digits = String(val ?? "").replace(/\D+/g, "");
+  if (!digits) return "Rp **.**0";
+  return `Rp ${digits[0]}**.**0`;
+}
+
 document.getElementById("close").onclick = () => {
-    popup.style.display = "none";
+  popup.style.display = "none";
 };
 
+popup.addEventListener("click", (e) => {
+  if (e.target === popup) popup.style.display = "none";
+});
+
 if (!uid) {
-    listEl.innerHTML = `<div class="empty">Yuk Login dulu</div>`;
+  listEl.innerHTML = `<div class="empty">Silakan login terlebih dahulu untuk melihat notifikasi.</div>`;
 } else {
-    periksaStatusAkun(uid);
+  periksaStatusAkun(uid);
 }
 
 let statusListenerAktif = false;
 
 async function periksaStatusAkun(uid) {
-    listEl.innerHTML = `<div class="empty">Memeriksa status akun...</div>`;
+  listEl.innerHTML = `<div class="empty">Memeriksa status akun...</div>`;
 
-    try {
-        const snap = await get(ref(db, "users_topup"));
-
-        if (!snap.exists()) {
-            listEl.innerHTML =
-                `<div class="empty">Data status akun tidak ditemukan.</div>`;
-            return;
-        }
-
-        const users = snap.val();
-        let userKey = null;
-
-        for (const [key, user] of Object.entries(users)) {
-            if (key === uid || String(user.usersid || "") === uid) {
-                userKey = key;
-                break;
-            }
-        }
-
-        if (userKey === null) {
-            listEl.innerHTML =
-                `<div class="empty">Akun tidak ditemukan. Silakan hubungi admin.</div>`;
-            return;
-        }
-
-        function tanganiStatus(statusAkun) {
-            const mode = String(statusAkun?.mode || "active").toLowerCase();
-
-            if (
-                statusAkun?.aktif === true &&
-                ["banned", "suspended", "maintenance"].includes(mode)
-            ) {
-                window.location.replace(
-                    "status-users.html?status=" + encodeURIComponent(mode)
-                );
-                return;
-            }
-
-            if (!statusListenerAktif) {
-                statusListenerAktif = true;
-                loadNotif();
-            }
-        }
-
-        onValue(
-            ref(db, `users_topup/${userKey}/statusAkun`),
-            statusSnap => {
-                tanganiStatus(statusSnap.val());
-            },
-            error => {
-                console.error("Gagal memeriksa status akun:", error);
-                listEl.innerHTML =
-                    `<div class="empty">Status akun gagal diperiksa. Silakan muat ulang halaman.</div>`;
-            }
-        );
-
-    } catch (err) {
-        console.error(err);
-        listEl.innerHTML =
-            `<div class="empty">Gagal memeriksa status akun. Silakan coba lagi.</div>`;
+  try {
+    const snap = await get(ref(db, "users_topup"));
+    if (!snap.exists()) {
+      listEl.innerHTML = `<div class="empty">Data status akun tidak ditemukan.</div>`;
+      return;
     }
-}
 
-/* ===================== LOAD NOTIF ===================== */
-async function loadNotif(){
+    const users = snap.val();
+    let userKey = null;
 
-    const snap = await get(ref(db, `notifications/${uid}`));
+    for (const [key, user] of Object.entries(users)) {
+      if (key === uid || String(user.usersid || "") === uid) {
+        userKey = key;
+        break;
+      }
+    }
 
-    if(!snap.exists()){
-        listEl.innerHTML = `<div class="empty">Belum ada notifikasi</div>`;
+    if (userKey === null) {
+      listEl.innerHTML = `<div class="empty">Akun tidak ditemukan. Silakan hubungi admin.</div>`;
+      return;
+    }
+
+    function tanganiStatus(statusAkun) {
+      const mode = String(statusAkun?.mode || "active").toLowerCase();
+      if (
+        statusAkun?.aktif === true &&
+        ["banned", "suspended", "maintenance"].includes(mode)
+      ) {
+        window.location.replace("status-users.html?status=" + encodeURIComponent(mode));
         return;
+      }
+      if (!statusListenerAktif) {
+        statusListenerAktif = true;
+        loadNotif();
+      }
     }
 
-    const data = snap.val();
-
-    let html = "";
-
-    Object.entries(data).reverse().forEach(([id,item])=>{
-
-        const o = item.orderData || {};
-
-        // Logo aplikasi / thumbnail produk (BUKAN logo bank)
-        const logo =
-            item.produkThumbnail ||
-            o.produkThumbnail ||
-            item.logoAplikasi ||
-            o.logoAplikasi ||
-            item.thumbnail ||
-            o.thumbnail ||
-            "https://cdn-icons-png.flaticon.com/512/1828/1828640.png";
-
-        // Nama aplikasi / produk
-const nama =
-    item.produk?.nama?.nama ||
-    item.produk?.nama ||
-    item.produkNama ||
-    item.orderData?.produk?.nama ||
-    item.aplikasi ||
-    "Tigo Notification";
-
-
-    console.log("produk =", item.produk);
-console.log("orderData =", item.orderData);
-
-
-        html += `
-
-<div
-class="card ${item.read ? "" : "unread"}"
-onclick="openNotif('${id}')">
-
-<div style="
-display:flex;
-align-items:flex-start;
-gap:14px;
-">
-
-<div style="
-width:56px;
-height:56px;
-border-radius:16px;
-overflow:hidden;
-background:#fff;
-border:1px solid #ececec;
-flex-shrink:0;
-box-shadow:0 4px 12px rgba(0,0,0,.08);
-">
-
-<img
-src="${logo}"
-style="
-width:100%;
-height:100%;
-object-fit:cover;
-">
-
-</div>
-
-
-<div style="
-flex:1;
-min-width:0;
-">
-
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:10px;
-margin-bottom:6px;
-">
-
-<div style="
-font-size:15px;
-font-weight:700;
-color:#222;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-">
-
-${nama}
-
-</div>
-
-${
-!item.read
-?
-`<span style="
-width:10px;
-height:10px;
-border-radius:50%;
-background:#ff3b30;
-flex-shrink:0;
-margin-top:5px;
-"></span>`
-:
-""
+    onValue(
+      ref(db, `users_topup/${userKey}/statusAkun`),
+      statusSnap => tanganiStatus(statusSnap.val()),
+      error => {
+        console.error("Gagal memeriksa status akun:", error);
+        listEl.innerHTML = `<div class="empty">Status akun gagal diperiksa. Silakan muat ulang halaman.</div>`;
+      }
+    );
+  } catch (err) {
+    console.error(err);
+    listEl.innerHTML = `<div class="empty">Gagal memeriksa status akun. Silakan coba lagi.</div>`;
+  }
 }
 
-</div>
+async function loadNotif() {
+  const snap = await get(ref(db, `notifications/${uid}`));
+  if (!snap.exists()) {
+    markAllBtn.style.display = "none";
+    listEl.innerHTML = `<div class="empty">Belum ada notifikasi.</div>`;
+    return;
+  }
 
+  const data = snap.val();
+  const entries = Object.entries(data).reverse();
+  const hasUnread = entries.some(([, item]) => !item.read);
+  markAllBtn.style.display = hasUnread ? "inline-flex" : "none";
 
-<div style="
-font-size:13px;
-color:#666;
-line-height:1.6;
-display:-webkit-box;
--webkit-line-clamp:2;
--webkit-box-orient:vertical;
-overflow:hidden;
-">
+  let html = "";
 
-${item.message}
+  entries.forEach(([id, item]) => {
+    const o = item.orderData || {};
+    const logo =
+      item.produkThumbnail ||
+      o.produkThumbnail ||
+      item.logoAplikasi ||
+      o.logoAplikasi ||
+      item.thumbnail ||
+      o.thumbnail ||
+      "https://cdn-icons-png.flaticon.com/512/1828/1828640.png";
 
-</div>
+    const nama =
+      item.produk?.nama?.nama ||
+      item.produk?.nama ||
+      item.produkNama ||
+      o.produk?.nama ||
+      item.aplikasi ||
+      "Tigo Notification";
 
+    const waktu = item.createdAt
+      ? new Date(item.createdAt).toLocaleString("id-ID")
+      : "-";
 
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-top:12px;
-">
+    html += `
+      <div class="card ${item.read ? "" : "unread"}" onclick="openNotif('${escapeHtml(id)}')">
+        <div class="card-logo">
+          <img src="${escapeHtml(logo)}" alt="${escapeHtml(nama)}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-title">${escapeHtml(nama)}</div>
+            ${!item.read ? `<span class="unread-dot"></span>` : ""}
+          </div>
+          <div class="card-msg">${escapeHtml(item.message || "")}</div>
+          <div class="card-meta">
+            <span class="card-time">${escapeHtml(waktu)}</span>
+            <span class="card-link">Lihat Detail <i class="fa-solid fa-chevron-right"></i></span>
+          </div>
+        </div>
+      </div>
+    `;
+  });
 
-<div style="
-font-size:12px;
-color:#999;
-">
-
-${new Date(item.createdAt).toLocaleString("id-ID")}
-
-</div>
-
-<div style="
-font-size:12px;
-font-weight:700;
-color:#5c27fe;
-">
-
-Lihat Detail ›
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-    });
-
-    listEl.innerHTML = html;
+  listEl.innerHTML = html;
 }
 
-/* ===================== OPEN NOTIF ===================== */
-window.openNotif = async(id)=>{
-
-const snap = await get(
-ref(db,`notifications/${uid}/${id}`)
-);
-
-if(!snap.exists()) return;
-
-const n = snap.val();
-
-// Ambil detail pesanan
-const o = n.orderData || {};
-
-const produk =
-n.produk?.nama ||
-o.produk?.nama ||
-n.produk ||
-o.produk ||
-n.aplikasi ||
-"-";
-
-const itemNama =
-n.item?.nama ||
-o.item?.nama ||
-n.itemNama ||
-o.itemNama ||
-n.item ||
-n.paket ||
-"-";
-
-const harga =
-n.total ??
-o.itemHarga ??
-n.harga ??
-0;
-
-const pembayaran =
-n.namaBank ||
-o.paymentBank ||
-n.payment ||
-"-";
-
-const status =
-n.status ||
-o.status ||
-"Menunggu Pembayaran";
-
-const bg =
-status==="Sukses"
-? "#d8ffe5"
-:
-status==="Gagal"
-? "#ffe2e2"
-:
-"#fff5d8";
-
-
-const color =
-status==="Sukses"
-? "#0b8d3b"
-:
-status==="Gagal"
-? "#d60000"
-:
-"#c98b00";
-
-popupText.innerHTML = `
-
-<div style="
-background:#fff;
-border-radius:18px;
-overflow:hidden;
-font-family:Poppins,sans-serif;
-">
-
-<div style="
-background:linear-gradient(135deg,#5c27fe,#7f5cff);
-padding:18px;
-color:#fff;
-">
-
-<div style="
-font-size:18px;
-font-weight:700;
-">
-Detail Pembelian
-</div>
-
-<div style="
-font-size:13px;
-opacity:.9;
-margin-top:4px;
-line-height:1.5;
-">
-${n.message}
-</div>
-
-</div>
-
-
-<div style="padding:18px;">
-
-
-<div style="
-border:1px solid #ececec;
-border-radius:14px;
-padding:15px;
-margin-bottom:15px;
-">
-
-<div style="
-font-size:13px;
-color:#888;
-margin-bottom:10px;
-font-weight:600;
-">
-PRODUK
-</div>
-
-<div style="
-display:flex;
-justify-content:space-between;
-margin-bottom:10px;
-">
-
-<span style="color:#777;">
-Produk
-</span>
-
-<b>
-${produk?.nama || produk || "-"}
-</b>
-
-</div>
-
-<div style="
-display:flex;
-justify-content:space-between;
-margin-bottom:10px;
-">
-
-<span style="color:#777;">
-Item
-</span>
-
-<b>
-${itemNama}
-</b>
-
-</div>
-
-<div style="
-display:flex;
-justify-content:space-between;
-">
-
-<span style="color:#777;">
-Total
-</span>
-
-<b style="
-color:#5c27fe;
-font-size:17px;
-">
-Rp ${Number(harga).toLocaleString("id-ID")}
-</b>
-
-</div>
-
-</div>
-
-
-
-<div style="
-border:1px solid #ececec;
-border-radius:14px;
-padding:15px;
-margin-bottom:15px;
-">
-
-<div style="
-font-size:13px;
-color:#888;
-margin-bottom:10px;
-font-weight:600;
-">
-PEMBAYARAN
-</div>
-
-
-<div style="
-display:flex;
-align-items:center;
-gap:12px;
-margin-bottom:14px;
-">
-
-${
-n.logoBank
-?
-`
-<img
-src="${n.logoBank}"
-style="
-width:52px;
-height:52px;
-border-radius:12px;
-object-fit:contain;
-background:#fff;
-border:1px solid #eee;
-padding:6px;
-">
-`
-:
-""
-}
-
-<div>
-
-<div style="
-font-weight:700;
-">
-${n.namaBank || "-"}
-</div>
-
-<div style="
-font-size:13px;
-color:#777;
-">
-${n.namaRekening || "-"}
-</div>
-
-</div>
-
-</div>
-
-
-<div style="
-display:flex;
-justify-content:space-between;
-margin-bottom:10px;
-">
-
-<span style="color:#777;">
-Nomor Pembayaran
-</span>
-
-<b>
-${n.noRekening || "-"}
-</b>
-
-</div>
-
-
-<div style="
-display:flex;
-justify-content:space-between;
-">
-
-<span style="color:#777;">
-Metode
-</span>
-
-<b>
-${pembayaran}
-</b>
-
-</div>
-
-</div>
-
-
-
-<div style="
-border:1px solid #ececec;
-border-radius:14px;
-padding:15px;
-">
-
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:center;
-">
-
-<span style="
-font-weight:600;
-">
-Status Pesanan
-</span>
-
-<span style="
-background:${bg};
-color:${color};
-padding:6px 12px;
-border-radius:999px;
-font-size:13px;
-font-weight:700;
-">
-${status}
-</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-popup.style.display="flex";
-
-await update(
-ref(db,`notifications/${uid}/${id}`),
-{
-read:true
-}
-);
-
-loadNotif();
-
+markAllBtn.addEventListener("click", async () => {
+  const snap = await get(ref(db, `notifications/${uid}`));
+  if (!snap.exists()) return;
+  const updates = {};
+  Object.keys(snap.val()).forEach(id => {
+    updates[`notifications/${uid}/${id}/read`] = true;
+  });
+  await update(ref(db), updates);
+  loadNotif();
+});
+
+window.openNotif = async (id) => {
+  const snap = await get(ref(db, `notifications/${uid}/${id}`));
+  if (!snap.exists()) return;
+
+  const n = snap.val();
+  const o = n.orderData || {};
+
+  const produk =
+    n.produk?.nama?.nama ||
+    n.produk?.nama ||
+    o.produk?.nama ||
+    n.produk ||
+    o.produk ||
+    n.aplikasi ||
+    "-";
+
+  const itemNama =
+    n.item?.nama ||
+    o.item?.nama ||
+    n.itemNama ||
+    n.paket ||
+    "-";
+
+  const pembayaran =
+    n.namaBank ||
+    o.paymentBank ||
+    n.payment ||
+    "-";
+
+  const status = n.status || o.status || "Menunggu Pembayaran";
+  const statusClass =
+    status === "Sukses" ? "ok" :
+    status === "Gagal" ? "err" : "wait";
+
+  const rekMasked = maskRekening(n.noRekening || o.noRekening);
+  const namaRekMasked = maskNamaRekening(n.namaRekening || o.namaRekening);
+  const hargaMasked = maskHarga();
+
+  popupText.innerHTML = `
+    <div class="modal-hero">
+      <h2>Detail Pembelian</h2>
+      <p>${escapeHtml(n.message || "")}</p>
+    </div>
+
+    <div class="modal-body">
+      <div class="section-box">
+        <div class="section-label">PRODUK</div>
+        <div class="row-kv"><span>Produk</span><strong>${escapeHtml(produk)}</strong></div>
+        <div class="row-kv"><span>Item</span><strong>${escapeHtml(itemNama)}</strong></div>
+        <div class="row-kv"><span>Total</span><strong class="masked">${escapeHtml(hargaMasked)}</strong></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-label">PEMBAYARAN</div>
+        <div class="bank-head">
+          ${n.logoBank ? `<img src="${escapeHtml(n.logoBank)}" alt="${escapeHtml(pembayaran)}">` : ""}
+          <div>
+            <div style="font-weight:700;font-size:14px;">${escapeHtml(pembayaran)}</div>
+            <div class="masked" style="font-size:12.5px;">${escapeHtml(namaRekMasked)}</div>
+          </div>
+        </div>
+        <div class="row-kv"><span>Nomor Pembayaran</span><strong class="masked">${escapeHtml(rekMasked)}</strong></div>
+        <div class="row-kv"><span>Metode</span><strong>${escapeHtml(pembayaran)}</strong></div>
+      </div>
+
+      <div class="section-box">
+        <div class="row-kv" style="padding:0;">
+          <span style="font-weight:600;color:var(--text);">Status Pesanan</span>
+          <span class="status-pill ${statusClass}">${escapeHtml(status)}</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  popup.style.display = "flex";
+
+  await update(ref(db, `notifications/${uid}/${id}`), { read: true });
+  loadNotif();
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // PROTEKSI
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("copy",e=>e.preventDefault());
-document.addEventListener("cut",e=>e.preventDefault());
-document.addEventListener("selectstart",e=>e.preventDefault());
-
-document.addEventListener("dragstart",e=>{
-if(e.target.tagName==="IMG")e.preventDefault();
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("copy", e => e.preventDefault());
+document.addEventListener("cut", e => e.preventDefault());
+document.addEventListener("selectstart", e => e.preventDefault());
+document.addEventListener("dragstart", e => {
+  if (e.target.tagName === "IMG") e.preventDefault();
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey && ["s", "u", "c"].includes(e.key.toLowerCase())) || e.key === "F12") {
+    e.preventDefault();
+  }
 });
 
-document.addEventListener("keydown",e=>{
-if(
-(e.ctrlKey&&["s","u","c"].includes(e.key.toLowerCase()))
-||e.key==="F12"
-)e.preventDefault();
-});
-
-
-let lastTouch=0;
-
-document.addEventListener("touchend",e=>{
-let now=Date.now();
-if(now-lastTouch<300)e.preventDefault();
-lastTouch=now;
-},{passive:false});
-
-
-document.addEventListener("gesturestart",e=>e.preventDefault());
-// PROTEKSI
-
-
-
+let lastTouch = 0;
+document.addEventListener("touchend", e => {
+  const now = Date.now();
+  if (now - lastTouch < 300) e.preventDefault();
+  lastTouch = now;
+}, { passive: false });
+document.addEventListener("gesturestart", e => e.preventDefault());
 </script>
 
 </body>
