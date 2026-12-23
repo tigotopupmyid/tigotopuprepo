@@ -5691,116 +5691,30 @@ ${nama || "Game"}
 
 ${g.region?.name || "-"}
 
-
-
-
-
 </div>
-
-
-
-
-
-
 
 
 <span>•</span>
 
 
-
-
-
-
-
-
 <div class="mini-info">
-
-
-
 <img src="${g.type?.icon || ""}">
-
-
-
 ${g.type?.name || "-"}
-
-
-
-
-
 </div>
 
-
-
-
-
-
-
-
 </div>
-
-
-
-
-
-
-
-
-
 <div class="game-price">
-
-
-
 Rp ${Number(g.harga || 0)
 .toLocaleString("id-ID")}
-
-
-
-
-
-
 </div>
-
-
-
-
-
-
-
-
-
 <div class="game-bottom">
-
-
-
-
-
-
-
-
 <span>
-
-
-
 ${g.terjual || 0} terjual
-
-
-
-
-
 
 </span>
 
 
-
-
-
-
-
-
-
 <span class="star">
-
-
 
 Ulasan
 
@@ -7493,68 +7407,52 @@ item.hargaSampul || 0
 ${item.diverifikasi ? `
 
 <div style="
-display:flex;
-align-items:center;
-gap:6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
 ">
+  <span style="
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    background:#e8f0ff;
+    color:#5c27fe;
+    font-size:8px;
+    font-weight:700;
+    padding:3px 8px;
+    border-radius:12px;
+  ">
+    <img
+      src="../assets/gip/shield_safe.gif"
+      alt="Resmi"
+      style="width:13px;height:13px;object-fit:contain;"
+      onerror="this.style.display='none'"
+    >
+    Resmi
+  </span>
 
-<span style="
-display:inline-flex;
-align-items:center;
-gap:4px;
-background:#e8f0ff;
-color:#5c27fe;
-font-size:11px;
-font-weight:700;
-padding:3px 8px;
-border-radius:12px;
-">
-
-<span style="
-display:flex;
-align-items:center;
-justify-content:center;
-width:13px;
-height:13px;
-background:#5c27fe;
-color:#fff;
-border-radius:50%;
-font-size:8px;
-">
-✓
-</span>
-
-Resmi
-
-</span>
 
 
 
 <span style="
-display:inline-flex;
-align-items:center;
-gap:4px;
-background:#e7fff1;
-color:#00a651;
-font-size:11px;
-font-weight:700;
-padding:3px 8px;
-border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:#e7fff1;
+  color:#00a651;
+  font-size:8px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:12px;
 ">
-
-
-<img
-src="https://res.cloudinary.com/yiqzinpc/image/upload/f_auto,q_auto:eco,w_1080,c_limit/v1789607983/jcnlj9upwmftrjv7j0lc.webp"
-style="
-width:13px;
-height:13px;
-object-fit:contain;
-">
-
-
-Instan
-
+  <img
+    src="../assets/gip/lightning.gif"
+    alt="Instan"
+    style="width:13px;height:13px;object-fit:contain;"
+  >
+  Instan
 </span>
+
 
 
 <span style="
@@ -7629,6 +7527,7 @@ color:#ddd;
 display:flex;
 align-items:center;
 gap:4px;
+font-size:8px;
 ">
 
 <i
