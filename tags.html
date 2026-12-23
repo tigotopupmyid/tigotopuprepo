@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktori 100 Tag Top Up Tigo &amp; Agency TigoHost | Tigo TopUp</title>
+  <meta name="description" content="Pusat 100 tag pencarian top up aplikasi Tigo, coin, VC 1 vs 1, serta pendaftaran agency dan host resmi TigoHost Indonesia." />
+  <link rel="canonical" href="https://tigotopup.my.id/tags.html" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --agency: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 45%),
+                  radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+      padding: 20px 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.875rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
+    .controls input {
+      flex: 1 1 260px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.95rem;
+    }
+    .filter-btn {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .filter-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; border-color: transparent; }
+    .stats { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .tag-card {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .tag-card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-2); }
+    .tag-card[data-type="agency"]:hover { border-color: var(--agency); }
+    .tag-card img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .tag-meta { min-width: 0; flex: 1; }
+    .tag-label { display: block; font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag-badge {
+      display: inline-block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 1px 6px; border-radius: 999px; margin-top: 2px;
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+    }
+    .tag-card[data-type="agency"] .tag-badge { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="https://imgop.itemku.com/?url=https%3A%2F%2Fd1x91p7vw3vuq8.cloudfront.net%2Fgame%2F2025912%2Fnk68n48cxbgbi1cxyhzy.webp&w=96&q=75" alt="Logo Tigo TopUp" />
+        <div>
+          <h1>Direktori Tigo TopUp &amp; TigoHost Agency</h1>
+          <p>PT. Agency TigoHost Indonesia &bull; Top Up ke <code>tigotopup.my.id</code>, Agency/Host ke <code>tigohost.online</code></p>
+        </div>
+      </div>
+      <a href="index.html" style="color:#7dd3fc;text-decoration:none;font-weight:600;"> Kembali ke Beranda</a>
+    </header>
+
+    <div class="controls">
+      <input id="searchTag" type="search" placeholder="Cari tag (contoh: vc 1 vs 1, murah, agency, syarat host)..." />
+      <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+      <button class="filter-btn" data-filter="topup" type="button">Top Up</button>
+      <button class="filter-btn" data-filter="agency" type="button">Agency &amp; Host (tigohost.online)</button>
+    </div>
+
+    <div class="stats" id="tagStats">Menampilkan tag</div>
+    <main class="tag-grid" id="tagGrid"></main>
+  </div>
+
+  <script>
+    const TOPUP_LOGO = "https://imgop.itemku.com/?url=https%3A%2F%2Fd1x91p7vw3vuq8.cloudfront.net%2Fgame%2F2025912%2Fnk68n48cxbgbi1cxyhzy.webp&w=96&q=75";
+    const AGENCY_LOGO = "https://res.cloudinary.com/yiqzinpc/image/upload/v1789596119/g573dosmqoulxq7a2gsf.jpg";
+
+    const TOPUP_URL = "index.html";
+    const AGENCY_URL = "https://tigohost.online/";
+
+    const TAGS = [
+      // 1-65: Top Up & Aplikasi Tigo -> index.html
+      ["Top up aplikasi tigo", "topup"],
+      ["Topup aplikasi tigo", "topup"],
+      ["topup tigo", "topup"],
+      ["topup apk tigo", "topup"],
+      ["tigo topup", "topup"],
+      ["topup tigo murah", "topup"],
+      ["top up aplikasi tigo murah", "topup"],
+      ["Top up vc 1 vs 1", "topup"],
+      ["top up coin tigo", "topup"],
+      ["topup coin tigo murah", "topup"],
+      ["beli coin aplikasi tigo", "topup"],
+      ["isi saldo aplikasi tigo", "topup"],
+      ["top up tigo resmi", "topup"],
+      ["top up tigo terpercaya", "topup"],
+      ["top up tigo instan", "topup"],
+      ["top up tigo otomatis", "topup"],
+      ["top up tigo 24 jam", "topup"],
+      ["top up tigo via qris", "topup"],
+      ["top up tigo via dana", "topup"],
+      ["top up tigo via gopay", "topup"],
+      ["top up tigo via ovo", "topup"],
+      ["top up tigo via transfer bank", "topup"],
+      ["top up tigo via e-wallet", "topup"],
+      ["paket top up tigo", "topup"],
+      ["harga top up coin tigo", "topup"],
+      ["promo top up aplikasi tigo", "topup"],
+      ["diskon top up tigo", "topup"],
+      ["top up tigo id saja", "topup"],
+      ["top up tigo cepat masuk", "topup"],
+      ["top up tigo anti minus", "topup"],
+      ["top up tigo grosir", "topup"],
+      ["top up tigo reseller", "topup"],
+      ["top up vc tigo murah", "topup"],
+      ["top up video call 1 vs 1 tigo", "topup"],
+      ["paket vc 1 vs 1 tigo", "topup"],
+      ["top up diamond & coin tigo", "topup"],
+      ["top up gift aplikasi tigo", "topup"],
+      ["top up live tigo", "topup"],
+      ["top up tigo indonesia", "topup"],
+      ["tempat top up tigo aman", "topup"],
+      ["situs top up aplikasi tigo", "topup"],
+      ["store top up tigo", "topup"],
+      ["katalog top up tigo", "topup"],
+      ["top up tigo terbaru", "topup"],
+      ["top up tigo hemat", "topup"],
+      ["top up tigo paling murah", "topup"],
+      ["top up tigo proses detik", "topup"],
+      ["top up tigo tanpa ribet", "topup"],
+      ["top up coin tigo indonesia", "topup"],
+      ["top up apk tigo live", "topup"],
+      ["top up tigo via virtual account", "topup"],
+      ["top up tigo via alfamart", "topup"],
+      ["top up tigo via indomaret", "topup"],
+      ["top up tigo bonus coin", "topup"],
+      ["top up tigo cashback", "topup"],
+      ["top up tigo harian", "topup"],
+      ["top up tigo mingguan", "topup"],
+      ["top up tigo bulanan", "topup"],
+      ["top up tigo vip", "topup"],
+      ["top up tigo sultan", "topup"],
+      ["top up tigo event", "topup"],
+      ["top up tigo voucher", "topup"],
+      ["top up tigo all payment", "topup"],
+      ["top up tigo flash sale", "topup"],
+      ["top up tigo fast delivery", "topup"],
+
+      // 66-100: Agency & Host -> https://tigohost.online/
+      ["tigo agency", "agency"],
+      ["agency tigohost indonesia", "agency"],
+      ["aplikasi tigo host", "agency"],
+      ["tigohost", "agency"],
+      ["host agency", "agency"],
+      ["agency host", "agency"],
+      ["syarat masuk agency", "agency"],
+      ["tigohost agency resmi", "agency"],
+      ["gabung agency tigohost", "agency"],
+      ["daftar host tigohost", "agency"],
+      ["lowongan host aplikasi tigo", "agency"],
+      ["pendaftaran agency tigo", "agency"],
+      ["cara jadi host tigohost", "agency"],
+      ["cara gabung agency tigo", "agency"],
+      ["gaji host agency tigohost", "agency"],
+      ["target host agency tigo", "agency"],
+      ["bonus host tigohost", "agency"],
+      ["komisi agency tigohost", "agency"],
+      ["rekrutmen host tigo", "agency"],
+      ["agency live streaming tigo", "agency"],
+      ["agency vc 1 vs 1 tigo", "agency"],
+      ["agency tigo indonesia resmi", "agency"],
+      ["pt agency tigohost indonesia", "agency"],
+      ["syarat jadi host tigo", "agency"],
+      ["syarat daftar agency tigohost", "agency"],
+      ["keuntungan gabung agency tigo", "agency"],
+      ["benefit host tigohost", "agency"],
+      ["bimbingan host agency tigo", "agency"],
+      ["manajemen host tigohost", "agency"],
+      ["partner agency tigohost", "agency"],
+      ["komunitas host tigo", "agency"],
+      ["open recruitment host tigo", "agency"],
+      ["agency tigo terpercaya", "agency"],
+      ["portal agency tigohost", "agency"],
+      ["resmi tigohost online", "agency"]
+    ];
+
+    const grid = document.getElementById("tagGrid");
+    const searchInput = document.getElementById("searchTag");
+    const stats = document.getElementById("tagStats");
+    const buttons = document.querySelectorAll(".filter-btn");
+    let activeFilter = "all";
+
+    function renderTags() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = TAGS.filter(([label, type]) => {
+        const matchType = activeFilter === "all" || type === activeFilter;
+        const matchQuery = !q || label.toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(([label, type]) => {
+        const isAgency = type === "agency";
+        const href = isAgency ? AGENCY_URL : TOPUP_URL;
+        const logo = isAgency ? AGENCY_LOGO : TOPUP_LOGO;
+        const target = isAgency ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const badge = isAgency ? "Agency / Host" : "Top Up";
+        return `
+          <a class="tag-card" data-type="${type}" href="${href}"${target}>
+            <img src="${logo}" alt="${badge} - ${label}" loading="lazy" />
+            <span class="tag-meta">
+              <span class="tag-label">${label}</span>
+              <span class="tag-badge">${badge}</span>
+            </span>
+          </a>
+        `;
+      }).join("");
+
+      stats.textContent = `Menampilkan ${filtered.length} dari ${TAGS.length} tag`;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderTags();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTags);
+    renderTags();
+  </script>
+</body>
+</html>
