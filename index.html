@@ -6240,7 +6240,7 @@ onValue(
 
         const data = snapshot.val();
 
-        console.log("BANNERHOT Firebase:", data);
+        
 
 
         if (
@@ -7026,7 +7026,7 @@ slideBanner(1);
                 ref(db, "History_Topup"),
                 function (snapshot) {
                     const raw = snapshot.val();
-                    console.log("History_Topup Firebase:", raw);
+                    
 
                     if (!snapshot.exists() || !raw || typeof raw !== "object") {
                         allTransactions = [];
@@ -7143,18 +7143,9 @@ if (cache) {
 
 onValue(
     ref(db, "Top-up_aplikasi"),
-
     (snapshot) => {
 
-        const data =
-            snapshot.val();
-
-
-        console.log(
-            "Data Top-up_aplikasi Firebase:",
-            data
-        );
-
+        const data = snapshot.val();
 
         // ==================================
         // ADA DATA
@@ -7168,13 +7159,11 @@ onValue(
             // Render data Firebase
             renderApps(data);
 
-
             // Simpan data yang sama ke cache
             localStorage.setItem(
                 "topup_cache",
                 JSON.stringify(data)
             );
-
 
         } else {
 
@@ -7182,26 +7171,13 @@ onValue(
             // FIREBASE KOSONG
             // ==================================
 
-            console.warn(
-                "Top-up_aplikasi tidak memiliki data."
-            );
-
-
-            // Hapus cache agar tidak menggunakan
-            // data lama
-            localStorage.removeItem(
-                "topup_cache"
-            );
-
+            // Hapus cache agar tidak menggunakan data lama
+            localStorage.removeItem("topup_cache");
 
             renderApps(null);
-
         }
-
     }
-
 );
-
 
 // ==========================================
 // RENDER APLIKASI
