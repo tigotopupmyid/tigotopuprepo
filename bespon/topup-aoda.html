@@ -56,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +311,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -493,6 +496,79 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
+
+
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 </style>
 </head>
 <body>
@@ -533,14 +609,28 @@ img {
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Aoda">
-    <div class="keyword-title">Kata Kunci Populer Aoda:</div>
-    <div>top up coin aoda murah, top up koin aoda murah, isi coin aoda, top up aplikasi aoda, beli coin aoda, top up aoda resmi, top up aoda instan, top up aoda terpercaya, harga coin aoda, top up aoda via dana, top up aoda via qris, top up aoda via transfer bank, top up aoda tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-aoda.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up aoda</a>
+      <a class="keyword-tag" href="topup-aoda.html"># isi koin aoda</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up coin aoda murah</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up koin aoda murah</a>
+      <a class="keyword-tag" href="topup-aoda.html"># isi coin aoda</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up aplikasi aoda</a>
+      <a class="keyword-tag" href="topup-aoda.html"># beli coin aoda</a>
+      <a class="keyword-tag" href="topup-aoda.html"># beli koin aoda</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up aoda resmi</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up aoda instan</a>
+      <a class="keyword-tag" href="topup-aoda.html"># top up aoda terpercaya</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
       </a>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
@@ -550,11 +640,28 @@ img {
       <a href="topup-aplikasi-populer.html">Aplikasi Populer</a>
       <a href="../Pusat_Bantuan.html">Bantuan</a>
       <a href="../profil_saya.html">Profil</a>
-      <a href="../halaman_menu_coin.html?app=Aoda">Menu Coin</a>
+      <a href="../halaman_menu_coin.html?app=Aoda&nama=Aoda&slug=aoda&lockNama=1">Menu Coin</a>
     </nav>
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -572,7 +679,8 @@ const db = getDatabase(app);
 
 const TARGET_KEY = "Aoda";
 const TARGET_SLUG = "aoda";
-const APP_CACHE_KEY = "bespon_app_cache_aoda_v1";
+const OVERRIDE_LOGO = "../assets/apps/aoda.png";
+const APP_CACHE_KEY = "bespon_app_cache_aoda_v2";
 const BANNER_CACHE_KEY = "bespon_bannerhot_cache_v1";
 
 const listEl = document.getElementById("catalogList");
@@ -593,6 +701,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -703,31 +817,41 @@ function renderAppCard(item) {
     return;
   }
 
-  const key = item.key || TARGET_KEY;
-  const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
-  const logoAplikasi = item.logoAplikasi || "../assets/apps/aoda.png";
+  const key = TARGET_KEY;
+  const nama = TARGET_KEY;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
+  const logoAplikasi = OVERRIDE_LOGO || item.logoAplikasi || "../assets/images/agencylogo.png";
+  const fallbackLogo = item.logoAplikasi || "../assets/images/agencylogo.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
   const hargaAwal = Number(item.hargaAwal ?? 0);
   const hasPromo = hargaAwal > 0 && hargaSampul > 0 && hargaSampul < hargaAwal;
   const isVerified = item.diverifikasi !== false;
 
-  if (headerLogoEl && logoAplikasi) {
+  if (headerLogoEl) {
+    headerLogoEl.dataset.fallback = fallbackLogo;
     headerLogoEl.src = logoAplikasi;
     headerLogoEl.alt = `Logo ${nama}`;
+    headerLogoEl.onerror = () => {
+      if (headerLogoEl.src !== headerLogoEl.dataset.fallback) {
+        headerLogoEl.src = headerLogoEl.dataset.fallback;
+      } else {
+        headerLogoEl.src = "../assets/images/agencylogo.png";
+      }
+    };
   }
 
-  const params = new URLSearchParams({ app: key, nama, slug: TARGET_SLUG });
+  const params = new URLSearchParams({ app: key, nama, slug: TARGET_SLUG, lockNama: "1" });
   const targetUrl = `../halaman_menu_coin.html?${params.toString()}`;
 
   listEl.innerHTML = `
     <div class="app-card" data-url="${escapeHtml(targetUrl)}">
       <div class="app-thumb">
-        <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
+        <img src="${escapeHtml(logoAplikasi)}" data-fallback="${escapeHtml(fallbackLogo)}" alt="Logo ${escapeHtml(nama)}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">

@@ -56,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +311,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +456,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +516,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +598,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Chamet Murah</h1>
-    <p>Halaman khusus katalog <strong>Chamet</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Chamet dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Chamet">
-    <div class="keyword-title">Kata Kunci Populer Chamet:</div>
-    <div>top up coin chamet murah, top up koin chamet murah, isi coin chamet, top up aplikasi chamet, beli coin chamet, top up chamet resmi, top up chamet instan, top up chamet terpercaya, harga coin chamet, top up chamet via dana, top up chamet via qris, top up chamet via transfer bank, top up chamet tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-chamet.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up coin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up koin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># beli coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># beli koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet resmi</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet instan</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet terpercaya</a>
+      <a class="keyword-tag" href="topup-chamet.html"># harga coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># harga koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via dana</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via qris</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via transfer bank</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet tigotopup</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up diamond chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># koin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># coin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet aman</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># paket coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># paket koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agen top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># distributor coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># reseller coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet 24 jam</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet otomatis</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi saldo chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet anti minus</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet id saja</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet cepat masuk</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via gopay</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via ovo</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via shopeepay</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via e-wallet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via virtual account</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via alfamart</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via indomaret</a>
+      <a class="keyword-tag" href="topup-chamet.html"># promo coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># diskon top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cashback top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># bonus coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># voucher chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># halaman menu coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cara top up chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># topup chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># topup apk chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># topup chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up aplikasi chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up vc 1 vs 1 chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># topup coin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># beli coin aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi saldo aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># paket top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># harga top up coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># promo top up aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># diskon top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet grosir</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet reseller</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up vc chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up video call 1 vs 1 chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># paket vc 1 vs 1 chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up diamond & coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up gift aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up live chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># tempat top up chamet aman</a>
+      <a class="keyword-tag" href="topup-chamet.html"># situs top up aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># store top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># katalog top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet terbaru</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet hemat</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet paling murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet proses detik</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet tanpa ribet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up coin chamet indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up apk chamet live</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet bonus coin</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet cashback</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet harian</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet mingguan</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet bulanan</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet vip</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet sultan</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet event</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet voucher</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet all payment</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet flash sale</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet fast delivery</a>
+      <a class="keyword-tag" href="topup-chamet.html"># chamet agency</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agency chamethost indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># aplikasi chamet host</a>
+      <a class="keyword-tag" href="topup-chamet.html"># chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># host agency chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agency host chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># syarat masuk agency chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># chamethost agency resmi</a>
+      <a class="keyword-tag" href="topup-chamet.html"># gabung agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># daftar host chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># lowongan host aplikasi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pendaftaran agency chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cara jadi host chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cara gabung agency chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># gaji host agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># target host agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># bonus host chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># komisi agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># rekrutmen host chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agency live streaming chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agency vc 1 vs 1 chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agency chamet indonesia resmi</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pt agency chamethost indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># syarat jadi host chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># syarat daftar agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># keuntungan gabung agency chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># benefit host chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># bimbingan host agency chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># manajemen host chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># partner agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># komunitas host chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># open recruitment host chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agency chamet terpercaya</a>
+      <a class="keyword-tag" href="topup-chamet.html"># portal agency chamethost</a>
+      <a class="keyword-tag" href="topup-chamet.html"># resmi chamethost online</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up koin chamet 100</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up koin chamet 500</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up koin chamet 1000</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up coin chamet 100</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up coin chamet 500</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up coin chamet 1000</a>
+      <a class="keyword-tag" href="topup-chamet.html"># beli koin chamet resmi</a>
+      <a class="keyword-tag" href="topup-chamet.html"># beli coin chamet resmi</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi koin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi coin chamet murah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet bca</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet bri</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet bni</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet mandiri</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet seabank</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet jago</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet linkaja</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet jenius</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet spay</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet qriss</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via bca</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via bri</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via bni</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via mandiri</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via seabank</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via alfamidi</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet via lawson</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet saldo dana</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet saldo gopay</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet saldo ovo</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi ulang koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi ulang coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi saldo koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># isi saldo coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet termurah</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet tercepat</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet teraman</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet legal</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet ori</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet original</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet langsung masuk</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet 1 detik</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet no minus</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet bebas minus</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet anti blokir</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet tanpa login</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet pakai id</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet user id</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cek id chamet top up</a>
+      <a class="keyword-tag" href="topup-chamet.html"># daftar harga coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># daftar harga koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pricelist coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pricelist koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># rate coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># rate koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># jual coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># jual koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># toko coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># toko koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># lapak coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># lapak koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pusat top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pusat koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># pusat coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># supplier coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># supplier koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># grosir coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># grosir koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># reseller resmi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># agen resmi chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># member top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># partner top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># promo koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># promo chamet topup</a>
+      <a class="keyword-tag" href="topup-chamet.html"># diskon koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># diskon coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cashback koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cashback coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># bonus koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># voucher coin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># voucher koin chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># kupon top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># kode promo chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet akhir bulan</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet gajian</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet weekend</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet malam hari</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet pagi hari</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet nonstop</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet realtime</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet auto masuk</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># top up chamet resmi indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># chamet live top up</a>
+      <a class="keyword-tag" href="topup-chamet.html"># chamet chat top up</a>
+      <a class="keyword-tag" href="topup-chamet.html"># chamet vc top up</a>
+      <a class="keyword-tag" href="topup-chamet.html"># koin chamet indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># coin chamet indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># aplikasi chamet indonesia</a>
+      <a class="keyword-tag" href="topup-chamet.html"># download chamet topup</a>
+      <a class="keyword-tag" href="topup-chamet.html"># web top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># website top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># link top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># tigotopup.my.id chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># cs top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># admin top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># bantuan top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># panduan top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># tutorial top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># faq top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># review top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># testimoni top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># bukti top up chamet</a>
+      <a class="keyword-tag" href="topup-chamet.html"># amanah top up chamet</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +867,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +922,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1040,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/chamet.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1063,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1109,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1119,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -796,3 +1132,4 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
 
 </body>
 </html>
+

@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Meego Murah</h1>
-    <p>Halaman khusus katalog <strong>Meego</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Meego dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Meego">
-    <div class="keyword-title">Kata Kunci Populer Meego:</div>
-    <div>top up coin meego murah, top up koin meego murah, isi coin meego, top up aplikasi meego, beli coin meego, top up meego resmi, top up meego instan, top up meego terpercaya, harga coin meego, top up meego via dana, top up meego via qris, top up meego via transfer bank, top up meego tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-meego.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up coin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up koin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># beli coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># beli koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego resmi</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego instan</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego terpercaya</a>
+      <a class="keyword-tag" href="topup-meego.html"># harga coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># harga koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via dana</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via qris</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via transfer bank</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego tigotopup</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up diamond meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># koin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># coin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego aman</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># paket coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># paket koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agen top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># distributor coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># reseller coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego 24 jam</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego otomatis</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi saldo meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego anti minus</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego id saja</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego cepat masuk</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via gopay</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via ovo</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via shopeepay</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via e-wallet</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via virtual account</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via alfamart</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via indomaret</a>
+      <a class="keyword-tag" href="topup-meego.html"># promo coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># diskon top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># cashback top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># bonus coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># voucher meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># halaman menu coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># cara top up meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># topup meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># topup apk meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># topup meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up aplikasi meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up vc 1 vs 1 meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># topup coin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># beli coin aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi saldo aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># paket top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># harga top up coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># promo top up aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># diskon top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego grosir</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego reseller</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up vc meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up video call 1 vs 1 meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># paket vc 1 vs 1 meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up diamond & coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up gift aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up live meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># tempat top up meego aman</a>
+      <a class="keyword-tag" href="topup-meego.html"># situs top up aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># store top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># katalog top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego terbaru</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego hemat</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego paling murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego proses detik</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego tanpa ribet</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up coin meego indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up apk meego live</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego bonus coin</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego cashback</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego harian</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego mingguan</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego bulanan</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego vip</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego sultan</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego event</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego voucher</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego all payment</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego flash sale</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego fast delivery</a>
+      <a class="keyword-tag" href="topup-meego.html"># meego agency</a>
+      <a class="keyword-tag" href="topup-meego.html"># agency meegohost indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># aplikasi meego host</a>
+      <a class="keyword-tag" href="topup-meego.html"># meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># host agency meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agency host meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># syarat masuk agency meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># meegohost agency resmi</a>
+      <a class="keyword-tag" href="topup-meego.html"># gabung agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># daftar host meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># lowongan host aplikasi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># pendaftaran agency meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># cara jadi host meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># cara gabung agency meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># gaji host agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># target host agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># bonus host agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># komisi agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># rekrutmen host meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agency live streaming meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agency vc 1 vs 1 meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agency meego indonesia resmi</a>
+      <a class="keyword-tag" href="topup-meego.html"># pt agency meegohost indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># syarat jadi host meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># syarat daftar agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># keuntungan gabung agency meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># benefit host meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># bimbingan host agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># manajemen host meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># partner agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># komunitas host meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># open recruitment host meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agency meego terpercaya</a>
+      <a class="keyword-tag" href="topup-meego.html"># portal agency meegohost</a>
+      <a class="keyword-tag" href="topup-meego.html"># resmi meegohost online</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up koin meego 100</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up koin meego 500</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up koin meego 1000</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up coin meego 100</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up coin meego 500</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up coin meego 1000</a>
+      <a class="keyword-tag" href="topup-meego.html"># beli koin meego resmi</a>
+      <a class="keyword-tag" href="topup-meego.html"># beli coin meego resmi</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi koin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi coin meego murah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego bca</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego bri</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego bni</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego mandiri</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego seabank</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego jago</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego linkaja</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego jenius</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego spay</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego qriss</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via bca</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via bri</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via bni</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via mandiri</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via seabank</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via alfamidi</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego via lawson</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego saldo dana</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego saldo gopay</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego saldo ovo</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi ulang koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi ulang coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi saldo koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># isi saldo coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego termurah</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego tercepat</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego teraman</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego legal</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego ori</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego original</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego langsung masuk</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego 1 detik</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego no minus</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego bebas minus</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego anti blokir</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego tanpa login</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego pakai id</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego user id</a>
+      <a class="keyword-tag" href="topup-meego.html"># cek id meego top up</a>
+      <a class="keyword-tag" href="topup-meego.html"># daftar harga coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># daftar harga koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># pricelist coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># pricelist koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># rate coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># rate koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># jual coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># jual koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># toko coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># toko koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># lapak coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># lapak koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># pusat top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># pusat koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># pusat coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># supplier coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># supplier koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># grosir coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># grosir koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># reseller resmi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># agen resmi meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># member top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># partner top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># promo koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># promo meego topup</a>
+      <a class="keyword-tag" href="topup-meego.html"># diskon koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># diskon coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># cashback koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># cashback coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># bonus koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># voucher coin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># voucher koin meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># kupon top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># kode promo meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego akhir bulan</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego gajian</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego weekend</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego malam hari</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego pagi hari</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego nonstop</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego realtime</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego auto masuk</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># top up meego resmi indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># meego live top up</a>
+      <a class="keyword-tag" href="topup-meego.html"># meego chat top up</a>
+      <a class="keyword-tag" href="topup-meego.html"># meego vc top up</a>
+      <a class="keyword-tag" href="topup-meego.html"># koin meego indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># coin meego indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># aplikasi meego indonesia</a>
+      <a class="keyword-tag" href="topup-meego.html"># download meego topup</a>
+      <a class="keyword-tag" href="topup-meego.html"># web top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># website top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># link top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># tigotopup.my.id meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># cs top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># admin top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># bantuan top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># panduan top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># tutorial top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># faq top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># review top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># testimoni top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># bukti top up meego</a>
+      <a class="keyword-tag" href="topup-meego.html"># amanah top up meego</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/meego.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,7 +1126,6 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>

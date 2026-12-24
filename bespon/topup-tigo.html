@@ -56,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -453,8 +454,31 @@ img {
   text-decoration: underline;
 }
 
+
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
+
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +517,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+background:linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,24 +599,265 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Tigo Murah</h1>
-    <p>Halaman khusus katalog <strong>Tigo</strong>.</p>
-  </section>
+
 
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Tigo dari Firebase...</div>
   </section>
 
-  <section class="keyword-box" aria-label="Kata Kunci Populer Tigo">
-    <div class="keyword-title">Kata Kunci Populer Tigo:</div>
-    <div>top up coin tigo murah, top up koin tigo murah, isi coin tigo, top up aplikasi tigo, beli coin tigo, top up tigo resmi, top up tigo instan, top up tigo terpercaya, harga coin tigo, top up tigo via dana, top up tigo via qris, top up tigo via transfer bank, top up tigo tigotopup</div>
-    <div class="keyword-link-wrap">
-      <a class="keyword-home-link" href="../index.html">
-        <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
-      </a>
-    </div>
-  </section>
+<section class="keyword-box" aria-label="Kata Kunci Populer Tigo">
+  <div class="keyword-title">Pencarian Populer :</div>
+  <div class="keyword-tags">
+    <a class="keyword-tag" href="topup-tigo.html"># terbaru</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up coin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up koin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># beli coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># beli koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo resmi</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo instan</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo terpercaya</a>
+    <a class="keyword-tag" href="topup-tigo.html"># harga coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># harga koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via dana</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via qris</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via transfer bank</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo tigotopup</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up diamond tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># koin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># coin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo aman</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># paket coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># paket koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agen top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># distributor coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># reseller coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo 24 jam</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo otomatis</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi saldo tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo anti minus</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo id saja</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo cepat masuk</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via gopay</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via ovo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via shopeepay</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via e-wallet</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via virtual account</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via alfamart</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via indomaret</a>
+    <a class="keyword-tag" href="topup-tigo.html"># promo coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># diskon top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cashback top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># bonus coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># voucher tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># halaman menu coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cara top up tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># topup tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># topup apk tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># topup tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up aplikasi tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up vc 1 vs 1 tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># topup coin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># beli coin aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi saldo aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># paket top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># harga top up coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># promo top up aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># diskon top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo grosir</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo reseller</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up vc tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up video call 1 vs 1 tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># paket vc 1 vs 1 tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up diamond &amp; coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up gift aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up live tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tempat top up tigo aman</a>
+    <a class="keyword-tag" href="topup-tigo.html"># situs top up aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># store top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># katalog top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo terbaru</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo hemat</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo paling murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo proses detik</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo tanpa ribet</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up coin tigo indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up apk tigo live</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo bonus coin</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo cashback</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo harian</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo mingguan</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo bulanan</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo vip</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo sultan</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo event</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo voucher</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo all payment</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo flash sale</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo fast delivery</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigo agency</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agency tigohost indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># aplikasi tigo host</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># host agency</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agency host</a>
+    <a class="keyword-tag" href="topup-tigo.html"># syarat masuk agency</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigohost agency resmi</a>
+    <a class="keyword-tag" href="topup-tigo.html"># gabung agency tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># daftar host tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># lowongan host aplikasi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pendaftaran agency tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cara jadi host tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cara gabung agency tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># gaji host agency tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># target host agency tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># bonus host tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># komisi agency tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># rekrutmen host tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agency live streaming tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agency vc 1 vs 1 tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agency tigo indonesia resmi</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pt agency tigohost indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># syarat jadi host tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># syarat daftar agency tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># keuntungan gabung agency tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># benefit host tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># bimbingan host agency tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># manajemen host tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># partner agency tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># komunitas host tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># open recruitment host tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agency tigo terpercaya</a>
+    <a class="keyword-tag" href="topup-tigo.html"># portal agency tigohost</a>
+    <a class="keyword-tag" href="topup-tigo.html"># resmi tigohost online</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up koin tigo 100</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up koin tigo 500</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up koin tigo 1000</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up coin tigo 100</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up coin tigo 500</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up coin tigo 1000</a>
+    <a class="keyword-tag" href="topup-tigo.html"># beli koin tigo resmi</a>
+    <a class="keyword-tag" href="topup-tigo.html"># beli coin tigo resmi</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi koin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi coin tigo murah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo bca</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo bri</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo bni</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo mandiri</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo seabank</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo jago</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo linkaja</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo jenius</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo spay</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo qriss</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via bca</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via bri</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via bni</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via mandiri</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via seabank</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via alfamidi</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo via lawson</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo saldo dana</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo saldo gopay</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo saldo ovo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo saldo shopeepay</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi ulang koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi ulang coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi saldo koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># isi saldo coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo termurah</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo tercepat</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo teraman</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo legal</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo ori</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo original</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo langsung masuk</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo 1 detik</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo no minus</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo bebas minus</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo anti blokir</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo tanpa login</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo pakai id</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo user id</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cek id tigo top up</a>
+    <a class="keyword-tag" href="topup-tigo.html"># daftar harga coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># daftar harga koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pricelist coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pricelist koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># rate coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># rate koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># jual coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># jual koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># toko coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># toko koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># lapak coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># lapak koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pusat top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pusat koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># pusat coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># supplier coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># supplier koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># grosir coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># grosir koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># reseller resmi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># agen resmi tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># member top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># partner top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># promo koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># promo tigo topup</a>
+    <a class="keyword-tag" href="topup-tigo.html"># diskon koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># diskon coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cashback koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cashback coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># bonus koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># voucher coin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># voucher koin tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># kupon top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># kode promo tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo akhir bulan</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo gajian</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo weekend</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo malam hari</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo pagi hari</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo nonstop</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo realtime</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo auto masuk</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo terpercaya indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># top up tigo resmi indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigo live top up</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigo chat top up</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigo vc top up</a>
+    <a class="keyword-tag" href="topup-tigo.html"># koin tigo indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># coin tigo indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># aplikasi tigo indonesia</a>
+    <a class="keyword-tag" href="topup-tigo.html"># download tigo topup</a>
+    <a class="keyword-tag" href="topup-tigo.html"># web top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># website top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># link top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tigotopup.my.id tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># cs top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># admin top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># bantuan top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># panduan top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># tutorial top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># faq top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># review top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># testimoni top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># bukti top up tigo</a>
+    <a class="keyword-tag" href="topup-tigo.html"># amanah top up tigo</a>
+  </div>
+  <div class="keyword-link-wrap">
+    <a class="keyword-home-link" href="../index.html">
+      <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
+    </a>
+  </div>
+</section>
+
+
 </main>
 
 <footer class="site-footer">
@@ -555,6 +872,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";

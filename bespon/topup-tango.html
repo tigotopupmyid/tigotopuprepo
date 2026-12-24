@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Tango Murah</h1>
-    <p>Halaman khusus katalog <strong>Tango</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Tango dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Tango">
-    <div class="keyword-title">Kata Kunci Populer Tango:</div>
-    <div>top up coin tango murah, top up koin tango murah, isi coin tango, top up aplikasi tango, beli coin tango, top up tango resmi, top up tango instan, top up tango terpercaya, harga coin tango, top up tango via dana, top up tango via qris, top up tango via transfer bank, top up tango tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-tango.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up coin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up koin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># beli coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># beli koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango resmi</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango instan</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango terpercaya</a>
+      <a class="keyword-tag" href="topup-tango.html"># harga coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># harga koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via dana</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via qris</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via transfer bank</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango tigotopup</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up diamond tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># koin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># coin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango aman</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># paket coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># paket koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agen top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># distributor coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># reseller coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango 24 jam</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango otomatis</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi saldo tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango anti minus</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango id saja</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango cepat masuk</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via gopay</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via ovo</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via shopeepay</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via e-wallet</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via virtual account</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via alfamart</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via indomaret</a>
+      <a class="keyword-tag" href="topup-tango.html"># promo coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># diskon top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># cashback top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># bonus coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># voucher tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># halaman menu coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># cara top up tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># topup tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># topup apk tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># topup tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up aplikasi tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up vc 1 vs 1 tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># topup coin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># beli coin aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi saldo aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># paket top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># harga top up coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># promo top up aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># diskon top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango grosir</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango reseller</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up vc tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up video call 1 vs 1 tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># paket vc 1 vs 1 tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up diamond & coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up gift aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up live tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># tempat top up tango aman</a>
+      <a class="keyword-tag" href="topup-tango.html"># situs top up aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># store top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># katalog top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango terbaru</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango hemat</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango paling murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango proses detik</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango tanpa ribet</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up coin tango indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up apk tango live</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango bonus coin</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango cashback</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango harian</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango mingguan</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango bulanan</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango vip</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango sultan</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango event</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango voucher</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango all payment</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango flash sale</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango fast delivery</a>
+      <a class="keyword-tag" href="topup-tango.html"># tango agency</a>
+      <a class="keyword-tag" href="topup-tango.html"># agency tangohost indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># aplikasi tango host</a>
+      <a class="keyword-tag" href="topup-tango.html"># tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># host agency tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agency host tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># syarat masuk agency tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># tangohost agency resmi</a>
+      <a class="keyword-tag" href="topup-tango.html"># gabung agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># daftar host tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># lowongan host aplikasi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># pendaftaran agency tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># cara jadi host tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># cara gabung agency tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># gaji host agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># target host agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># bonus host agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># komisi agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># rekrutmen host tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agency live streaming tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agency vc 1 vs 1 tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agency tango indonesia resmi</a>
+      <a class="keyword-tag" href="topup-tango.html"># pt agency tangohost indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># syarat jadi host tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># syarat daftar agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># keuntungan gabung agency tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># benefit host tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># bimbingan host agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># manajemen host tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># partner agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># komunitas host tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># open recruitment host tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agency tango terpercaya</a>
+      <a class="keyword-tag" href="topup-tango.html"># portal agency tangohost</a>
+      <a class="keyword-tag" href="topup-tango.html"># resmi tangohost online</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up koin tango 100</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up koin tango 500</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up koin tango 1000</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up coin tango 100</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up coin tango 500</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up coin tango 1000</a>
+      <a class="keyword-tag" href="topup-tango.html"># beli koin tango resmi</a>
+      <a class="keyword-tag" href="topup-tango.html"># beli coin tango resmi</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi koin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi coin tango murah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango bca</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango bri</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango bni</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango mandiri</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango seabank</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango jago</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango linkaja</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango jenius</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango spay</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango qriss</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via bca</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via bri</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via bni</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via mandiri</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via seabank</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via alfamidi</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango via lawson</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango saldo dana</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango saldo gopay</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango saldo ovo</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi ulang koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi ulang coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi saldo koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># isi saldo coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango termurah</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango tercepat</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango teraman</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango legal</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango ori</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango original</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango langsung masuk</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango 1 detik</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango no minus</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango bebas minus</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango anti blokir</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango tanpa login</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango pakai id</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango user id</a>
+      <a class="keyword-tag" href="topup-tango.html"># cek id tango top up</a>
+      <a class="keyword-tag" href="topup-tango.html"># daftar harga coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># daftar harga koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># pricelist coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># pricelist koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># rate coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># rate koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># jual coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># jual koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># toko coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># toko koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># lapak coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># lapak koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># pusat top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># pusat koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># pusat coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># supplier coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># supplier koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># grosir coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># grosir koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># reseller resmi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># agen resmi tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># member top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># partner top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># promo koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># promo tango topup</a>
+      <a class="keyword-tag" href="topup-tango.html"># diskon koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># diskon coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># cashback koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># cashback coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># bonus koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># voucher coin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># voucher koin tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># kupon top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># kode promo tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango akhir bulan</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango gajian</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango weekend</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango malam hari</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango pagi hari</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango nonstop</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango realtime</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango auto masuk</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># top up tango resmi indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># tango live top up</a>
+      <a class="keyword-tag" href="topup-tango.html"># tango chat top up</a>
+      <a class="keyword-tag" href="topup-tango.html"># tango vc top up</a>
+      <a class="keyword-tag" href="topup-tango.html"># koin tango indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># coin tango indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># aplikasi tango indonesia</a>
+      <a class="keyword-tag" href="topup-tango.html"># download tango topup</a>
+      <a class="keyword-tag" href="topup-tango.html"># web top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># website top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># link top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># tigotopup.my.id tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># cs top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># admin top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># bantuan top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># panduan top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># tutorial top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># faq top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># review top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># testimoni top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># bukti top up tango</a>
+      <a class="keyword-tag" href="topup-tango.html"># amanah top up tango</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/tango.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,7 +1126,6 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>

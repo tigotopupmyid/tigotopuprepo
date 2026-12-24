@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -228,28 +228,6 @@ img {
   background: var(--primary);
 }
 
-.hero-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-}
-
-.hero-card h1 {
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-
-.hero-card p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -310,6 +288,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +433,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +493,57 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +574,26 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Mango Live Murah</h1>
-    <p>Halaman khusus katalog <strong>Mango Live</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Mango Live dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Mango Live">
-    <div class="keyword-title">Kata Kunci Populer Mango Live:</div>
-    <div>top up coin mango live murah, top up koin mango live murah, isi coin mango live, top up aplikasi mango live, beli coin mango live, top up mango live resmi, top up mango live instan, top up mango live terpercaya, harga coin mango live, top up mango live via dana, top up mango live via qris, top up mango live via transfer bank, top up mango live tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-mango-live.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up mango live</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># isi koin mango live</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up coin mango live murah</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up koin mango live murah</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># isi coin mango live</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up aplikasi mango live</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># beli coin mango live</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># beli koin mango live</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up mango live resmi</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up mango live instan</a>
+      <a class="keyword-tag" href="topup-mango-live.html"># top up mango live terpercaya</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -556,6 +615,23 @@ img {
   </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -572,7 +648,7 @@ const db = getDatabase(app);
 
 const TARGET_KEY = "Mango Live";
 const TARGET_SLUG = "mango-live";
-const APP_CACHE_KEY = "bespon_app_cache_mango_live_v1";
+const APP_CACHE_KEY = "bespon_app_cache_mango_live_v2";
 const BANNER_CACHE_KEY = "bespon_bannerhot_cache_v1";
 
 const listEl = document.getElementById("catalogList");
@@ -593,6 +669,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -703,9 +785,10 @@ function renderAppCard(item) {
     return;
   }
 
-  const key = item.key || TARGET_KEY;
-  const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const key = TARGET_KEY;
+  const nama = TARGET_KEY;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/mango-live.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +810,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +856,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +866,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,7 +874,6 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>

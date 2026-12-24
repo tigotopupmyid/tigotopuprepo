@@ -56,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -453,8 +454,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +514,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +596,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Ayar Murah</h1>
-    <p>Halaman khusus katalog <strong>Ayar</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Ayar dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Ayar">
-    <div class="keyword-title">Kata Kunci Populer Ayar:</div>
-    <div>top up coin ayar murah, top up koin ayar murah, isi coin ayar, top up aplikasi ayar, beli coin ayar, top up ayar resmi, top up ayar instan, top up ayar terpercaya, harga coin ayar, top up ayar via dana, top up ayar via qris, top up ayar via transfer bank, top up ayar tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-ayar.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up coin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up koin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># beli coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># beli koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar resmi</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar instan</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar terpercaya</a>
+      <a class="keyword-tag" href="topup-ayar.html"># harga coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># harga koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via dana</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via qris</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via transfer bank</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar tigotopup</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up coin ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># koin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># coin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar aman</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># paket coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># paket koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agen top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># distributor coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># reseller coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar 24 jam</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar otomatis</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi saldo ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar anti minus</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar id saja</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar cepat masuk</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via gopay</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via ovo</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via shopeepay</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via e-wallet</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via virtual account</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via alfamart</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via indomaret</a>
+      <a class="keyword-tag" href="topup-ayar.html"># promo coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># diskon top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cashback top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># bonus coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># voucher ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># halaman menu coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cara top up ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># topup ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># topup apk ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># topup ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up aplikasi ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up vc 1 vs 1 ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># topup coin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># beli coin aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi saldo aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># paket top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># harga top up coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># promo top up aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># diskon top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar grosir</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar reseller</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up vc ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up video call 1 vs 1 ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># paket vc 1 vs 1 ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up diamond & coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up gift aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up live ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># tempat top up ayar aman</a>
+      <a class="keyword-tag" href="topup-ayar.html"># situs top up aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># store top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># katalog top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar terbaru</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar hemat</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar paling murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar proses detik</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar tanpa ribet</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up coin ayar indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up apk ayar live</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar bonus coin</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar cashback</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar harian</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar mingguan</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar bulanan</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar vip</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar sultan</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar event</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar voucher</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar all payment</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar flash sale</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar fast delivery</a>
+      <a class="keyword-tag" href="topup-ayar.html"># ayar agency</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agency ayarhost indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># aplikasi ayar host</a>
+      <a class="keyword-tag" href="topup-ayar.html"># ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># host agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agency host ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># syarat masuk agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># ayarhost agency resmi</a>
+      <a class="keyword-tag" href="topup-ayar.html"># gabung agency ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># daftar host ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># lowongan host aplikasi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pendaftaran agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cara jadi host ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cara gabung agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># gaji host agency ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># target host agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># bonus host ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># komisi agency ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># rekrutmen host ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agency live streaming ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agency vc 1 vs 1 ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agency ayar indonesia resmi</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pt agency ayarhost indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># syarat jadi host ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># syarat daftar agency ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># keuntungan gabung agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># benefit host ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># bimbingan host agency ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># manajemen host ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># partner agency ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># komunitas host ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># open recruitment host ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agency ayar terpercaya</a>
+      <a class="keyword-tag" href="topup-ayar.html"># portal agency ayarhost</a>
+      <a class="keyword-tag" href="topup-ayar.html"># resmi ayarhost online</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up koin ayar 100</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up koin ayar 500</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up koin ayar 1000</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up coin ayar 100</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up coin ayar 500</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up coin ayar 1000</a>
+      <a class="keyword-tag" href="topup-ayar.html"># beli koin ayar resmi</a>
+      <a class="keyword-tag" href="topup-ayar.html"># beli coin ayar resmi</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi koin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi coin ayar murah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar bca</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar bri</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar bni</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar mandiri</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar seabank</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar jago</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar linkaja</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar jenius</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar spay</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar qriss</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via bca</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via bri</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via bni</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via mandiri</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via seabank</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via alfamidi</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar via lawson</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar saldo dana</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar saldo gopay</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar saldo ovo</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi ulang koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi ulang coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi saldo koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># isi saldo coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar termurah</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar tercepat</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar teraman</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar legal</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar ori</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar original</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar langsung masuk</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar 1 detik</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar no minus</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar bebas minus</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar anti blokir</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar tanpa login</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar pakai id</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar user id</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cek id ayar top up</a>
+      <a class="keyword-tag" href="topup-ayar.html"># daftar harga coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># daftar harga koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pricelist coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pricelist koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># rate coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># rate koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># jual coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># jual koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># toko coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># toko koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># lapak coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># lapak koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pusat top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pusat koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># pusat coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># supplier coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># supplier koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># grosir coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># grosir koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># reseller resmi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># agen resmi ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># member top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># partner top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># promo koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># promo ayar topup</a>
+      <a class="keyword-tag" href="topup-ayar.html"># diskon koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># diskon coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cashback koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cashback coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># bonus koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># voucher coin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># voucher koin ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># kupon top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># kode promo ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar akhir bulan</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar gajian</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar weekend</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar malam hari</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar pagi hari</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar nonstop</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar realtime</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar auto masuk</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># top up ayar resmi indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># ayar live top up</a>
+      <a class="keyword-tag" href="topup-ayar.html"># ayar chat top up</a>
+      <a class="keyword-tag" href="topup-ayar.html"># ayar vc top up</a>
+      <a class="keyword-tag" href="topup-ayar.html"># koin ayar indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># coin ayar indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># aplikasi ayar indonesia</a>
+      <a class="keyword-tag" href="topup-ayar.html"># download ayar topup</a>
+      <a class="keyword-tag" href="topup-ayar.html"># web top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># website top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># link top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># tigotopup.my.id ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># cs top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># admin top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># bantuan top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># panduan top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># tutorial top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># faq top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># review top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># testimoni top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># bukti top up ayar</a>
+      <a class="keyword-tag" href="topup-ayar.html"># amanah top up ayar</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +865,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -791,3 +1118,4 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
 
 </body>
 </html>
+

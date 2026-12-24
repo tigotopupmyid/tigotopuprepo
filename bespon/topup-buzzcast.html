@@ -56,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +311,11 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  display: -webkit-box;
+  
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +459,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +519,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +601,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin BuzzCast Murah</h1>
-    <p>Halaman khusus katalog <strong>BuzzCast</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data BuzzCast dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer BuzzCast">
-    <div class="keyword-title">Kata Kunci Populer BuzzCast:</div>
-    <div>top up coin buzzcast murah, top up koin buzzcast murah, isi coin buzzcast, top up aplikasi buzzcast, beli coin buzzcast, top up buzzcast resmi, top up buzzcast instan, top up buzzcast terpercaya, harga coin buzzcast, top up buzzcast via dana, top up buzzcast via qris, top up buzzcast via transfer bank, top up buzzcast tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-buzzcast.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up coin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up koin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># beli coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># beli koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast resmi</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast instan</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast terpercaya</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># harga coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># harga koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via dana</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via qris</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via transfer bank</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast tigotopup</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up diamond buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># koin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># coin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast aman</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># paket coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># paket koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agen top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># distributor coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># reseller coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast 24 jam</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast otomatis</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi saldo buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast anti minus</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast id saja</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast cepat masuk</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via gopay</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via ovo</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via shopeepay</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via e-wallet</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via virtual account</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via alfamart</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via indomaret</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># promo coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># diskon top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cashback top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># bonus coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># voucher buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># halaman menu coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cara top up buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># topup buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># topup apk buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># topup buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up aplikasi buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up vc 1 vs 1 buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># topup coin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># beli coin aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi saldo aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># paket top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># harga top up coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># promo top up aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># diskon top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast grosir</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast reseller</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up vc buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up video call 1 vs 1 buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># paket vc 1 vs 1 buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up diamond & coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up gift aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up live buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># tempat top up buzzcast aman</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># situs top up aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># store top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># katalog top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast terbaru</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast hemat</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast paling murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast proses detik</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast tanpa ribet</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up coin buzzcast indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up apk buzzcast live</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast bonus coin</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast cashback</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast harian</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast mingguan</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast bulanan</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast vip</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast sultan</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast event</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast voucher</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast all payment</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast flash sale</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast fast delivery</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># buzzcast agency</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agency buzzcasthost indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># aplikasi buzzcast host</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># host agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agency host buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># syarat masuk agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># buzzcasthost agency resmi</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># gabung agency buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># daftar host buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># lowongan host aplikasi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pendaftaran agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cara jadi host buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cara gabung agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># gaji host agency buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># target host agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># bonus host buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># komisi agency buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># rekrutmen host buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agency live streaming buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agency vc 1 vs 1 buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agency buzzcast indonesia resmi</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pt agency buzzcasthost indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># syarat jadi host buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># syarat daftar agency buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># keuntungan gabung agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># benefit host buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># bimbingan host agency buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># manajemen host buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># partner agency buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># komunitas host buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># open recruitment host buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agency buzzcast terpercaya</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># portal agency buzzcasthost</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># resmi buzzcasthost online</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up koin buzzcast 100</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up koin buzzcast 500</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up koin buzzcast 1000</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up coin buzzcast 100</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up coin buzzcast 500</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up coin buzzcast 1000</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># beli koin buzzcast resmi</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># beli coin buzzcast resmi</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi koin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi coin buzzcast murah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast bca</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast bri</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast bni</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast mandiri</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast seabank</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast jago</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast linkaja</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast jenius</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast spay</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast qriss</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via bca</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via bri</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via bni</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via mandiri</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via seabank</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via alfamidi</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast via lawson</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast saldo dana</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast saldo gopay</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast saldo ovo</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi ulang koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi ulang coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi saldo koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># isi saldo coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast termurah</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast tercepat</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast teraman</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast legal</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast ori</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast original</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast langsung masuk</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast 1 detik</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast no minus</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast bebas minus</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast anti blokir</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast tanpa login</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast pakai id</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast user id</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cek id buzzcast top up</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># daftar harga coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># daftar harga koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pricelist coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pricelist koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># rate coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># rate koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># jual coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># jual koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># toko coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># toko koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># lapak coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># lapak koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pusat top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pusat koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># pusat coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># supplier coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># supplier koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># grosir coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># grosir koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># reseller resmi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># agen resmi buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># member top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># partner top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># promo koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># promo buzzcast topup</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># diskon koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># diskon coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cashback koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cashback coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># bonus koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># voucher coin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># voucher koin buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># kupon top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># kode promo buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast akhir bulan</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast gajian</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast weekend</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast malam hari</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast pagi hari</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast nonstop</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast realtime</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast auto masuk</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># top up buzzcast resmi indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># buzzcast live top up</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># buzzcast chat top up</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># buzzcast vc top up</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># koin buzzcast indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># coin buzzcast indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># aplikasi buzzcast indonesia</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># download buzzcast topup</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># web top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># website top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># link top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># tigotopup.my.id buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># cs top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># admin top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># bantuan top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># panduan top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># tutorial top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># faq top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># review top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># testimoni top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># bukti top up buzzcast</a>
+      <a class="keyword-tag" href="topup-buzzcast.html"># amanah top up buzzcast</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +870,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +925,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1043,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/buzzcast.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1066,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1112,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1122,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -796,3 +1135,4 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
 
 </body>
 </html>
+

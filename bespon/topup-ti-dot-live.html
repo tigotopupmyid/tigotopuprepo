@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Ti.Live Murah</h1>
-    <p>Halaman khusus katalog <strong>Ti.Live</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Ti.Live dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Ti.Live">
-    <div class="keyword-title">Kata Kunci Populer Ti.Live:</div>
-    <div>top up coin ti.live murah, top up koin ti.live murah, isi coin ti.live, top up aplikasi ti.live, beli coin ti.live, top up ti.live resmi, top up ti.live instan, top up ti.live terpercaya, harga coin ti.live, top up ti.live via dana, top up ti.live via qris, top up ti.live via transfer bank, top up ti.live tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up coin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up koin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># beli coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># beli koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live resmi</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live instan</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live terpercaya</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># harga coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># harga koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via dana</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via qris</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via transfer bank</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live tigotopup</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up diamond ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># koin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># coin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live aman</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># paket coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># paket koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agen top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># distributor coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># reseller coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live 24 jam</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live otomatis</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi saldo ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live anti minus</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live id saja</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live cepat masuk</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via gopay</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via ovo</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via shopeepay</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via e-wallet</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via virtual account</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via alfamart</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via indomaret</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># promo coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># diskon top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cashback top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># bonus coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># voucher ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># halaman menu coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cara top up ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># topup ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># topup apk ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># topup ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up aplikasi ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up vc 1 vs 1 ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># topup coin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># beli coin aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi saldo aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># paket top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># harga top up coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># promo top up aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># diskon top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live grosir</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live reseller</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up vc ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up video call 1 vs 1 ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># paket vc 1 vs 1 ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up diamond & coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up gift aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up live ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># tempat top up ti.live aman</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># situs top up aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># store top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># katalog top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live terbaru</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live hemat</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live paling murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live proses detik</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live tanpa ribet</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up coin ti.live indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up apk ti.live live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live bonus coin</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live cashback</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live harian</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live mingguan</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live bulanan</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live vip</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live sultan</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live event</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live voucher</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live all payment</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live flash sale</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live fast delivery</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># ti.live agency</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agency ti.livehost indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># aplikasi ti.live host</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># host agency ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agency host ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># syarat masuk agency ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># ti.livehost agency resmi</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># gabung agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># daftar host ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># lowongan host aplikasi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pendaftaran agency ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cara jadi host ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cara gabung agency ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># gaji host agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># target host agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># bonus host agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># komisi agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># rekrutmen host ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agency live streaming ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agency vc 1 vs 1 ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agency ti.live indonesia resmi</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pt agency ti.livehost indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># syarat jadi host ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># syarat daftar agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># keuntungan gabung agency ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># benefit host ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># bimbingan host agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># manajemen host ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># partner agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># komunitas host ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># open recruitment host ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agency ti.live terpercaya</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># portal agency ti.livehost</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># resmi ti.livehost online</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up koin ti.live 100</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up koin ti.live 500</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up koin ti.live 1000</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up coin ti.live 100</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up coin ti.live 500</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up coin ti.live 1000</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># beli koin ti.live resmi</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># beli coin ti.live resmi</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi koin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi coin ti.live murah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live bca</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live bri</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live bni</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live mandiri</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live seabank</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live jago</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live linkaja</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live jenius</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live spay</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live qriss</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via bca</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via bri</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via bni</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via mandiri</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via seabank</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via alfamidi</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live via lawson</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live saldo dana</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live saldo gopay</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live saldo ovo</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi ulang koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi ulang coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi saldo koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># isi saldo coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live termurah</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live tercepat</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live teraman</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live legal</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live ori</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live original</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live langsung masuk</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live 1 detik</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live no minus</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live bebas minus</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live anti blokir</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live tanpa login</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live pakai id</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live user id</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cek id ti.live top up</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># daftar harga coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># daftar harga koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pricelist coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pricelist koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># rate coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># rate koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># jual coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># jual koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># toko coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># toko koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># lapak coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># lapak koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pusat top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pusat koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># pusat coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># supplier coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># supplier koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># grosir coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># grosir koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># reseller resmi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># agen resmi ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># member top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># partner top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># promo koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># promo ti.live topup</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># diskon koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># diskon coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cashback koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cashback coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># bonus koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># voucher coin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># voucher koin ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># kupon top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># kode promo ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live akhir bulan</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live gajian</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live weekend</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live malam hari</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live pagi hari</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live nonstop</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live realtime</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live auto masuk</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># top up ti.live resmi indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># ti.live live top up</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># ti.live chat top up</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># ti.live vc top up</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># koin ti.live indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># coin ti.live indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># aplikasi ti.live indonesia</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># download ti.live topup</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># web top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># website top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># link top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># tigotopup.my.id ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># cs top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># admin top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># bantuan top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># panduan top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># tutorial top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># faq top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># review top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># testimoni top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># bukti top up ti.live</a>
+      <a class="keyword-tag" href="topup-ti-dot-live.html"># amanah top up ti.live</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/ti-dot-live.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,7 +1126,6 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>

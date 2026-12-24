@@ -56,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +311,11 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  display: -webkit-box;
+  
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +459,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +519,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +601,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Bling Murah</h1>
-    <p>Halaman khusus katalog <strong>Bling</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Bling dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Bling">
-    <div class="keyword-title">Kata Kunci Populer Bling:</div>
-    <div>top up coin bling murah, top up koin bling murah, isi coin bling, top up aplikasi bling, beli coin bling, top up bling resmi, top up bling instan, top up bling terpercaya, harga coin bling, top up bling via dana, top up bling via qris, top up bling via transfer bank, top up bling tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-bling.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up coin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up koin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># beli coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># beli koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling resmi</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling instan</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling terpercaya</a>
+      <a class="keyword-tag" href="topup-bling.html"># harga coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># harga koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via dana</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via qris</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via transfer bank</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling tigotopup</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up coin bling2</a>
+      <a class="keyword-tag" href="topup-bling.html"># koin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># coin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling aman</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># paket coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># paket koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agen top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># distributor coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># reseller coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling 24 jam</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling otomatis</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi saldo bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling anti minus</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling id saja</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling cepat masuk</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via gopay</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via ovo</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via shopeepay</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via e-wallet</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via virtual account</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via alfamart</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via indomaret</a>
+      <a class="keyword-tag" href="topup-bling.html"># promo coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># diskon top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># cashback top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># bonus coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># voucher bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># halaman menu coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># cara top up bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># topup bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># topup apk bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># topup bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up aplikasi bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up vc 1 vs 1 bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># topup coin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># beli coin aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi saldo aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># paket top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># harga top up coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># promo top up aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># diskon top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling grosir</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling reseller</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up vc bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up video call 1 vs 1 bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># paket vc 1 vs 1 bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up diamond & coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up gift aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up live bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># tempat top up bling aman</a>
+      <a class="keyword-tag" href="topup-bling.html"># situs top up aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># store top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># katalog top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling terbaru</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling hemat</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling paling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling proses detik</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling tanpa ribet</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up coin bling indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up apk bling live</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling bonus coin</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling cashback</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling harian</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling mingguan</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling bulanan</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling vip</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling sultan</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling event</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling voucher</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling all payment</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling flash sale</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling fast delivery</a>
+      <a class="keyword-tag" href="topup-bling.html"># bling agency</a>
+      <a class="keyword-tag" href="topup-bling.html"># agency blinghost indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># aplikasi bling host</a>
+      <a class="keyword-tag" href="topup-bling.html"># blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># host agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agency host bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># syarat masuk agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># blinghost agency resmi</a>
+      <a class="keyword-tag" href="topup-bling.html"># gabung agency blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># daftar host blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># lowongan host aplikasi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># pendaftaran agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># cara jadi host blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># cara gabung agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># gaji host agency blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># target host agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># bonus host blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># komisi agency blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># rekrutmen host bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agency live streaming bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agency vc 1 vs 1 bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agency bling indonesia resmi</a>
+      <a class="keyword-tag" href="topup-bling.html"># pt agency blinghost indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># syarat jadi host bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># syarat daftar agency blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># keuntungan gabung agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># benefit host blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># bimbingan host agency bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># manajemen host blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># partner agency blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># komunitas host bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># open recruitment host bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agency bling terpercaya</a>
+      <a class="keyword-tag" href="topup-bling.html"># portal agency blinghost</a>
+      <a class="keyword-tag" href="topup-bling.html"># resmi blinghost online</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up koin bling 100</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up koin bling 500</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up koin bling 1000</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up coin bling 100</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up coin bling 500</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up coin bling 1000</a>
+      <a class="keyword-tag" href="topup-bling.html"># beli koin bling resmi</a>
+      <a class="keyword-tag" href="topup-bling.html"># beli coin bling resmi</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi koin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi coin bling murah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling bca</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling bri</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling bni</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling mandiri</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling seabank</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling jago</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling linkaja</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling jenius</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling spay</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling qriss</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via bca</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via bri</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via bni</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via mandiri</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via seabank</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via alfamidi</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling via lawson</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling saldo dana</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling saldo gopay</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling saldo ovo</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi ulang koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi ulang coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi saldo koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># isi saldo coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling termurah</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling tercepat</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling teraman</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling legal</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling ori</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling original</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling langsung masuk</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling 1 detik</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling no minus</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling bebas minus</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling anti blokir</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling tanpa login</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling pakai id</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling user id</a>
+      <a class="keyword-tag" href="topup-bling.html"># cek id bling top up</a>
+      <a class="keyword-tag" href="topup-bling.html"># daftar harga coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># daftar harga koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># pricelist coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># pricelist koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># rate coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># rate koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># jual coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># jual koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># toko coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># toko koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># lapak coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># lapak koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># pusat top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># pusat koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># pusat coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># supplier coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># supplier koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># grosir coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># grosir koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># reseller resmi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># agen resmi bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># member top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># partner top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># promo koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># promo bling topup</a>
+      <a class="keyword-tag" href="topup-bling.html"># diskon koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># diskon coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># cashback koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># cashback coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># bonus koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># voucher coin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># voucher koin bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># kupon top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># kode promo bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling akhir bulan</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling gajian</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling weekend</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling malam hari</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling pagi hari</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling nonstop</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling realtime</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling auto masuk</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># top up bling resmi indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># bling live top up</a>
+      <a class="keyword-tag" href="topup-bling.html"># bling chat top up</a>
+      <a class="keyword-tag" href="topup-bling.html"># bling vc top up</a>
+      <a class="keyword-tag" href="topup-bling.html"># koin bling indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># coin bling indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># aplikasi bling indonesia</a>
+      <a class="keyword-tag" href="topup-bling.html"># download bling topup</a>
+      <a class="keyword-tag" href="topup-bling.html"># web top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># website top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># link top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># tigotopup.my.id bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># cs top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># admin top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># bantuan top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># panduan top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># tutorial top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># faq top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># review top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># testimoni top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># bukti top up bling</a>
+      <a class="keyword-tag" href="topup-bling.html"># amanah top up bling</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +870,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +925,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1043,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/bling.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1066,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -767,7 +1106,7 @@ function renderAppCard(item) {
       if (url) window.location.href = url;
     });
   }
-} // <-- penutup renderAppCard yang tadinya hilang
+}
 
 try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
@@ -791,9 +1130,8 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
-
 </script>
 
 </body>
 </html>
+

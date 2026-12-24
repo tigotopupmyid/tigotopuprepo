@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Tinder Murah</h1>
-    <p>Halaman khusus katalog <strong>Tinder</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Tinder dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Tinder">
-    <div class="keyword-title">Kata Kunci Populer Tinder:</div>
-    <div>top up coin tinder murah, top up koin tinder murah, isi coin tinder, top up aplikasi tinder, beli coin tinder, top up tinder resmi, top up tinder instan, top up tinder terpercaya, harga coin tinder, top up tinder via dana, top up tinder via qris, top up tinder via transfer bank, top up tinder tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-tinder.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up coin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up koin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># beli coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># beli koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder resmi</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder instan</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder terpercaya</a>
+      <a class="keyword-tag" href="topup-tinder.html"># harga coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># harga koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via dana</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via qris</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via transfer bank</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder tigotopup</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up diamond tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># koin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># coin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder aman</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># paket coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># paket koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agen top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># distributor coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># reseller coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder 24 jam</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder otomatis</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi saldo tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder anti minus</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder id saja</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder cepat masuk</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via gopay</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via ovo</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via shopeepay</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via e-wallet</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via virtual account</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via alfamart</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via indomaret</a>
+      <a class="keyword-tag" href="topup-tinder.html"># promo coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># diskon top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cashback top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># bonus coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># voucher tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># halaman menu coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cara top up tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># topup tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># topup apk tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># topup tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up aplikasi tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up vc 1 vs 1 tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># topup coin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># beli coin aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi saldo aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># paket top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># harga top up coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># promo top up aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># diskon top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder grosir</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder reseller</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up vc tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up video call 1 vs 1 tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># paket vc 1 vs 1 tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up diamond & coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up gift aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up live tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tempat top up tinder aman</a>
+      <a class="keyword-tag" href="topup-tinder.html"># situs top up aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># store top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># katalog top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder terbaru</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder hemat</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder paling murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder proses detik</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder tanpa ribet</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up coin tinder indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up apk tinder live</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder bonus coin</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder cashback</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder harian</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder mingguan</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder bulanan</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder vip</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder sultan</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder event</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder voucher</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder all payment</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder flash sale</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder fast delivery</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tinder agency</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agency tinderhost indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># aplikasi tinder host</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># host agency tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agency host tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># syarat masuk agency tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tinderhost agency resmi</a>
+      <a class="keyword-tag" href="topup-tinder.html"># gabung agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># daftar host tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># lowongan host aplikasi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pendaftaran agency tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cara jadi host tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cara gabung agency tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># gaji host agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># target host agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># bonus host agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># komisi agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># rekrutmen host tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agency live streaming tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agency vc 1 vs 1 tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agency tinder indonesia resmi</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pt agency tinderhost indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># syarat jadi host tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># syarat daftar agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># keuntungan gabung agency tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># benefit host tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># bimbingan host agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># manajemen host tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># partner agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># komunitas host tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># open recruitment host tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agency tinder terpercaya</a>
+      <a class="keyword-tag" href="topup-tinder.html"># portal agency tinderhost</a>
+      <a class="keyword-tag" href="topup-tinder.html"># resmi tinderhost online</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up koin tinder 100</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up koin tinder 500</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up koin tinder 1000</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up coin tinder 100</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up coin tinder 500</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up coin tinder 1000</a>
+      <a class="keyword-tag" href="topup-tinder.html"># beli koin tinder resmi</a>
+      <a class="keyword-tag" href="topup-tinder.html"># beli coin tinder resmi</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi koin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi coin tinder murah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder bca</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder bri</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder bni</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder mandiri</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder seabank</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder jago</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder linkaja</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder jenius</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder spay</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder qriss</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via bca</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via bri</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via bni</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via mandiri</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via seabank</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via alfamidi</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder via lawson</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder saldo dana</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder saldo gopay</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder saldo ovo</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi ulang koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi ulang coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi saldo koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># isi saldo coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder termurah</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder tercepat</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder teraman</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder legal</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder ori</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder original</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder langsung masuk</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder 1 detik</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder no minus</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder bebas minus</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder anti blokir</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder tanpa login</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder pakai id</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder user id</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cek id tinder top up</a>
+      <a class="keyword-tag" href="topup-tinder.html"># daftar harga coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># daftar harga koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pricelist coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pricelist koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># rate coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># rate koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># jual coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># jual koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># toko coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># toko koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># lapak coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># lapak koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pusat top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pusat koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># pusat coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># supplier coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># supplier koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># grosir coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># grosir koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># reseller resmi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># agen resmi tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># member top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># partner top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># promo koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># promo tinder topup</a>
+      <a class="keyword-tag" href="topup-tinder.html"># diskon koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># diskon coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cashback koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cashback coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># bonus koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># voucher coin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># voucher koin tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># kupon top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># kode promo tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder akhir bulan</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder gajian</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder weekend</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder malam hari</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder pagi hari</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder nonstop</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder realtime</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder auto masuk</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># top up tinder resmi indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tinder live top up</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tinder chat top up</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tinder vc top up</a>
+      <a class="keyword-tag" href="topup-tinder.html"># koin tinder indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># coin tinder indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># aplikasi tinder indonesia</a>
+      <a class="keyword-tag" href="topup-tinder.html"># download tinder topup</a>
+      <a class="keyword-tag" href="topup-tinder.html"># web top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># website top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># link top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tigotopup.my.id tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># cs top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># admin top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># bantuan top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># panduan top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># tutorial top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># faq top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># review top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># testimoni top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># bukti top up tinder</a>
+      <a class="keyword-tag" href="topup-tinder.html"># amanah top up tinder</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/tinder.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,8 +1126,8 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>
 </html>
+

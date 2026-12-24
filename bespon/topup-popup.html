@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin PopUp Murah</h1>
-    <p>Halaman khusus katalog <strong>PopUp</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data PopUp dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer PopUp">
-    <div class="keyword-title">Kata Kunci Populer PopUp:</div>
-    <div>top up coin popup murah, top up koin popup murah, isi coin popup, top up aplikasi popup, beli coin popup, top up popup resmi, top up popup instan, top up popup terpercaya, harga coin popup, top up popup via dana, top up popup via qris, top up popup via transfer bank, top up popup tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-popup.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up coin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up koin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># beli coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># beli koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup resmi</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup instan</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup terpercaya</a>
+      <a class="keyword-tag" href="topup-popup.html"># harga coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># harga koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via dana</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via qris</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via transfer bank</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup tigotopup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up diamond popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># koin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># coin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup aman</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># paket coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># paket koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agen top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># distributor coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># reseller coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup 24 jam</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup otomatis</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi saldo popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup anti minus</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup id saja</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup cepat masuk</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via gopay</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via ovo</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via shopeepay</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via e-wallet</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via virtual account</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via alfamart</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via indomaret</a>
+      <a class="keyword-tag" href="topup-popup.html"># promo coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># diskon top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># cashback top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># bonus coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># voucher popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># halaman menu coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># cara top up popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># topup popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># topup apk popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># topup popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up aplikasi popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up vc 1 vs 1 popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># topup coin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># beli coin aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi saldo aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># paket top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># harga top up coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># promo top up aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># diskon top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup grosir</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup reseller</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up vc popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up video call 1 vs 1 popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># paket vc 1 vs 1 popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up diamond & coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up gift aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up live popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># tempat top up popup aman</a>
+      <a class="keyword-tag" href="topup-popup.html"># situs top up aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># store top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># katalog top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup terbaru</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup hemat</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup paling murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup proses detik</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup tanpa ribet</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up coin popup indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up apk popup live</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup bonus coin</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup cashback</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup harian</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup mingguan</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup bulanan</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup vip</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup sultan</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup event</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup voucher</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup all payment</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup flash sale</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup fast delivery</a>
+      <a class="keyword-tag" href="topup-popup.html"># popup agency</a>
+      <a class="keyword-tag" href="topup-popup.html"># agency popuphost indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># aplikasi popup host</a>
+      <a class="keyword-tag" href="topup-popup.html"># popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># host agency popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agency host popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># syarat masuk agency popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># popuphost agency resmi</a>
+      <a class="keyword-tag" href="topup-popup.html"># gabung agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># daftar host popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># lowongan host aplikasi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># pendaftaran agency popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># cara jadi host popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># cara gabung agency popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># gaji host agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># target host agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># bonus host agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># komisi agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># rekrutmen host popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agency live streaming popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agency vc 1 vs 1 popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agency popup indonesia resmi</a>
+      <a class="keyword-tag" href="topup-popup.html"># pt agency popuphost indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># syarat jadi host popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># syarat daftar agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># keuntungan gabung agency popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># benefit host popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># bimbingan host agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># manajemen host popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># partner agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># komunitas host popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># open recruitment host popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agency popup terpercaya</a>
+      <a class="keyword-tag" href="topup-popup.html"># portal agency popuphost</a>
+      <a class="keyword-tag" href="topup-popup.html"># resmi popuphost online</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up koin popup 100</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up koin popup 500</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up koin popup 1000</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up coin popup 100</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up coin popup 500</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up coin popup 1000</a>
+      <a class="keyword-tag" href="topup-popup.html"># beli koin popup resmi</a>
+      <a class="keyword-tag" href="topup-popup.html"># beli coin popup resmi</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi koin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi coin popup murah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup bca</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup bri</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup bni</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup mandiri</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup seabank</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup jago</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup linkaja</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup jenius</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup spay</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup qriss</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via bca</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via bri</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via bni</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via mandiri</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via seabank</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via alfamidi</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup via lawson</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup saldo dana</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup saldo gopay</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup saldo ovo</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi ulang koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi ulang coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi saldo koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># isi saldo coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup termurah</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup tercepat</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup teraman</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup legal</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup ori</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup original</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup langsung masuk</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup 1 detik</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup no minus</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup bebas minus</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup anti blokir</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup tanpa login</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup pakai id</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup user id</a>
+      <a class="keyword-tag" href="topup-popup.html"># cek id popup top up</a>
+      <a class="keyword-tag" href="topup-popup.html"># daftar harga coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># daftar harga koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># pricelist coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># pricelist koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># rate coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># rate koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># jual coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># jual koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># toko coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># toko koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># lapak coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># lapak koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># pusat top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># pusat koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># pusat coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># supplier coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># supplier koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># grosir coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># grosir koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># reseller resmi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># agen resmi popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># member top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># partner top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># promo koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># promo popup topup</a>
+      <a class="keyword-tag" href="topup-popup.html"># diskon koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># diskon coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># cashback koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># cashback coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># bonus koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># voucher coin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># voucher koin popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># kupon top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># kode promo popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup akhir bulan</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup gajian</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup weekend</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup malam hari</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup pagi hari</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup nonstop</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup realtime</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup auto masuk</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># top up popup resmi indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># popup live top up</a>
+      <a class="keyword-tag" href="topup-popup.html"># popup chat top up</a>
+      <a class="keyword-tag" href="topup-popup.html"># popup vc top up</a>
+      <a class="keyword-tag" href="topup-popup.html"># koin popup indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># coin popup indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># aplikasi popup indonesia</a>
+      <a class="keyword-tag" href="topup-popup.html"># download popup topup</a>
+      <a class="keyword-tag" href="topup-popup.html"># web top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># website top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># link top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># tigotopup.my.id popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># cs top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># admin top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># bantuan top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># panduan top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># tutorial top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># faq top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># review top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># testimoni top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># bukti top up popup</a>
+      <a class="keyword-tag" href="topup-popup.html"># amanah top up popup</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/popup.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,8 +1126,6 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
-
 </script>
 
 </body>

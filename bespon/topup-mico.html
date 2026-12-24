@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Mico Murah</h1>
-    <p>Halaman khusus katalog <strong>Mico</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Mico dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Mico">
-    <div class="keyword-title">Kata Kunci Populer Mico:</div>
-    <div>top up coin mico murah, top up koin mico murah, isi coin mico, top up aplikasi mico, beli coin mico, top up mico resmi, top up mico instan, top up mico terpercaya, harga coin mico, top up mico via dana, top up mico via qris, top up mico via transfer bank, top up mico tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-mico.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up coin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up koin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># beli coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># beli koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico resmi</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico instan</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico terpercaya</a>
+      <a class="keyword-tag" href="topup-mico.html"># harga coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># harga koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via dana</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via qris</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via transfer bank</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico tigotopup</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up diamond mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># koin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># coin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico aman</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># paket coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># paket koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agen top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># distributor coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># reseller coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico 24 jam</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico otomatis</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi saldo mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico anti minus</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico id saja</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico cepat masuk</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via gopay</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via ovo</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via shopeepay</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via e-wallet</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via virtual account</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via alfamart</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via indomaret</a>
+      <a class="keyword-tag" href="topup-mico.html"># promo coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># diskon top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># cashback top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># bonus coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># voucher mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># halaman menu coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># cara top up mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># topup mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># topup apk mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># topup mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up aplikasi mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up vc 1 vs 1 mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># topup coin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># beli coin aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi saldo aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># paket top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># harga top up coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># promo top up aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># diskon top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico grosir</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico reseller</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up vc mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up video call 1 vs 1 mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># paket vc 1 vs 1 mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up diamond & coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up gift aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up live mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># tempat top up mico aman</a>
+      <a class="keyword-tag" href="topup-mico.html"># situs top up aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># store top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># katalog top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico terbaru</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico hemat</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico paling murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico proses detik</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico tanpa ribet</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up coin mico indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up apk mico live</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico bonus coin</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico cashback</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico harian</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico mingguan</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico bulanan</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico vip</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico sultan</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico event</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico voucher</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico all payment</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico flash sale</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico fast delivery</a>
+      <a class="keyword-tag" href="topup-mico.html"># mico agency</a>
+      <a class="keyword-tag" href="topup-mico.html"># agency micohost indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># aplikasi mico host</a>
+      <a class="keyword-tag" href="topup-mico.html"># micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># host agency mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agency host mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># syarat masuk agency mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># micohost agency resmi</a>
+      <a class="keyword-tag" href="topup-mico.html"># gabung agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># daftar host micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># lowongan host aplikasi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># pendaftaran agency mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># cara jadi host micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># cara gabung agency mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># gaji host agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># target host agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># bonus host agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># komisi agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># rekrutmen host mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agency live streaming mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agency vc 1 vs 1 mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agency mico indonesia resmi</a>
+      <a class="keyword-tag" href="topup-mico.html"># pt agency micohost indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># syarat jadi host mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># syarat daftar agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># keuntungan gabung agency mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># benefit host micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># bimbingan host agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># manajemen host micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># partner agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># komunitas host mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># open recruitment host mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agency mico terpercaya</a>
+      <a class="keyword-tag" href="topup-mico.html"># portal agency micohost</a>
+      <a class="keyword-tag" href="topup-mico.html"># resmi micohost online</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up koin mico 100</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up koin mico 500</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up koin mico 1000</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up coin mico 100</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up coin mico 500</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up coin mico 1000</a>
+      <a class="keyword-tag" href="topup-mico.html"># beli koin mico resmi</a>
+      <a class="keyword-tag" href="topup-mico.html"># beli coin mico resmi</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi koin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi coin mico murah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico bca</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico bri</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico bni</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico mandiri</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico seabank</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico jago</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico linkaja</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico jenius</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico spay</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico qriss</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via bca</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via bri</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via bni</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via mandiri</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via seabank</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via alfamidi</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico via lawson</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico saldo dana</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico saldo gopay</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico saldo ovo</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi ulang koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi ulang coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi saldo koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># isi saldo coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico termurah</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico tercepat</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico teraman</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico legal</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico ori</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico original</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico langsung masuk</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico 1 detik</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico no minus</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico bebas minus</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico anti blokir</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico tanpa login</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico pakai id</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico user id</a>
+      <a class="keyword-tag" href="topup-mico.html"># cek id mico top up</a>
+      <a class="keyword-tag" href="topup-mico.html"># daftar harga coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># daftar harga koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># pricelist coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># pricelist koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># rate coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># rate koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># jual coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># jual koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># toko coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># toko koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># lapak coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># lapak koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># pusat top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># pusat koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># pusat coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># supplier coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># supplier koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># grosir coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># grosir koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># reseller resmi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># agen resmi mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># member top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># partner top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># promo koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># promo mico topup</a>
+      <a class="keyword-tag" href="topup-mico.html"># diskon koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># diskon coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># cashback koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># cashback coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># bonus koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># voucher coin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># voucher koin mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># kupon top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># kode promo mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico akhir bulan</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico gajian</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico weekend</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico malam hari</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico pagi hari</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico nonstop</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico realtime</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico auto masuk</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># top up mico resmi indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># mico live top up</a>
+      <a class="keyword-tag" href="topup-mico.html"># mico chat top up</a>
+      <a class="keyword-tag" href="topup-mico.html"># mico vc top up</a>
+      <a class="keyword-tag" href="topup-mico.html"># koin mico indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># coin mico indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># aplikasi mico indonesia</a>
+      <a class="keyword-tag" href="topup-mico.html"># download mico topup</a>
+      <a class="keyword-tag" href="topup-mico.html"># web top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># website top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># link top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># tigotopup.my.id mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># cs top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># admin top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># bantuan top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># panduan top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># tutorial top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># faq top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># review top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># testimoni top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># bukti top up mico</a>
+      <a class="keyword-tag" href="topup-mico.html"># amanah top up mico</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/mico.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,7 +1126,6 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>

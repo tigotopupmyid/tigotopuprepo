@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Veeka Murah</h1>
-    <p>Halaman khusus katalog <strong>Veeka</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Veeka dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Veeka">
-    <div class="keyword-title">Kata Kunci Populer Veeka:</div>
-    <div>top up coin veeka murah, top up koin veeka murah, isi coin veeka, top up aplikasi veeka, beli coin veeka, top up veeka resmi, top up veeka instan, top up veeka terpercaya, harga coin veeka, top up veeka via dana, top up veeka via qris, top up veeka via transfer bank, top up veeka tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-veeka.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up coin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up koin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># beli coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># beli koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka resmi</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka instan</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka terpercaya</a>
+      <a class="keyword-tag" href="topup-veeka.html"># harga coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># harga koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via dana</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via qris</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via transfer bank</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka tigotopup</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up diamond veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># koin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># coin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka aman</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># paket coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># paket koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agen top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># distributor coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># reseller coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka 24 jam</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka otomatis</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi saldo veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka anti minus</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka id saja</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka cepat masuk</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via gopay</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via ovo</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via shopeepay</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via e-wallet</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via virtual account</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via alfamart</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via indomaret</a>
+      <a class="keyword-tag" href="topup-veeka.html"># promo coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># diskon top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cashback top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># bonus coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># voucher veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># halaman menu coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cara top up veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># topup veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># topup apk veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># topup veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up aplikasi veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up vc 1 vs 1 veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># topup coin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># beli coin aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi saldo aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># paket top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># harga top up coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># promo top up aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># diskon top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka grosir</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka reseller</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up vc veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up video call 1 vs 1 veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># paket vc 1 vs 1 veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up diamond & coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up gift aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up live veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># tempat top up veeka aman</a>
+      <a class="keyword-tag" href="topup-veeka.html"># situs top up aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># store top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># katalog top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka terbaru</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka hemat</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka paling murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka proses detik</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka tanpa ribet</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up coin veeka indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up apk veeka live</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka bonus coin</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka cashback</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka harian</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka mingguan</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka bulanan</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka vip</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka sultan</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka event</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka voucher</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka all payment</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka flash sale</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka fast delivery</a>
+      <a class="keyword-tag" href="topup-veeka.html"># veeka agency</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agency veekahost indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># aplikasi veeka host</a>
+      <a class="keyword-tag" href="topup-veeka.html"># veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># host agency veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agency host veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># syarat masuk agency veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># veekahost agency resmi</a>
+      <a class="keyword-tag" href="topup-veeka.html"># gabung agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># daftar host veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># lowongan host aplikasi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pendaftaran agency veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cara jadi host veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cara gabung agency veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># gaji host agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># target host agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># bonus host agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># komisi agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># rekrutmen host veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agency live streaming veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agency vc 1 vs 1 veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agency veeka indonesia resmi</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pt agency veekahost indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># syarat jadi host veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># syarat daftar agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># keuntungan gabung agency veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># benefit host veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># bimbingan host agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># manajemen host veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># partner agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># komunitas host veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># open recruitment host veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agency veeka terpercaya</a>
+      <a class="keyword-tag" href="topup-veeka.html"># portal agency veekahost</a>
+      <a class="keyword-tag" href="topup-veeka.html"># resmi veekahost online</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up koin veeka 100</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up koin veeka 500</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up koin veeka 1000</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up coin veeka 100</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up coin veeka 500</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up coin veeka 1000</a>
+      <a class="keyword-tag" href="topup-veeka.html"># beli koin veeka resmi</a>
+      <a class="keyword-tag" href="topup-veeka.html"># beli coin veeka resmi</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi koin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi coin veeka murah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka bca</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka bri</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka bni</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka mandiri</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka seabank</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka jago</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka linkaja</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka jenius</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka spay</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka qriss</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via bca</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via bri</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via bni</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via mandiri</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via seabank</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via alfamidi</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka via lawson</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka saldo dana</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka saldo gopay</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka saldo ovo</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi ulang koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi ulang coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi saldo koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># isi saldo coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka termurah</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka tercepat</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka teraman</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka legal</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka ori</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka original</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka langsung masuk</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka 1 detik</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka no minus</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka bebas minus</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka anti blokir</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka tanpa login</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka pakai id</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka user id</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cek id veeka top up</a>
+      <a class="keyword-tag" href="topup-veeka.html"># daftar harga coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># daftar harga koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pricelist coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pricelist koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># rate coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># rate koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># jual coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># jual koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># toko coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># toko koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># lapak coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># lapak koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pusat top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pusat koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># pusat coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># supplier coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># supplier koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># grosir coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># grosir koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># reseller resmi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># agen resmi veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># member top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># partner top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># promo koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># promo veeka topup</a>
+      <a class="keyword-tag" href="topup-veeka.html"># diskon koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># diskon coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cashback koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cashback coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># bonus koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># voucher coin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># voucher koin veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># kupon top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># kode promo veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka akhir bulan</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka gajian</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka weekend</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka malam hari</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka pagi hari</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka nonstop</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka realtime</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka auto masuk</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># top up veeka resmi indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># veeka live top up</a>
+      <a class="keyword-tag" href="topup-veeka.html"># veeka chat top up</a>
+      <a class="keyword-tag" href="topup-veeka.html"># veeka vc top up</a>
+      <a class="keyword-tag" href="topup-veeka.html"># koin veeka indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># coin veeka indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># aplikasi veeka indonesia</a>
+      <a class="keyword-tag" href="topup-veeka.html"># download veeka topup</a>
+      <a class="keyword-tag" href="topup-veeka.html"># web top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># website top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># link top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># tigotopup.my.id veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># cs top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># admin top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># bantuan top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># panduan top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># tutorial top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># faq top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># review top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># testimoni top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># bukti top up veeka</a>
+      <a class="keyword-tag" href="topup-veeka.html"># amanah top up veeka</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/veeka.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,8 +1126,8 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>
 </html>
+

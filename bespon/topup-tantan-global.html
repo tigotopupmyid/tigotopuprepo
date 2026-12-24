@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin tantan - Global Murah</h1>
-    <p>Halaman khusus katalog <strong>tantan - Global</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data tantan - Global dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer tantan - Global">
-    <div class="keyword-title">Kata Kunci Populer tantan - Global:</div>
-    <div>top up coin tantan - global murah, top up koin tantan - global murah, isi coin tantan - global, top up aplikasi tantan - global, beli coin tantan - global, top up tantan - global resmi, top up tantan - global instan, top up tantan - global terpercaya, harga coin tantan - global, top up tantan - global via dana, top up tantan - global via qris, top up tantan - global via transfer bank, top up tantan - global tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-tantan-global.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up coin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up koin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># beli coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># beli koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global resmi</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global instan</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global terpercaya</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># harga coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># harga koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via dana</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via qris</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via transfer bank</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global tigotopup</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up diamond tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># koin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># coin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global aman</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># paket coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># paket koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agen top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># distributor coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># reseller coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global 24 jam</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global otomatis</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi saldo tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global anti minus</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global id saja</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global cepat masuk</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via gopay</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via ovo</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via shopeepay</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via e-wallet</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via virtual account</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via alfamart</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via indomaret</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># promo coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># diskon top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cashback top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># bonus coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># voucher tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># halaman menu coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cara top up tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># topup tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># topup apk tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># topup tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up aplikasi tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up vc 1 vs 1 tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># topup coin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># beli coin aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi saldo aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># paket top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># harga top up coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># promo top up aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># diskon top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global grosir</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global reseller</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up vc tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up video call 1 vs 1 tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># paket vc 1 vs 1 tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up diamond & coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up gift aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up live tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tempat top up tantan - global aman</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># situs top up aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># store top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># katalog top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global terbaru</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global hemat</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global paling murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global proses detik</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global tanpa ribet</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up coin tantan - global indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up apk tantan - global live</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global bonus coin</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global cashback</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global harian</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global mingguan</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global bulanan</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global vip</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global sultan</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global event</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global voucher</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global all payment</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global flash sale</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global fast delivery</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tantan - global agency</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agency tantan - globalhost indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># aplikasi tantan - global host</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># host agency tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agency host tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># syarat masuk agency tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tantan - globalhost agency resmi</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># gabung agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># daftar host tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># lowongan host aplikasi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pendaftaran agency tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cara jadi host tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cara gabung agency tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># gaji host agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># target host agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># bonus host agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># komisi agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># rekrutmen host tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agency live streaming tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agency vc 1 vs 1 tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agency tantan - global indonesia resmi</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pt agency tantan - globalhost indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># syarat jadi host tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># syarat daftar agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># keuntungan gabung agency tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># benefit host tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># bimbingan host agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># manajemen host tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># partner agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># komunitas host tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># open recruitment host tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agency tantan - global terpercaya</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># portal agency tantan - globalhost</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># resmi tantan - globalhost online</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up koin tantan - global 100</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up koin tantan - global 500</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up koin tantan - global 1000</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up coin tantan - global 100</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up coin tantan - global 500</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up coin tantan - global 1000</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># beli koin tantan - global resmi</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># beli coin tantan - global resmi</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi koin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi coin tantan - global murah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global bca</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global bri</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global bni</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global mandiri</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global seabank</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global jago</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global linkaja</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global jenius</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global spay</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global qriss</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via bca</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via bri</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via bni</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via mandiri</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via seabank</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via alfamidi</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global via lawson</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global saldo dana</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global saldo gopay</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global saldo ovo</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi ulang koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi ulang coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi saldo koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># isi saldo coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global termurah</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global tercepat</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global teraman</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global legal</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global ori</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global original</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global langsung masuk</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global 1 detik</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global no minus</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global bebas minus</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global anti blokir</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global tanpa login</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global pakai id</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global user id</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cek id tantan - global top up</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># daftar harga coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># daftar harga koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pricelist coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pricelist koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># rate coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># rate koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># jual coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># jual koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># toko coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># toko koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># lapak coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># lapak koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pusat top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pusat koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># pusat coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># supplier coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># supplier koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># grosir coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># grosir koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># reseller resmi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># agen resmi tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># member top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># partner top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># promo koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># promo tantan - global topup</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># diskon koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># diskon coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cashback koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cashback coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># bonus koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># voucher coin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># voucher koin tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># kupon top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># kode promo tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global akhir bulan</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global gajian</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global weekend</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global malam hari</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global pagi hari</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global nonstop</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global realtime</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global auto masuk</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># top up tantan - global resmi indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tantan - global live top up</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tantan - global chat top up</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tantan - global vc top up</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># koin tantan - global indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># coin tantan - global indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># aplikasi tantan - global indonesia</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># download tantan - global topup</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># web top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># website top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># link top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tigotopup.my.id tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># cs top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># admin top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># bantuan top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># panduan top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># tutorial top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># faq top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># review top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># testimoni top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># bukti top up tantan - global</a>
+      <a class="keyword-tag" href="topup-tantan-global.html"># amanah top up tantan - global</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/tantan-global.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -760,7 +1095,7 @@ function renderAppCard(item) {
     </div>
   `;
 
-   const card = listEl.querySelector(".app-card");
+  const card = listEl.querySelector(".app-card");
   if (card) {
     card.addEventListener("click", () => {
       const url = card.dataset.url;
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,8 +1126,8 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>
 </html>
+

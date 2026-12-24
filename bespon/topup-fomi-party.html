@@ -55,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -309,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -452,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -492,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -522,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin Fomi Party Murah</h1>
-    <p>Halaman khusus katalog <strong>Fomi Party</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data Fomi Party dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer Fomi Party">
-    <div class="keyword-title">Kata Kunci Populer Fomi Party:</div>
-    <div>top up coin fomi party murah, top up koin fomi party murah, isi coin fomi party, top up aplikasi fomi party, beli coin fomi party, top up fomi party resmi, top up fomi party instan, top up fomi party terpercaya, harga coin fomi party, top up fomi party via dana, top up fomi party via qris, top up fomi party via transfer bank, top up fomi party tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-fomi-party.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up coin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up koin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># beli coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># beli koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party resmi</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party instan</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party terpercaya</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># harga coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># harga koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via dana</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via qris</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via transfer bank</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party tigotopup</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up diamond fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># koin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># coin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party aman</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># paket coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># paket koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agen top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># distributor coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># reseller coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party 24 jam</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party otomatis</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi saldo fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party anti minus</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party id saja</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party cepat masuk</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via gopay</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via ovo</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via shopeepay</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via e-wallet</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via virtual account</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via alfamart</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via indomaret</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># promo coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># diskon top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cashback top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># bonus coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># voucher fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># halaman menu coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cara top up fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># topup fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># topup apk fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># topup fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up aplikasi fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up vc 1 vs 1 fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># topup coin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># beli coin aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi saldo aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># paket top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># harga top up coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># promo top up aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># diskon top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party grosir</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party reseller</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up vc fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up video call 1 vs 1 fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># paket vc 1 vs 1 fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up diamond & coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up gift aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up live fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># tempat top up fomi party aman</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># situs top up aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># store top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># katalog top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party terbaru</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party hemat</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party paling murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party proses detik</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party tanpa ribet</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up coin fomi party indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up apk fomi party live</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party bonus coin</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party cashback</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party harian</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party mingguan</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party bulanan</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party vip</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party sultan</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party event</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party voucher</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party all payment</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party flash sale</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party fast delivery</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># fomi party agency</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agency fomi partyhost indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># aplikasi fomi party host</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># host agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agency host fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># syarat masuk agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># fomi partyhost agency resmi</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># gabung agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># daftar host fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># lowongan host aplikasi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pendaftaran agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cara jadi host fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cara gabung agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># gaji host agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># target host agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># bonus host agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># komisi agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># rekrutmen host fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agency live streaming fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agency vc 1 vs 1 fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agency fomi party indonesia resmi</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pt agency fomi partyhost indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># syarat jadi host fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># syarat daftar agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># keuntungan gabung agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># benefit host fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># bimbingan host agency fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># manajemen host fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># partner agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># komunitas host fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># open recruitment host fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agency fomi party terpercaya</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># portal agency fomi partyhost</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># resmi fomi partyhost online</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up koin fomi party 100</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up koin fomi party 500</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up koin fomi party 1000</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up coin fomi party 100</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up coin fomi party 500</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up coin fomi party 1000</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># beli koin fomi party resmi</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># beli coin fomi party resmi</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi koin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi coin fomi party murah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party bca</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party bri</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party bni</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party mandiri</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party seabank</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party jago</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party linkaja</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party jenius</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party spay</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party qriss</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via bca</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via bri</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via bni</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via mandiri</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via seabank</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via alfamidi</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party via lawson</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party saldo dana</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party saldo gopay</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party saldo ovo</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi ulang koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi ulang coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi saldo koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># isi saldo coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party termurah</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party tercepat</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party teraman</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party legal</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party ori</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party original</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party langsung masuk</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party 1 detik</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party no minus</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party bebas minus</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party anti blokir</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party tanpa login</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party pakai id</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party user id</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cek id fomi party top up</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># daftar harga coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># daftar harga koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pricelist coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pricelist koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># rate coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># rate koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># jual coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># jual koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># toko coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># toko koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># lapak coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># lapak koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pusat top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pusat koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># pusat coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># supplier coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># supplier koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># grosir coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># grosir koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># reseller resmi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># agen resmi fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># member top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># partner top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># promo koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># promo fomi party topup</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># diskon koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># diskon coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cashback koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cashback coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># bonus koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># voucher coin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># voucher koin fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># kupon top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># kode promo fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party akhir bulan</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party gajian</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party weekend</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party malam hari</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party pagi hari</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party nonstop</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party realtime</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party auto masuk</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># top up fomi party resmi indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># fomi party live top up</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># fomi party chat top up</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># fomi party vc top up</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># koin fomi party indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># coin fomi party indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># aplikasi fomi party indonesia</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># download fomi party topup</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># web top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># website top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># link top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># tigotopup.my.id fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># cs top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># admin top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># bantuan top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># panduan top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># tutorial top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># faq top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># review top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># testimoni top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># bukti top up fomi party</a>
+      <a class="keyword-tag" href="topup-fomi-party.html"># amanah top up fomi party</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -554,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -592,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -704,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/fomi-party.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -726,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -772,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -782,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -790,8 +1126,8 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>
 </html>
+

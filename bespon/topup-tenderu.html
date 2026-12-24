@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
 <style>
-
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -56,6 +55,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 76px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,6 +310,8 @@ img {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .price-wrap {
@@ -453,8 +455,28 @@ img {
   text-decoration: underline;
 }
 
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keyword-tag:hover {
+  color: var(--primary-dark);
+}
+
 .site-footer {
-  background: var(--primary-dark);
+  background: #9f9f9f;
   color: #fff;
   padding: 22px 16px;
   margin-top: auto;
@@ -493,6 +515,58 @@ img {
   font-size: 12px;
   opacity: 0.88;
 }
+
+/* Bottom Navigation Android Style */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.bottom-nav-item i {
+  font-size: 17px;
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary);
+  background: rgba(92, 39, 254, 0.09);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.96);
+}
 </style>
 </head>
 <body>
@@ -523,18 +597,255 @@ img {
     <div class="banner-dots" id="bannerDots" aria-hidden="true"></div>
   </section>
 
-  <section class="hero-card">
-    <h1>Top Up Coin &amp; Koin TenderU Murah</h1>
-    <p>Halaman khusus katalog <strong>TenderU</strong>.</p>
-  </section>
-
   <section class="catalog-grid" id="catalogList">
     <div class="status-card">Memuat data TenderU dari Firebase...</div>
   </section>
 
   <section class="keyword-box" aria-label="Kata Kunci Populer TenderU">
-    <div class="keyword-title">Kata Kunci Populer TenderU:</div>
-    <div>top up coin tenderu murah, top up koin tenderu murah, isi coin tenderu, top up aplikasi tenderu, beli coin tenderu, top up tenderu resmi, top up tenderu instan, top up tenderu terpercaya, harga coin tenderu, top up tenderu via dana, top up tenderu via qris, top up tenderu via transfer bank, top up tenderu tigotopup</div>
+    <div class="keyword-title">Pencarian Populer :</div>
+    <div class="keyword-tags">
+      <a class="keyword-tag" href="topup-tenderu.html"># terbaru</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up coin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up koin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># beli coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># beli koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu resmi</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu instan</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu terpercaya</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># harga coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># harga koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via dana</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via qris</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via transfer bank</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu tigotopup</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up diamond tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># koin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># coin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu aman</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># paket coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># paket koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agen top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># distributor coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># reseller coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu 24 jam</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu otomatis</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi saldo tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu anti minus</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu id saja</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu cepat masuk</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via gopay</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via ovo</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via shopeepay</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via e-wallet</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via virtual account</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via alfamart</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via indomaret</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># promo coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># diskon top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cashback top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># bonus coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># voucher tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># halaman menu coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cara top up tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># topup tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># topup apk tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># topup tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up aplikasi tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up vc 1 vs 1 tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># topup coin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># beli coin aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi saldo aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># paket top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># harga top up coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># promo top up aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># diskon top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu grosir</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu reseller</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up vc tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up video call 1 vs 1 tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># paket vc 1 vs 1 tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up diamond & coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up gift aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up live tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tempat top up tenderu aman</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># situs top up aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># store top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># katalog top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu terbaru</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu hemat</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu paling murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu proses detik</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu tanpa ribet</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up coin tenderu indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up apk tenderu live</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu bonus coin</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu cashback</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu harian</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu mingguan</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu bulanan</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu vip</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu sultan</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu event</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu voucher</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu all payment</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu flash sale</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu fast delivery</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tenderu agency</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agency tenderuhost indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># aplikasi tenderu host</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># host agency tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agency host tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># syarat masuk agency tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tenderuhost agency resmi</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># gabung agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># daftar host tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># lowongan host aplikasi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pendaftaran agency tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cara jadi host tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cara gabung agency tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># gaji host agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># target host agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># bonus host agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># komisi agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># rekrutmen host tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agency live streaming tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agency vc 1 vs 1 tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agency tenderu indonesia resmi</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pt agency tenderuhost indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># syarat jadi host tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># syarat daftar agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># keuntungan gabung agency tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># benefit host tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># bimbingan host agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># manajemen host tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># partner agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># komunitas host tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># open recruitment host tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agency tenderu terpercaya</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># portal agency tenderuhost</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># resmi tenderuhost online</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up koin tenderu 100</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up koin tenderu 500</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up koin tenderu 1000</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up coin tenderu 100</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up coin tenderu 500</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up coin tenderu 1000</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># beli koin tenderu resmi</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># beli coin tenderu resmi</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi koin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi coin tenderu murah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu bca</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu bri</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu bni</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu mandiri</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu seabank</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu jago</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu linkaja</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu jenius</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu spay</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu qriss</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via bca</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via bri</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via bni</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via mandiri</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via seabank</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via alfamidi</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu via lawson</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu saldo dana</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu saldo gopay</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu saldo ovo</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu saldo shopeepay</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi ulang koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi ulang coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi saldo koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># isi saldo coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu termurah</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu tercepat</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu teraman</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu legal</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu ori</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu original</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu langsung masuk</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu 1 detik</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu no minus</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu bebas minus</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu anti blokir</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu tanpa login</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu pakai id</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu user id</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cek id tenderu top up</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># daftar harga coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># daftar harga koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pricelist coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pricelist koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># rate coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># rate koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># jual coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># jual koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># toko coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># toko koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># lapak coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># lapak koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pusat top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pusat koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># pusat coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># supplier coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># supplier koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># grosir coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># grosir koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># reseller resmi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># agen resmi tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># member top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># partner top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># promo koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># promo tenderu topup</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># diskon koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># diskon coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cashback koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cashback coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># bonus koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># voucher coin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># voucher koin tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># kupon top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># kode promo tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu akhir bulan</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu gajian</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu weekend</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu malam hari</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu pagi hari</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu nonstop</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu realtime</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu auto masuk</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu terpercaya indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># top up tenderu resmi indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tenderu live top up</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tenderu chat top up</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tenderu vc top up</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># koin tenderu indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># coin tenderu indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># aplikasi tenderu indonesia</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># download tenderu topup</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># web top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># website top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># link top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tigotopup.my.id tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># cs top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># admin top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># bantuan top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># panduan top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># tutorial top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># faq top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># review top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># testimoni top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># bukti top up tenderu</a>
+      <a class="keyword-tag" href="topup-tenderu.html"># amanah top up tenderu</a>
+    </div>
     <div class="keyword-link-wrap">
       <a class="keyword-home-link" href="../index.html">
         <i class="fa-solid fa-arrow-left"></i> Lihat Aplikasi Lainnya
@@ -555,6 +866,23 @@ img {
     <div class="footer-copy">&copy; 2026 PT Agency TigoHost Indonesia &bull; tigotopup.my.id</div>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="Navigasi Bawah">
+  <div class="bottom-nav-inner">
+    <a class="bottom-nav-item active" href="../index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Beranda</span>
+    </a>
+    <a class="bottom-nav-item" href="https://tigohost.online/">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Daftar Host</span>
+    </a>
+    <a class="bottom-nav-item" href="../profil_saya.html">
+      <i class="fa-solid fa-user"></i>
+      <span>Profil</span>
+    </a>
+  </div>
+</nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -593,6 +921,12 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function truncateText(str, maxLen = 85) {
+  const clean = String(str ?? "").trim().replace(/\s+/g, " ");
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen).trimEnd() + "...";
 }
 
 function formatRupiah(num) {
@@ -705,7 +1039,8 @@ function renderAppCard(item) {
 
   const key = item.key || TARGET_KEY;
   const nama = item.nama || item.aplikasi || TARGET_KEY;
-  const deskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const rawDeskripsi = item.deskripsi || `Top up coin & koin ${nama} resmi, cepat, dan aman.`;
+  const deskripsi = truncateText(rawDeskripsi, 85);
   const logoAplikasi = item.logoAplikasi || "../assets/apps/tenderu.png";
   const logoCoin = item.logoCoin || "";
   const hargaSampul = Number(item.hargaSampul ?? item.hargaPromo ?? item.hargaAwal ?? 0);
@@ -727,7 +1062,7 @@ function renderAppCard(item) {
         <img src="${escapeHtml(logoAplikasi)}" alt="Logo ${escapeHtml(nama)}" onerror="this.style.display='none'">
       </div>
       <div class="app-name">${escapeHtml(nama)}</div>
-      <div class="app-desc">${escapeHtml(deskripsi)}</div>
+      <div class="app-desc" title="${escapeHtml(rawDeskripsi)}">${escapeHtml(deskripsi)}</div>
 
       <div class="price-wrap">
         <div class="price-main">
@@ -773,7 +1108,7 @@ try {
   const cached = localStorage.getItem(APP_CACHE_KEY);
   if (cached) renderAppCard(JSON.parse(cached));
 } catch (err) {
-  console.warn(err);
+  console.warn("Cache gagal dibaca:", err);
 }
 
 onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
@@ -783,7 +1118,7 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     if (item) localStorage.setItem(APP_CACHE_KEY, JSON.stringify(item));
     else localStorage.removeItem(APP_CACHE_KEY);
   } catch (err) {
-    console.warn(err);
+    console.warn("Cache gagal disimpan:", err);
   }
 }, (err) => {
   console.error("Gagal memuat data:", err);
@@ -791,8 +1126,8 @@ onValue(ref(db, "Top-up_aplikasi"), (snapshot) => {
     listEl.innerHTML = `<div class="status-card">Gagal mengambil data ${escapeHtml(TARGET_KEY)} dari Firebase.</div>`;
   }
 });
-
 </script>
 
 </body>
 </html>
+
