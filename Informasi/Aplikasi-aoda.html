@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Aoda</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .info-sections {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-block h3 {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .info-block p {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.7vw, 1.04rem);
+      margin-bottom: 10px;
+    }
+
+    .info-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: clamp(0.94rem, 1.7vw, 1.02rem);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand-title">Aplikasi Aoda</h1>
+      <a class="back-link" href="../index.html">Daftar Aplikasi</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="info-card">
+      <div class="info-head">
+        <img id="app-logo" class="app-logo" src="" alt="Logo Aplikasi Aoda" loading="lazy" />
+        <h2 id="app-name" class="app-name">Aplikasi Aoda</h2>
+      </div>
+      <p id="app-desc" class="app-desc">Aoda adalah aplikasi yang memungkinkan Anda menikmati jejaring sosial suara kapan pun dan di mana pun berada.</p>
+
+      <section class="info-sections" aria-label="Informasi lengkap aplikasi">
+        <div class="info-block">
+          <h3>Penjelasan Singkat &amp; Gambaran Umum</h3>
+          <p id="app-long-desc">
+            Aoda adalah aplikasi yang memungkinkan Anda menikmati jejaring sosial suara kapan pun dan di mana pun berada.
+            Melalui ruang obrolan audio dan interaksi komunitas, pengguna dapat bergabung ke diskusi, mendengarkan
+            siaran, serta berinteraksi secara langsung dengan pengguna lain dalam suasana yang santai dan real-time.
+          </p>
+        </div>
+
+        <div class="info-block">
+          <h3>Informasi Penggunaan &amp; Top-Up</h3>
+          <ul class="info-list">
+            <li>Pastikan ID atau akun tujuan yang dimasukkan sudah benar sebelum melakukan pembayaran.</li>
+            <li>Ketersediaan paket, harga promo, dan kecepatan proses dapat menyesuaikan kondisi server atau sistem aplikasi.</li>
+            <li>Simpan bukti transaksi serta detail pesanan sampai item atau saldo masuk ke akun tujuan.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Pengembalian Dana Saat Pembelian Gagal</h3>
+          <p>
+            Apabila transaksi pembelian atau top-up gagal diproses oleh sistem, saldo/item tidak masuk setelah batas
+            waktu verifikasi, atau pesanan dibatalkan karena kendala teknis di luar kendali pengguna, dana akan diproses
+            untuk pengembalian (refund) atau penyesuaian pesanan sesuai status transaksi.
+          </p>
+          <ul class="info-list">
+            <li><strong>Salah ID / Akun Tidak Ditemukan:</strong> Jika pesanan gagal terkirim karena ID tidak valid, lakukan pengecekan ulang dan sertakan bukti pembayaran saat mengajukan konfirmasi.</li>
+            <li><strong>Gangguan Sistem / Pemeliharaan:</strong> Jika proses tertahan akibat gangguan jalur atau server aplikasi, transaksi akan diperiksa ulang sebelum refund atau pengiriman ulang dilakukan.</li>
+            <li><strong>Waktu Proses Refund:</strong> Durasi pengembalian dana mengikuti metode pembayaran yang digunakan (e-wallet, transfer bank, atau kanal pembayaran terkait).</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+      authDomain: "users-96dc5.firebaseapp.com",
+      databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "users-96dc5",
+      storageBucket: "users-96dc5.firebasestorage.app",
+      messagingSenderId: "483322415863",
+      appId: "1:483322415863:web:1397a8f2e808e66ad9e1f2",
+      measurementId: "G-JB8FXFGR4L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const dbKey = "Aoda";
+    const logoEl = document.getElementById("app-logo");
+    const nameEl = document.getElementById("app-name");
+    const descEl = document.getElementById("app-desc");
+    const longDescEl = document.getElementById("app-long-desc");
+
+    onValue(
+      ref(db, `Top-up_aplikasi/${dbKey}`),
+      (snapshot) => {
+        if (!snapshot.exists()) return;
+        const data = snapshot.val();
+
+        const nama = data.nama || data.aplikasi;
+        if (nama) {
+          if (nameEl) nameEl.textContent = nama;
+          document.title = `Aplikasi ${nama}`;
+        }
+
+        if (data.deskripsi) {
+          if (descEl) descEl.textContent = data.deskripsi;
+          if (longDescEl) {
+            longDescEl.textContent =
+              `${data.deskripsi} Melalui ruang obrolan audio dan interaksi komunitas, pengguna dapat bergabung ke ` +
+              `diskusi, mendengarkan siaran, serta berinteraksi secara langsung dengan pengguna lain dalam suasana ` +
+              `yang santai dan real-time.`;
+          }
+        }
+
+        if (data.logoAplikasi && logoEl) {
+          logoEl.src = data.logoAplikasi;
+        }
+      },
+      (error) => {
+        console.error("Gagal membaca Realtime Database:", error);
+      }
+    );
+  </script>
+</body>
+</html>
