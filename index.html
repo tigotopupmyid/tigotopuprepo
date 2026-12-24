@@ -3808,6 +3808,109 @@ background-position:-100% 0;
   border-color: rgba(217, 119, 6, 0.28);
 }
 
+
+
+
+  .related-apps {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: clamp(14px, 3vw, 22px);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 14px;
+    background-color: #0b1120;
+    background-image:radial-gradient(circle at 85% 12%, rgb(0 177 255 / 16%), #7bb9ff7a 45%),
+      radial-gradient(circle at 12% 92%, rgba(168, 85, 247, 0.14), transparent 48%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(148, 163, 184, 0.05) 0px,
+        rgba(148, 163, 184, 0.05) 1px,
+        transparent 1px,
+        transparent 22px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(148, 163, 184, 0.05) 0px,
+        rgba(148, 163, 184, 0.05) 1px,
+        transparent 1px,
+        transparent 22px
+      ),
+      linear-gradient(160deg, #0f172a 0%, #090d16 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 10px 28px rgba(2, 6, 23, 0.45);
+  }
+
+  .related-apps::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    opacity: 0.55;
+  }
+
+  .related-apps > * {
+    position: relative;
+    z-index: 1;
+  }
+
+
+  .related-apps__title {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+    font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+    font-weight: 700;
+    color: var(--text, #f8fafc);
+  }
+
+  .related-apps__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (min-width: 768px) {
+    .related-apps__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  .related-apps__list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 42px;
+    padding: 8px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+    background: var(--surface, #1e293b);
+    color: var(--text, #f8fafc);
+    text-decoration: none;
+    font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+    font-weight: 600;
+    line-height: 1.25;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  }
+
+  .related-apps__list a:hover,
+  .related-apps__list a:focus-visible {
+    border-color: var(--accent, #38bdf8);
+    color: var(--accent, #38bdf8);
+    background: rgba(56, 189, 248, 0.08);
+  }
 </style>
 </head>
 <body>
@@ -4406,7 +4509,27 @@ Populer Dating App --------
 
 
 
-
+<section class="related-apps">
+  <h3 class="related-apps__title">Informasi Aplikasi terkait</h3>
+  <ul class="related-apps__list">
+    <li><a href="informasi/Aplikasi-tigo.html">Tigo</a></li>
+    <li><a href="informasi/Aplikasi-ayar.html">Ayar</a></li>
+    <li><a href="informasi/Aplikasi-tenderu.html">TenderU</a></li>
+    <li><a href="informasi/Aplikasi-maco.html">Maco</a></li>
+    <li><a href="informasi/Aplikasi-bling.html">Bling</a></li>
+    <li><a href="informasi/Aplikasi-tender.html">Tender</a></li>
+    <li><a href="informasi/Aplikasi-welive.html">Welive</a></li>
+    <li><a href="informasi/Aplikasi-meego.html">Meego</a></li>
+    <li><a href="informasi/Aplikasi-mango-live.html">Mango Live</a></li>
+    <li><a href="informasi/Aplikasi-mico.html">Mico</a></li>
+    <li><a href="informasi/Aplikasi-popup.html">PopUp</a></li>
+    <li><a href="informasi/Aplikasi-aoda.html">Aoda</a></li>
+    <li><a href="informasi/Aplikasi-chamet.html">Chamet</a></li>
+    <li><a href="informasi/Aplikasi-bigo-live.html">Bigo Live</a></li>
+    <li><a href="informasi/Aplikasi-sugoo.html">Sugoo</a></li>
+    <li><a href="informasi/Aplikasi-hago.html">Hago</a></li>
+  </ul>
+</section>
 
 
 
