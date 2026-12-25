@@ -3321,10 +3321,36 @@ background-position:-100% 0;
 
 
 
-
 .top-weekly-buyers {
-  padding: 12px 14px;
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
   margin: 12px 0;
+  border-radius: 18px;
+  color: #f8fafc;
+  background-color: #0b132b;
+  background-image:
+    linear-gradient(135deg, rgba(11, 19, 43, 0.72) 0%, rgba(29, 78, 216, 0.56) 55%, rgba(14, 165, 233, 0.62) 100%),
+    url("assets/images/oxv5369v4qfngzo8a9mkx.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+}
+
+.top-weekly-buyers::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.22) 0%, rgba(2, 6, 23, 0.58) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-weekly-buyers > * {
+  position: relative;
+  z-index: 1;
 }
 
 .top-weekly-header {
@@ -3338,6 +3364,8 @@ background-position:-100% 0;
   margin: 0;
   font-size: 15px;
   font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
 .top-weekly-list {
@@ -3364,6 +3392,13 @@ background-position:-100% 0;
   align-items: center;
   gap: 6px;
   text-align: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 8px 6px;
 }
 
 .top-buyer-avatar {
@@ -3379,27 +3414,17 @@ background-position:-100% 0;
   justify-content: center;
   text-transform: uppercase;
   user-select: none;
+  border: 2px solid rgba(255, 255, 255, 0.35);
 }
 
 .top-buyer-sub {
   font-size: 11px;
-  opacity: 0.75;
+  color: #e2e8f0;
+  opacity: 0.9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-}
-
-
-
-
-
-
-.top-buyer-card {
-  cursor: pointer;
-  border: 0;
-  background: transparent;
-  padding: 0;
 }
 
 .topmingguan-backdrop {
@@ -3425,8 +3450,15 @@ background-position:-100% 0;
   max-height: 82vh;
   overflow-y: auto;
   border-radius: 16px;
-  background: #ffffff;
-  color: #0f172a;
+  color: #f8fafc;
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(160deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 58, 138, 0.78) 100%),
+    url("assets/images/bannerlog2.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 18px;
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
 }
@@ -3439,8 +3471,8 @@ background-position:-100% 0;
   height: 32px;
   border: 0;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -3467,16 +3499,18 @@ background-position:-100% 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.35);
 }
 
 .topmingguan-email {
   font-size: 15px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .topmingguan-userid {
   font-size: 12px;
-  color: #64748b;
+  color: #cbd5e1;
   word-break: break-all;
 }
 
@@ -3484,7 +3518,7 @@ background-position:-100% 0;
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 8px;
-  color: #334155;
+  color: #e2e8f0;
 }
 
 .topmingguan-history-list {
@@ -3494,10 +3528,12 @@ background-position:-100% 0;
 }
 
 .topmingguan-history-item {
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
   padding: 10px 12px;
-  background: #f8fafc;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .topmingguan-history-top {
@@ -3506,6 +3542,7 @@ background-position:-100% 0;
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .topmingguan-history-sub {
@@ -3514,14 +3551,14 @@ background-position:-100% 0;
   gap: 8px;
   margin-top: 4px;
   font-size: 12px;
-  color: #475569;
+  color: #cbd5e1;
 }
 
 .topmingguan-empty {
   text-align: center;
   padding: 18px 10px;
   font-size: 13px;
-  color: #64748b;
+  color: #cbd5e1;
 }
 
 
@@ -3571,25 +3608,35 @@ background-position:-100% 0;
   border-radius: 16px;
   padding: 14px 16px;
   color: #f8fafc;
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.56) 0%, rgba(30, 58, 138, 0.44) 55%, rgba(2, 132, 199, 0.52) 100%),
+    url("assets/images/bannerlog2.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .member-bank-card::before {
   content: "";
   position: absolute;
-  top: -45%;
-  right: -25%;
-  width: 170px;
-  height: 170px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.20), transparent 55%),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.18) 0%, rgba(2, 6, 23, 0.52) 100%);
   pointer-events: none;
+  z-index: 0;
+}
+
+.member-bank-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .member-bank-top {
@@ -3950,9 +3997,9 @@ background-position:-100% 0;
 </div>
 
         <div class="menu">
-            <a href="#">Beranda</a>
+            <a href="https://tigohost.online/index.html">Daftar Host</a>
             <a href="#topup">Top Up Coin</a>
-            <a href="https://www.tigotopup.my.id/PT-AGENCY-TIGOHOST-INDONESIA/contact.html">Kontak</a>
+            <a href="Pusat_Bantuan.html">Kontak</a>
         </div>
 
         <div class="mobile-user" id="mobileUser">
@@ -4879,15 +4926,15 @@ Layanan
 Top-up Coin
 </a>
 
-<a href="https://www.tigotopup.my.id/">
+<a href="https://www.tigohost.online/">
 Daftar Host
 </a>
 
-<a href="https://www.tigotopup.my.id/">
+<a href="https://tigohost.online/cara_deposit_akun_host.html">
 Verifikasi Akun
 </a>
 
-<a href="https://www.tigotopup.my.id/">
+<a href="https://tigohost.online/Layanan_pelanggan.html">
 Lapor Aktivitas
 </a>
 
@@ -6217,9 +6264,6 @@ behavior:"smooth"
 };
 
 }
-
-
-
 
 
 if(gameRight2){

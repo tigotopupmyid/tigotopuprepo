@@ -341,7 +341,6 @@ button{
     background: #e9fff2;
 }
 
-/* Gambar badge Instan */
 .badge-instan img {
     display: block !important;
     width: 14px !important;
@@ -353,7 +352,6 @@ button{
     margin: 0;
 }
 
-/* Badge gambar tambahan */
 .badge-extra {
     display: inline-flex;
     align-items: center;
@@ -374,8 +372,8 @@ button{
     flex-shrink: 0;
     margin: 0;
 }
-/* RATING DAN TERJUAL */
 
+/* RATING DAN TERJUAL */
 .product-meta{
     display:flex;
     justify-content:center;
@@ -582,6 +580,439 @@ button{
     height:100%;
     background:#ffb400;
     border-radius:20px;
+}
+
+/* ================================
+   ULASAN & FORM TESTIMONI (FIREBASE)
+================================ */
+
+.review-section{
+    margin-top:20px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:22px 20px;
+    box-shadow:var(--shadow);
+}
+
+.review-section-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border);
+}
+
+.review-section-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:16px;
+    font-weight:800;
+    color:#202938;
+}
+
+.review-section-title i{
+    width:34px;
+    height:34px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eaf4ff;
+    color:var(--primary);
+    font-size:15px;
+}
+
+.review-count-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:#f4f7fb;
+    border:1px solid var(--border);
+    color:#475569;
+    font-size:11.5px;
+    font-weight:700;
+}
+
+.review-form-box{
+    margin-top:18px;
+    padding:16px;
+    border-radius:16px;
+    background:#f8faff;
+    border:1px solid #e2ecfa;
+}
+
+.review-form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.review-field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.review-field.full{
+    grid-column:1 / -1;
+}
+
+.review-field label{
+    font-size:11.5px;
+    font-weight:700;
+    color:#334155;
+}
+
+.review-field input,
+.review-field textarea{
+    width:100%;
+    border:1px solid #dbe3ef;
+    border-radius:12px;
+    padding:11px 13px;
+    font-size:12.5px;
+    color:#0f172a;
+    background:#fff;
+    outline:none;
+    transition:.2s;
+}
+
+.review-field input:focus,
+.review-field textarea:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(12,133,255,.12);
+}
+
+.review-field textarea{
+    min-height:92px;
+    resize:vertical;
+}
+
+.star-picker{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 12px;
+    border-radius:12px;
+    background:#fff;
+    border:1px solid #dbe3ef;
+    width:fit-content;
+}
+
+.star-picker button{
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    font-size:19px;
+    color:#cbd5e1;
+    transition:transform .15s,color .15s;
+}
+
+.star-picker button.active{
+    color:#ffb400;
+}
+
+.star-picker button:hover{
+    transform:scale(1.12);
+}
+
+.review-submit-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:11px 20px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(110deg,#087cff,#279bff);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(12,133,255,.22);
+    transition:.2s;
+}
+
+.review-submit-btn:hover:not(:disabled){
+    filter:brightness(.97);
+    transform:translateY(-1px);
+}
+
+.review-submit-btn:disabled{
+    background:#cbd5e1;
+    box-shadow:none;
+    cursor:not-allowed;
+}
+
+.review-feedback{
+    margin-top:10px;
+    font-size:12px;
+    font-weight:600;
+    display:none;
+}
+
+.review-feedback.show{
+    display:block;
+}
+
+.review-feedback.error{
+    color:#dc2626;
+}
+
+.review-feedback.success{
+    color:#16a34a;
+}
+
+.review-list{
+    margin-top:18px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.review-card{
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+    background:#fff;
+    box-shadow:0 3px 12px rgba(15,23,42,.035);
+}
+
+.review-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.review-user{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.review-avatar{
+    width:42px;
+    height:42px;
+    border-radius:999px;
+    object-fit:cover;
+    border:1px solid #e2e8f0;
+    background:#eaf4ff;
+    flex-shrink:0;
+}
+
+.review-name{
+    font-size:13.5px;
+    font-weight:800;
+    color:#1e293b;
+}
+
+.review-meta{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+    margin-top:2px;
+    font-size:11px;
+    color:#64748b;
+}
+
+.review-app-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:3px 8px;
+    border-radius:999px;
+    background:#eaf4ff;
+    color:#0c85ff;
+    font-size:10.5px;
+    font-weight:700;
+}
+
+.review-stars{
+    color:#ffb400;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+.review-comment{
+    margin-top:12px;
+    font-size:12.5px;
+    line-height:1.7;
+    color:#334155;
+    word-break:break-word;
+}
+
+.review-app-thumb{
+    margin-top:10px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 10px;
+    border-radius:10px;
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    font-size:11px;
+    font-weight:600;
+    color:#475569;
+}
+
+.review-app-thumb img{
+    width:24px;
+    height:24px;
+    border-radius:6px;
+    object-fit:cover;
+}
+
+.review-reply{
+    margin-top:12px;
+    padding:12px 14px;
+    border-radius:12px;
+    background:#f4f8ff;
+    border-left:3px solid var(--primary);
+}
+
+.review-reply-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:5px;
+}
+
+.review-reply-head img{
+    width:24px;
+    height:24px;
+    border-radius:999px;
+    object-fit:cover;
+}
+
+.review-reply-name{
+    font-size:11.5px;
+    font-weight:800;
+    color:#0c85ff;
+}
+
+.review-reply-text{
+    font-size:11.5px;
+    line-height:1.6;
+    color:#475569;
+}
+
+.review-more-wrap{
+    margin-top:16px;
+    display:flex;
+    justify-content:center;
+}
+
+.review-more-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 20px;
+    border-radius:999px;
+    border:1px solid #cfe4ff;
+    background:#f0f7ff;
+    color:#0874e5;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.review-more-btn:hover{
+    background:#e0f0ff;
+}
+
+/* POPUP PEMBERITAHUAN ULASAN */
+.review-modal-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:1000005;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(15,23,42,.68);
+    backdrop-filter:blur(4px);
+}
+
+.review-modal-backdrop.is-open{
+    display:flex;
+}
+
+.review-modal-card{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    background:#fff;
+    color:#1e293b;
+    border-radius:20px;
+    padding:24px 20px 20px;
+    text-align:center;
+    box-shadow:0 24px 60px rgba(15,23,42,.38);
+}
+
+.review-modal-icon{
+    width:54px;
+    height:54px;
+    margin:0 auto 14px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff7ed;
+    color:#ea580c;
+    font-size:24px;
+    border:1px solid #fed7aa;
+}
+
+.review-modal-title{
+    font-size:16px;
+    font-weight:800;
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+.review-modal-text{
+    font-size:12.5px;
+    line-height:1.65;
+    color:#475569;
+    margin-bottom:18px;
+}
+
+.review-modal-actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+
+.review-modal-btn{
+    flex:1;
+    padding:10px 14px;
+    border-radius:12px;
+    font-size:12.5px;
+    font-weight:800;
+    cursor:pointer;
+    border:1px solid #cbd5e1;
+    background:#f8fafc;
+    color:#334155;
+}
+
+.review-modal-btn.primary{
+    border:0;
+    background:linear-gradient(110deg,#087cff,#279bff);
+    color:#fff;
+}
+
+@media(max-width:640px){
+    .review-form-grid{
+        grid-template-columns:1fr;
+    }
 }
 
 /* ================================
@@ -1149,7 +1580,8 @@ button{
         font-size:10px;
     }
 
-    .rating-card{
+    .rating-card,
+    .review-section{
         padding:15px;
     }
 
@@ -1216,10 +1648,6 @@ button{
         transition-duration:.01ms!important;
     }
 }
-
-
-
-
 
 /* ================================
    TOP PEMBELIAN MINGGU INI
@@ -1453,7 +1881,6 @@ button{
         font-size:15px;
     }
 }
-
 </style>
 </head>
 
@@ -1477,10 +1904,10 @@ button{
 <main class="container">
 
     <section class="title">
-<h3>
-    <img src="assets/images/android.png" alt="Logo" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;">
-    Pilih Nominal Coin
-</h3>
+        <h3>
+            <img src="assets/images/android.png" alt="Logo" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;">
+            Pilih Nominal Coin
+        </h3>
 
         <p>
             Pilih paket coin yang ingin dibeli.
@@ -1488,46 +1915,38 @@ button{
             Bonus dan diskon hanya berlaku untuk pembelian pertama.
             Setelah itu, pembelian berikutnya akan menggunakan harga normal.
         </p>
-
-
-        
     </section>
 
-<section class="top-weekly-box" aria-label="TOP Pembelian minggu ini">
-    <div class="top-weekly-card">
-        <div class="top-weekly-header">
-            <h3 class="top-weekly-title">
-                <i class="fa-solid fa-crown"></i>
-                TOP Pembelian minggu ini
-            </h3>
-        </div>
-        <div id="topWeeklyBuyersList" class="top-weekly-list"></div>
-    </div>
-</section>
-
-
-<div id="topmingguanModal" class="topmingguan-backdrop" aria-hidden="true">
-    <div class="topmingguan-dialog" role="dialog" aria-modal="true" aria-labelledby="topmingguanTitle">
-        <button type="button" id="topmingguanCloseBtn" class="topmingguan-close" aria-label="Tutup popup">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <div class="topmingguan-profile">
-            <div id="topmingguanAvatar" class="topmingguan-avatar">A</div>
-            <div class="topmingguan-meta">
-                <div id="topmingguanTitle" class="topmingguan-email">ab**@gmai...</div>
-                <div id="topmingguanUserId" class="topmingguan-userid">USR0000000000000</div>
+    <section class="top-weekly-box" aria-label="TOP Pembelian minggu ini">
+        <div class="top-weekly-card">
+            <div class="top-weekly-header">
+                <h3 class="top-weekly-title">
+                    <i class="fa-solid fa-crown"></i>
+                    TOP Pembelian minggu ini
+                </h3>
             </div>
+            <div id="topWeeklyBuyersList" class="top-weekly-list"></div>
         </div>
+    </section>
 
-        <div class="topmingguan-history-heading">History Pembelian</div>
-        <div id="topmingguanHistoryList" class="topmingguan-history-list"></div>
+    <div id="topmingguanModal" class="topmingguan-backdrop" aria-hidden="true">
+        <div class="topmingguan-dialog" role="dialog" aria-modal="true" aria-labelledby="topmingguanTitle">
+            <button type="button" id="topmingguanCloseBtn" class="topmingguan-close" aria-label="Tutup popup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="topmingguan-profile">
+                <div id="topmingguanAvatar" class="topmingguan-avatar">A</div>
+                <div class="topmingguan-meta">
+                    <div id="topmingguanTitle" class="topmingguan-email">ab**@gmai...</div>
+                    <div id="topmingguanUserId" class="topmingguan-userid">USR0000000000000</div>
+                </div>
+            </div>
+
+            <div class="topmingguan-history-heading">History Pembelian</div>
+            <div id="topmingguanHistoryList" class="topmingguan-history-list"></div>
+        </div>
     </div>
-</div>
-
-
-
-
 
     <div id="coinList" class="coin-list">
         <div class="loading">
@@ -1536,15 +1955,88 @@ button{
         </div>
     </div>
 
-
-
-
-
-
-
     <div id="ratingBox"></div>
 
+    <!-- ULASAN & FORM TESTIMONI -->
+    <section class="review-section" id="ulasanSection" aria-label="Ulasan pengguna">
+        <div class="review-section-head">
+            <div class="review-section-title">
+                <i class="fa-solid fa-comments"></i>
+                <span>Ulasan &amp; Testimoni Pembeli</span>
+            </div>
+            <div class="review-count-pill" id="reviewCountPill">
+                <i class="fa-solid fa-star" style="color:#ffb400;"></i>
+                <span>0 Ulasan</span>
+            </div>
+        </div>
+
+        <div class="review-form-box">
+            <form id="reviewForm" class="review-form-grid">
+                <div class="review-field">
+                    <label for="reviewerName">Nama Anda</label>
+                    <input type="text" id="reviewerName" placeholder="Masukkan nama tampilan Anda" required>
+                </div>
+
+                <div class="review-field">
+                    <label>Rating</label>
+                    <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Pilih rating">
+                        <button type="button" data-rating="1" aria-label="1 bintang"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" data-rating="2" aria-label="2 bintang"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" data-rating="3" aria-label="3 bintang"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" data-rating="4" aria-label="4 bintang"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" data-rating="5" aria-label="5 bintang"><i class="fa-solid fa-star"></i></button>
+                    </div>
+                </div>
+
+                <div class="review-field full">
+                    <label for="reviewComment">Komentar / Ulasan</label>
+                    <textarea id="reviewComment" placeholder="Bagikan pengalaman Anda melakukan Top Up di menu ini..." required></textarea>
+                </div>
+
+                <div class="review-field full">
+                    <button type="submit" class="review-submit-btn" id="reviewSubmitBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Kirim Ulasan
+                    </button>
+                </div>
+            </form>
+
+            <div id="reviewFeedback" class="review-feedback"></div>
+        </div>
+
+        <div id="reviewList" class="review-list">
+            <div class="loading">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                Memuat ulasan...
+            </div>
+        </div>
+
+        <div id="reviewMoreWrap" class="review-more-wrap" style="display:none;">
+            <button type="button" id="reviewMoreBtn" class="review-more-btn">
+                <i class="fa-solid fa-chevron-down"></i>
+                <span>Lihat Ulasan Lainnya</span>
+            </button>
+        </div>
+    </section>
+
 </main>
+
+<!-- POPUP PEMBERITAHUAN ULASAN -->
+<div id="reviewNoticeModal" class="review-modal-backdrop" aria-hidden="true">
+    <div class="review-modal-card" role="dialog" aria-modal="true" aria-labelledby="reviewNoticeTitle">
+        <div class="review-modal-icon">
+            <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <h4 id="reviewNoticeTitle" class="review-modal-title">Belum Bisa Mengirim Ulasan</h4>
+        <p id="reviewNoticeText" class="review-modal-text">
+            Anda belum pernah membeli menu ini , Segera lakukan Top up untuk memberikan ulasan anda disini.
+        </p>
+        <div class="review-modal-actions">
+            <button type="button" id="reviewNoticeClose" class="review-modal-btn">Tutup</button>
+            <button type="button" id="reviewNoticeTopup" class="review-modal-btn primary">Top Up Sekarang</button>
+        </div>
+    </div>
+</div>
 
 <!-- REKOMENDASI -->
 <section class="suka365-box">
@@ -1646,7 +2138,9 @@ import {
     getDatabase,
     ref,
     get,
-    onValue
+    onValue,
+    push,
+    set
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 
@@ -1655,7 +2149,7 @@ import {
 ========================================= */
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    apiKey: "AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMNKU",
     authDomain: "users-96dc5.firebaseapp.com",
     databaseURL: "https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "users-96dc5"
@@ -1680,6 +2174,12 @@ const rekomen365List = document.getElementById("rekomen365List");
 const suka365List = document.getElementById("suka365List");
 
 const pageLoading = document.getElementById("pageLoading");
+
+let currentAppMeta = {
+    nama: namaApp || "Aplikasi",
+    logoAplikasi: "",
+    gambarAplikasi: ""
+};
 
 
 /* =========================================
@@ -1929,11 +2429,6 @@ async function loadData(){
             ref(db,`Top-up_aplikasi/${namaApp}`)
         );
 
-        /*
-           Minimal durasi skeleton agar loading
-           terasa halus seperti aplikasi marketplace.
-        */
-
         const elapsed = Date.now() - startTime;
         const minimumLoading = 650;
 
@@ -1958,6 +2453,11 @@ async function loadData(){
 
         const data = snap.val() || {};
 
+        currentAppMeta = {
+            nama: data.nama || data.aplikasi || namaApp,
+            logoAplikasi: data.logoAplikasi || "",
+            gambarAplikasi: data.gambarAplikasi || data.logoAplikasi || ""
+        };
 
         /* =========================================
            RATING SUMMARY
@@ -2115,8 +2615,6 @@ async function loadData(){
                         Instan
                     </div>
 
-                  
-
                 </div>
 
             ` : "";
@@ -2241,6 +2739,297 @@ loadData();
 
 
 /* =========================================
+   ULASAN & FORM TESTIMONI (FIREBASE)
+========================================= */
+
+(function initReviews(){
+    const reviewListEl = document.getElementById("reviewList");
+    const reviewCountPill = document.getElementById("reviewCountPill");
+    const reviewMoreWrap = document.getElementById("reviewMoreWrap");
+    const reviewMoreBtn = document.getElementById("reviewMoreBtn");
+    const reviewForm = document.getElementById("reviewForm");
+    const reviewerNameInput = document.getElementById("reviewerName");
+    const reviewCommentInput = document.getElementById("reviewComment");
+    const reviewSubmitBtn = document.getElementById("reviewSubmitBtn");
+    const reviewFeedback = document.getElementById("reviewFeedback");
+    const starButtons = Array.from(document.querySelectorAll("#starPicker button"));
+
+    const noticeModal = document.getElementById("reviewNoticeModal");
+    const noticeCloseBtn = document.getElementById("reviewNoticeClose");
+    const noticeTopupBtn = document.getElementById("reviewNoticeTopup");
+
+    if (!reviewListEl) return;
+
+    const INITIAL_LIMIT = 5;
+    let showAllReviews = false;
+    let allReviews = [];
+    let selectedRating = 5;
+
+    function openNoticeModal() {
+        if (!noticeModal) return;
+        noticeModal.classList.add("is-open");
+        noticeModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeNoticeModal() {
+        if (!noticeModal) return;
+        noticeModal.classList.remove("is-open");
+        noticeModal.setAttribute("aria-hidden", "true");
+    }
+
+    noticeCloseBtn?.addEventListener("click", closeNoticeModal);
+    noticeModal?.addEventListener("click", (e) => {
+        if (e.target === noticeModal) closeNoticeModal();
+    });
+    noticeTopupBtn?.addEventListener("click", () => {
+        closeNoticeModal();
+        document.getElementById("coinList")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    function renderStarPicker() {
+        starButtons.forEach((btn) => {
+            const val = Number(btn.dataset.rating || 0);
+            btn.classList.toggle("active", val <= selectedRating);
+        });
+    }
+
+    starButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            selectedRating = Number(btn.dataset.rating || 5);
+            renderStarPicker();
+        });
+    });
+    renderStarPicker();
+
+    function setFeedback(message, type = "error") {
+        if (!reviewFeedback) return;
+        reviewFeedback.textContent = message;
+        reviewFeedback.className = "review-feedback show " + type;
+    }
+
+    function clearFeedback() {
+        if (!reviewFeedback) return;
+        reviewFeedback.textContent = "";
+        reviewFeedback.className = "review-feedback";
+    }
+
+    function formatStars(rating) {
+        const count = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+        return "★".repeat(count) + "☆".repeat(5 - count);
+    }
+
+    function formatIndonesianDate(ts) {
+        const num = Number(ts);
+        if (!num) return "Baru saja";
+        return new Date(num).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    function isSuccessStatus(status) {
+        const s = String(status || "").trim().toLowerCase();
+        return s === "sukses" || s === "berhasil" || s === "success" || s === "selesai";
+    }
+
+    function matchesCurrentApp(tx) {
+        if (!namaApp) return true;
+        const target = String(namaApp).trim().toLowerCase();
+        const appField = String(tx?.aplikasi || tx?.produk || "").trim().toLowerCase();
+        if (!appField) return false;
+        return appField === target || appField.includes(target) || target.includes(appField);
+    }
+
+    function renderReviews() {
+        const total = allReviews.length;
+        reviewCountPill.innerHTML = `
+            <i class="fa-solid fa-star" style="color:#ffb400;"></i>
+            <span>${total} Ulasan</span>
+        `;
+
+        if (!total) {
+            reviewListEl.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <h4>Belum ada ulasan</h4>
+                    <p>Jadilah yang pertama memberikan ulasan untuk menu ini.</p>
+                </div>
+            `;
+            reviewMoreWrap.style.display = "none";
+            return;
+        }
+
+        const visibleItems = showAllReviews ? allReviews : allReviews.slice(0, INITIAL_LIMIT);
+
+        reviewListEl.innerHTML = visibleItems.map((rev) => {
+            const nama = escapeHTML(rev.nama || "Pengguna");
+            const appBadge = escapeHTML(rev.penggunaAplikasi || currentAppMeta.nama || "Aplikasi");
+            const tanggal = escapeHTML(rev.tanggalCommentar || formatIndonesianDate(rev.timestamp));
+            const komentar = escapeHTML(rev.commentar || "");
+            const profilSrc = safeImageURL(
+                rev.profil,
+                "https://ui-avatars.com/api/?name=" + encodeURIComponent(nama.charAt(0) || "U")
+            );
+            const gambarAppSrc = safeImageURL(rev.gambarAplikasi, "");
+            const balasanNama = escapeHTML(rev.balasanNama || "");
+            const balasanText = escapeHTML(rev.balasanCommentar || "");
+            const balasanFoto = safeImageURL(rev.balasanFoto, "");
+
+            return `
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-user">
+                            <img class="review-avatar" src="${profilSrc}" alt="${nama}" onerror="this.style.display='none'">
+                            <div>
+                                <div class="review-name">${nama}</div>
+                                <div class="review-meta">
+                                    <span class="review-app-badge">${appBadge}</span>
+                                    <span>${tanggal}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-stars" title="${Number(rev.rating || 0)} / 5">
+                            ${formatStars(rev.rating)}
+                        </div>
+                    </div>
+
+                    <div class="review-comment">${komentar}</div>
+
+                    ${gambarAppSrc ? `
+                        <div class="review-app-thumb">
+                            <img src="${gambarAppSrc}" alt="${appBadge}" onerror="this.style.display='none'">
+                            <span>Aplikasi: ${appBadge}</span>
+                        </div>
+                    ` : ""}
+
+                    ${balasanText ? `
+                        <div class="review-reply">
+                            <div class="review-reply-head">
+                                ${balasanFoto ? `<img src="${balasanFoto}" alt="${balasanNama}" onerror="this.style.display='none'">` : ""}
+                                <span class="review-reply-name">${balasanNama || "Admin Agency"}</span>
+                            </div>
+                            <div class="review-reply-text">${balasanText}</div>
+                        </div>
+                    ` : ""}
+                </article>
+            `;
+        }).join("");
+
+        if (total > INITIAL_LIMIT) {
+            reviewMoreWrap.style.display = "flex";
+            reviewMoreBtn.innerHTML = showAllReviews
+                ? `<i class="fa-solid fa-chevron-up"></i><span>Tampilkan Lebih Sedikit</span>`
+                : `<i class="fa-solid fa-chevron-down"></i><span>Lihat Ulasan Lainnya</span>`;
+        } else {
+            reviewMoreWrap.style.display = "none";
+        }
+    }
+
+    reviewMoreBtn?.addEventListener("click", () => {
+        showAllReviews = !showAllReviews;
+        renderReviews();
+    });
+
+    onValue(ref(db, "testimoni"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+            snap.forEach((child) => {
+                const val = child.val();
+                if (val && typeof val === "object") {
+                    list.push({ id: child.key, ...val });
+                }
+            });
+        }
+        list.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+        allReviews = list;
+        renderReviews();
+    });
+
+    reviewForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearFeedback();
+
+        const nama = reviewerNameInput.value.trim();
+        const komentar = reviewCommentInput.value.trim();
+        const usersid = localStorage.getItem("usersid") || "";
+
+        if (!nama) {
+            setFeedback("Nama wajib diisi.", "error");
+            reviewerNameInput.focus();
+            return;
+        }
+
+        if (!komentar) {
+            setFeedback("Komentar ulasan wajib diisi.", "error");
+            reviewCommentInput.focus();
+            return;
+        }
+
+        reviewSubmitBtn.disabled = true;
+        reviewSubmitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Memeriksa...`;
+
+        try {
+            let hasSuccessfulPurchase = false;
+
+            if (usersid) {
+                const snap = await get(ref(db, `History_Topup/${usersid}`));
+                if (snap.exists()) {
+                    const raw = snap.val();
+                    const entries = raw && typeof raw === "object" ? Object.values(raw) : [];
+                    hasSuccessfulPurchase = entries.some(
+                        (tx) => tx && typeof tx === "object" && isSuccessStatus(tx.status) && matchesCurrentApp(tx)
+                    );
+                }
+            }
+
+            if (!hasSuccessfulPurchase) {
+                openNoticeModal();
+                setFeedback("Anda belum pernah membeli menu ini , Segera lakukan Top up untuk memberikan ulasan anda disini.", "error");
+                return;
+            }
+
+            reviewSubmitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Mengirim...`;
+
+            let localUser = null;
+            try {
+                localUser = JSON.parse(localStorage.getItem("user_topup") || "null");
+            } catch (_) {}
+
+            const now = Date.now();
+            const newRef = push(ref(db, "testimoni"));
+            const payload = {
+                usersid,
+                nama,
+                penggunaAplikasi: currentAppMeta.nama || namaApp || "Aplikasi",
+                gambarAplikasi: currentAppMeta.gambarAplikasi || currentAppMeta.logoAplikasi || "",
+                profil: localUser?.profil || ("https://ui-avatars.com/api/?name=" + encodeURIComponent(nama.charAt(0) || "U")),
+                rating: selectedRating,
+                commentar: komentar,
+                tanggalCommentar: formatIndonesianDate(now),
+                timestamp: now,
+                balasanNama: "",
+                balasanCommentar: "",
+                balasanFoto: ""
+            };
+
+            await set(newRef, payload);
+            reviewCommentInput.value = "";
+            selectedRating = 5;
+            renderStarPicker();
+            setFeedback("Ulasan Anda berhasil dikirim dan tampil di daftar testimoni.", "success");
+        } catch (err) {
+            console.error("Gagal kirim ulasan:", err);
+            setFeedback("Gagal mengirim ulasan. Silakan coba lagi.", "error");
+        } finally {
+            reviewSubmitBtn.disabled = false;
+            reviewSubmitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Ulasan`;
+        }
+    });
+})();
+
+
+/* =========================================
    CEK LOGIN DAN CHECKOUT
 ========================================= */
 
@@ -2347,8 +3136,6 @@ document.addEventListener("DOMContentLoaded",function(){
     const popupImage = document.getElementById("bonusPopupImage");
 
 
-    /* TAMPILKAN POPUP */
-
     setTimeout(()=>{
 
         popup.classList.add("active");
@@ -2357,8 +3144,6 @@ document.addEventListener("DOMContentLoaded",function(){
 
     },500);
 
-
-    /* TUTUP POPUP */
 
     function closeBonusPopup(){
 
@@ -2406,8 +3191,6 @@ document.addEventListener("DOMContentLoaded",function(){
     });
 
 });
-
-
 
 
 (function () {
@@ -2626,8 +3409,8 @@ document.addEventListener("DOMContentLoaded",function(){
     });
 })();
 
-
 </script>
 
 </body>
 </html>
+

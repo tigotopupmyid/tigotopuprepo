@@ -9,7 +9,7 @@
 <meta name="keywords" content="dating apps, aplikasi video chat, daftar host dating apps, top up coin, agency tigohost, PT. Agency TigoHost Indonesia, tigotopup.my.id">
 <meta name="author" content="PT. Agency TigoHost Indonesia">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#6c3cff">
+<meta name="theme-color" content="#0c85ff">
 
 <!-- Canonical -->
 <link rel="canonical" href="https://tigotopup.my.id/dating-apps.html">
@@ -51,582 +51,492 @@
 </script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-
-
-
-
-
-
-
-body{
-    margin:0;
-    font-family:'Poppins', sans-serif;
-    color:#111;
-
-    background:
-        radial-gradient(circle at 10% 20%, rgba(120, 180, 255, 0.25), transparent 35%),
-        radial-gradient(circle at 90% 80%, rgba(255, 120, 200, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(120, 255, 200, 0.10), transparent 50%),
-        #f7f8fc;
-}
-
-
-body{
-    -webkit-font-smoothing: antialiased;
+:root{
+    --primary:#0c85ff;
+    --primary-dark:#0864c4;
+    --accent:#1ea7ff;
+    --bg:#f4f7fc;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --shadow-sm:0 4px 14px rgba(15,23,42,0.05);
+    --shadow-md:0 12px 30px rgba(12,133,255,0.12);
 }
 
 *{
     box-sizing:border-box;
 }
 
+html{
+    scroll-behavior:smooth;
+}
 
-
-
-
-
-
-
-
-
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(12,133,255,0.12), transparent 36%),
+        radial-gradient(circle at 92% 85%, rgba(108,60,255,0.10), transparent 38%),
+        var(--bg);
+}
 
 /* HEADER */
 .header{
     position:sticky;
     top:0;
-    z-index:10;
-    background:#0c85ff;
-    padding:22px 14px;
+    z-index:40;
+    background:linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+    padding:18px 20px;
     display:flex;
     align-items:center;
-    gap:10px;
-    border-bottom:1px solid #eee;
+    justify-content:space-between;
+    gap:12px;
+    color:#fff;
+    box-shadow:0 8px 24px rgba(8,100,196,0.22);
+    border-bottom:1px solid rgba(255,255,255,0.16);
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.header-icon{
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    display:grid;
+    place-items:center;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.24);
+    font-size:16px;
+}
+
+.header-title{
+    font-size:17px;
     font-weight:800;
-    color:#ffffff
+    letter-spacing:-0.01em;
+    line-height:1.2;
 }
 
-/* LIST */
-#listApps{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    padding:10px;
-}
-
-/* ITEM */
-.app-item{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:#fff;
-    padding:10px;
-    border-radius:12px;
-    border:1px solid #eee;
-    box-shadow:0 2px 6px rgba(0,0,0,0.04);
-    transition:0.15s;
-}
-
-.app-item:active{
-    transform:scale(0.98);
-}
-
-/* ICON */
-.app-item img{
-    width:44px;
-    height:44px;
-    border-radius:10px;
-    object-fit:cover;
-    background:#eee;
-}
-
-/* TEXT */
-.app-name{
-    font-size:13px;
-    font-weight:700;
-    color:#111;
-}
-
-.app-desc{
+.header-sub{
     font-size:11px;
-    color:#0c85ff;
+    font-weight:400;
+    color:rgba(255,255,255,0.88);
     margin-top:2px;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-.rekomen365-list{
-
-display:grid;
-
-grid-template-columns:repeat(5,1fr);
-
-gap:12px;
-    margin-bottom: 10px;
+.header-badge{
+    font-size:11px;
+    font-weight:600;
+    padding:6px 11px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.25);
+    white-space:nowrap;
 }
 
-
-
-.rekomen365-item{
-
-background:white;
-
-border-radius:16px;
-
-padding:10px;
-
-display:flex;
-
-align-items:center;
-
-gap:10px;
-
-box-shadow:0 5px 20px #0001;
-
-cursor:pointer;
-
+/* BREADCRUMB */
+.breadcrumb-wrap{
+    max-width:1200px;
+    margin:14px auto 0;
 }
 
-
-
-.rekomen365-item img{
-
-width:45px;
-
-height:45px;
-
-border-radius:12px;
-
-object-fit:cover;
-
+.breadcrumb{
+    display:inline-flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:8px 14px;
+    border-radius:12px;
+    
+    backdrop-filter:blur(8px);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-sm);
+    font-size:12.5px;
+    font-weight:600;
 }
 
-
-
-.rekomen365-name{
-
-font-size:13px;
-
-font-weight:800;
-
+.breadcrumb a{
+    color:var(--primary-dark);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:color .18s ease;
 }
 
-
-
-@media(max-width:768px){
-
-
-.rekomen365-list{
-
-grid-template-columns:repeat(2,1fr);
-
+.breadcrumb a:hover{
+    color:var(--primary);
+    text-decoration:underline;
 }
 
-
+.breadcrumb .sep{
+    color:#94a3b8;
+    font-weight:700;
+    user-select:none;
 }
 
-
-
-.suka365-list{
-
-display:grid;
-
-grid-template-columns:repeat(3,1fr);
-
-gap:10px;
-
-padding:5px;
-    margin-bottom: 40px;
-
+.breadcrumb .current{
+    color:var(--text);
+    font-weight:700;
 }
 
-
-
-.suka365-item{
-
-height:65px;
-
-background:white;
-
-border-radius:14px;
-
-display:flex;
-
-align-items:center;
-
-gap:8px;
-
-padding:10px;
-
-box-shadow:0 5px 15px #0001;
-
-cursor:pointer;
-
+/* MAIN CONTAINER */
+.page-container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:14px 14px 48px;
 }
 
-
-
-.suka365-item img{
-
-width:38px;
-
-height:38px;
-
-border-radius:10px;
-
-object-fit:cover;
-
+/* LIST APPS */
+#listApps{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:12px;
+    margin-bottom:26px;
 }
 
-
-
-.suka365-name{
-
-font-size:12px;
-
-font-weight:800;
-
-overflow:hidden;
-
-text-overflow:ellipsis;
-
-white-space:nowrap;
-
+.app-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--card);
+    padding:12px 14px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 
-
-
-
-
-/* mobile */
-
-@media(max-width:768px){
-
-
-.suka365-list{
-
-grid-template-columns:repeat(2,1fr);
-
+.app-item:hover{
+    transform:translateY(-2px);
+    border-color:rgba(12,133,255,0.35);
+    box-shadow:var(--shadow-md);
 }
 
-
+.app-item:active{
+    transform:scale(0.985);
 }
 
+.app-item img{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    border-radius:13px;
+    object-fit:cover;
+    background:#eef2ff;
+    border:1px solid var(--border);
+}
+
+.app-name{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--text);
+}
+
+.app-desc{
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:3px;
+    line-height:1.45;
+}
+
+/* SECTION BOXES */
+.suka365-box,
+.rekomen365-box{
+    background:rgba(255,255,255,0.72);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:18px 16px;
+    margin-bottom:24px;
+    box-shadow:var(--shadow-sm);
+}
 
 .suka365-title,
 .rekomen365-title{
-
-display:inline-flex;
-
-align-items:center;
-
-gap:8px;
-
-background:#0c85ff;
-
-padding:8px 45px 8px 14px;
-
-font-weight:900;
-
-font-size:15px;
-
-color:white;
-
-clip-path:polygon(
-0 0,
-92% 0,
-100% 100%,
-0 100%
-);
-
-margin-bottom:15px;
-
-margin-left:-16px;
-
-padding-left:28px;
-
-font-family:Poppins,Arial;
-
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:linear-gradient(90deg, var(--primary-dark), var(--primary));
+    padding:9px 36px 9px 18px;
+    font-weight:800;
+    font-size:14px;
+    color:#fff;
+    clip-path:polygon(0 0, 92% 0, 100% 100%, 0 100%);
+    margin:0 0 16px -16px;
+    border-radius:0 8px 8px 0;
 }
 
+/* SUKA LIST */
+.suka365-list{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:10px;
+}
 
+.suka365-item{
+    min-height:66px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
 
+.suka365-item:hover{
+    transform:translateY(-2px);
+    border-color:rgba(12,133,255,0.35);
+    box-shadow:var(--shadow-md);
+}
 
+.suka365-item img{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:11px;
+    object-fit:cover;
+    background:#eef2ff;
+}
 
+.suka365-name{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
 
+/* REKOMENDASI LIST */
+.rekomen365-list{
+    display:grid;
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap:12px;
+}
 
+.rekomen365-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:11px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
 
+.rekomen365-item:hover{
+    transform:translateY(-2px);
+    border-color:rgba(12,133,255,0.35);
+    box-shadow:var(--shadow-md);
+}
 
-/*=========================
-BANNER MINI 327
-==========================*/
+.rekomen365-item img{
+    width:44px;
+    height:44px;
+    flex-shrink:0;
+    border-radius:12px;
+    object-fit:cover;
+    background:#eef2ff;
+}
 
+.rekomen365-name{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text);
+    line-height:1.3;
+}
+
+@media(max-width:900px){
+    .rekomen365-list{
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:768px){
+    .header-badge{
+        display:none;
+    }
+    .suka365-list{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+    .rekomen365-list{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:480px){
+    #listApps{
+        grid-template-columns:1fr;
+    }
+}
+
+/* BANNER MINI 327 */
 #bannermin327Container{
-
-padding:12px;
-
+    margin-top:8px;
 }
 
 #bannermin327List{
-
-display:flex;
-flex-direction:column;
-gap:14px;
-
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+    gap:14px;
 }
 
 .bannermin327-card{
-
-display:block;
-
-
-border-radius:22px;
-
-overflow:hidden;
-
-
-border:1px solid #0c85ff;
-
-transition:.25s;
-
-text-decoration:none;
-
+    display:flex;
+    flex-direction:column;
+    border-radius:20px;
+    overflow:hidden;
+    background:var(--card);
+    border:1px solid rgba(12,133,255,0.28);
+    box-shadow:var(--shadow-sm);
+    transition:transform .22s ease, box-shadow .22s ease;
+    text-decoration:none;
 }
 
 .bannermin327-card:hover{
-
-transform:translateY(-2px);
-
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
 }
 
 .bannermin327-image{
-
-width:100%;
-
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-padding:12px;
-
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:12px;
+    background:#f8fafc;
 }
 
 .bannermin327-image img{
-
-width:100%;
-
-height:100%;
-
-object-fit:contain;
-
-display:block;
-
+    width:100%;
+    height:auto;
+    max-height:220px;
+    object-fit:contain;
+    display:block;
+    border-radius:12px;
 }
 
 .bannermin327-footer{
-
-padding:10px 14px;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-font-size:12px;
-
-color:#777;
-
-border-top:1px solid #ffffff00;
-
-background:#1ea7ff;
-
+    margin-top:auto;
+    padding:11px 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    color:#fff;
+    background:linear-gradient(90deg, var(--primary), var(--accent));
 }
 
 .bannermin327-go{
-
-font-weight:700;
-
-color:#ffffff;
-
+    font-weight:700;
+    color:#fff;
 }
 
 .bannermin327-update{
-
-color:#fff;
-
-font-size:12px;
-
-font-weight:500;
-
+    color:rgba(255,255,255,0.92);
+    font-size:11.5px;
+    font-weight:500;
 }
 
-/*=========================
-LOADING
-==========================*/
-
+/* LOADING */
 .bannermin327-loading{
-
-height:145px;
-
-margin-bottom:14px;
-
-border-radius:20px;
-
-background:
-
-linear-gradient(
-
-90deg,
-
-#eee,
-
-#fafafa,
-
-#eee
-
-);
-
-background-size:300% 100%;
-
-animation:bannermin327Load 1s linear infinite;
-
+    height:150px;
+    margin-bottom:14px;
+    border-radius:18px;
+    background:linear-gradient(90deg, #e2e8f0, #f8fafc, #e2e8f0);
+    background-size:300% 100%;
+    animation:bannermin327Load 1.1s linear infinite;
 }
 
 @keyframes bannermin327Load{
-
-0%{
-
-background-position:100% 0;
-
+    0%{ background-position:100% 0; }
+    100%{ background-position:-100% 0; }
 }
-
-100%{
-
-background-position:-100% 0;
-
-}
-
-}
-
-
-
-
-
-
-
-
-
 </style>
-
 </head>
 <body>
 
 <!-- HEADER -->
-<div class="header">
-    Dating Apps
-</div>
+<header class="header">
+    <div class="header-left">
+        <div class="header-icon">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        <div>
+            <div class="header-title">Dating Apps</div>
+            <div class="header-sub">PT. Agency TigoHost Indonesia</div>
+        </div>
+    </div>
+    <div class="header-badge">Resmi &amp; Terpercaya</div>
+</header>
 
-<!-- LIST -->
-<div id="listApps"></div>
+<!-- BREADCRUMB -->
+<nav class="breadcrumb-wrap" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Beranda</a>
+        <span class="sep">&gt;</span>
+        <span class="current">dating-app</span>
+    </div>
+</nav>
 
+<main class="page-container">
 
+    <!-- LIST -->
+    <section id="listApps" aria-label="Daftar aplikasi"></section>
 
+    <section class="suka365-box">
+        <h3 class="suka365-title">
+            <i class="fa-solid fa-sparkles"></i> Rekomendasi Pilihan Untuk Kamu
+        </h3>
+        <div id="suka365List" class="suka365-list"></div>
+    </section>
 
+    <section class="rekomen365-box">
+        <h3 class="rekomen365-title">
+            <i class="fa-solid fa-layer-group"></i> Aplikasi &amp; Layanan Lainnya
+        </h3>
+        <div id="rekomen365List" class="rekomen365-list"></div>
+    </section>
 
+    <!-- BANNER MINI 327 -->
+    <section id="bannermin327Container" aria-label="Banner informasi">
+        <div id="bannermin327Loading">
+            <div class="bannermin327-loading"></div>
+            <div class="bannermin327-loading"></div>
+            <div class="bannermin327-loading"></div>
+        </div>
+        <div id="bannermin327List"></div>
+    </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="suka365-box">
-
-
-<h3 class="suka365-title">
-Rekomendasi Pilihan Untuk Kamu
-</h3>
-
-
-<div id="suka365List" class="suka365-list"></div>
-
-
-</div>
-
-
-
-<div class="rekomen365-box">
-
-
-<h3 class="rekomen365-title">
-Aplikasi & Layanan Lainnya
-</h3>
-
-
-<div id="rekomen365List" class="rekomen365-list"></div>
-
-
-</div>
-
-
-
-
-
-<!-- =========================
-     BANNER MINI 327
-========================= -->
-
-<div id="bannermin327Container">
-
-<div id="bannermin327Loading">
-
-<div class="bannermin327-loading"></div>
-<div class="bannermin327-loading"></div>
-<div class="bannermin327-loading"></div>
-
-</div>
-
-<div id="bannermin327List"></div>
-
-</div>
-
+</main>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 /* FIREBASE */
 const firebaseConfig = {
-apiKey:"AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
-authDomain:"users-96dc5.firebaseapp.com",
-databaseURL:"https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
-projectId:"users-96dc5"
+    apiKey:"AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    authDomain:"users-96dc5.firebaseapp.com",
+    databaseURL:"https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:"users-96dc5"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -636,266 +546,125 @@ const db = getDatabase(app);
 const rekomen365List = document.getElementById("rekomen365List");
 const suka365List = document.getElementById("suka365List");
 const listApps = document.getElementById("listApps");
-
-const bannermin327Wrap =
-document.getElementById("bannermin327List");
-
-const bannermin327Loading =
-document.getElementById("bannermin327Loading");
-
-onValue(
-
-ref(db,"Bannermini33"),
-
-(snapshot)=>{
-
-bannermin327Loading.style.display="none";
-
-bannermin327Wrap.innerHTML="";
-
-if(!snapshot.exists()){
-
-bannermin327Wrap.innerHTML=`
-
-<div style="text-align:center;
-padding:30px;
-color:#888;">
-
-Belum ada banner.
-
-</div>
-
-`;
-
-return;
-
-}
-
-const data=snapshot.val();
-
-Object.keys(data).reverse().forEach(key=>{
-
-const item=data[key];
-
-const a=document.createElement("a");
-
-a.className="bannermin327-card";
-
-a.href=item["Link tujuan"]||"#";
-
-a.target="_blank";
-
-a.innerHTML=`
-
-<div class="bannermin327-image">
-
-<img
-
-src="${item.Bannermini}"
-
-loading="lazy"
-
-alt="Banner"
-
->
-
-</div>
-
-<div class="bannermin327-footer">
-
-<span class="bannermin327-update">
-
-${item["Diperbaharui oleh"]||""}
-
-</span>
-
-<span class="bannermin327-go">
-
-Buka →
-
-</span>
-
-</div>
-
-`;
-
-bannermin327Wrap.appendChild(a);
-
-});
-
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================
-   SUKA APPS
-========================= */
-const sukaRef = ref(db,"Top-up_aplikasi");
-
-onValue(sukaRef,(snap)=>{
-
-suka365List.innerHTML = "";
-
-snap.forEach((child)=>{
-
-const g = child.val();
-const key = child.key;
-
-suka365List.innerHTML += `
-<div class="suka365-item" onclick="openSuka365('${key}')">
-
-<img src="${g.logoAplikasi || ""}" onerror="this.style.display='none'">
-
-<div class="suka365-name">
-${g.nama || g.aplikasi || key}
-</div>
-
-</div>
-`;
-
-});
-
-});
-
-window.openSuka365 = (key)=>{
-location.href = `../halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
-};
-
-
-/* =========================
-   MOBILE + REKOMENDASI
-========================= */
-const mobileRef = ref(db,"Top-up game-Mobile");
-
-onValue(mobileRef,(snap)=>{
-
-let arr = [];
-
-snap.forEach((child)=>{
-arr.push({id:child.key,...child.val()});
-});
-
-renderRekomen365(arr);
-
-});
-
-
-/* =========================
-   REKOMENDASI
-========================= */
-function renderRekomen365(data){
-
-rekomen365List.innerHTML = "";
-
-data.forEach(g=>{
-
-const id = g.id;
-
-rekomen365List.innerHTML += `
-<div class="rekomen365-item" onclick="openRekomen365('${id}')">
-
-<img src="${g.thumbnail || ""}">
-
-<div class="rekomen365-name">
-${
-    (g.nama || "-")
-    .split(" ")
-    .slice(0,5)
-    .join(" ")
-    +
-    ((g.nama || "").split(" ").length > 5 ? "..." : "")
-}
-</div>
-
-</div>
-`;
-
-});
-
-}
-
-window.openRekomen365 = (id)=>{
-location.href = "Halaman_mobile.html?id=" + id;
-};
-
-
-/* =========================
-   APPS LIST (FIX UTAMA)
-========================= */
-const appsRef = ref(db,"Top-up_aplikasi");
-
-onValue(appsRef,(snap)=>{
-
-listApps.innerHTML = "";
-
-snap.forEach(child=>{
-
-const g = child.val();
-const key = child.key;
-
-listApps.innerHTML += `
-<div class="app-item" onclick="openApp('${key}')">
-
-<img src="${g.logoAplikasi || ''}" onerror="this.style.display='none'">
-
-<div>
-    <div class="app-name">
-        ${g.nama || g.aplikasi || key}
-    </div>
-
-    <div class="app-desc">
-        ${limitWords(g.deskripsi)}
-    </div>
-</div>
-
-</div>
-`;
-
-});
-
-});
-
-window.openApp = (key)=>{
-location.href = "../halaman_menu_coin.html?app=" + encodeURIComponent(key);
-};
-
-
-/* =========================
-   LIMIT WORDS
-========================= */
-function limitWords(text, maxWords = 20){
-    if(!text) return "Aplikasi";
-
-    const words = text.split(" ");
-
-    if(words.length <= maxWords){
-        return text;
+const bannermin327Wrap = document.getElementById("bannermin327List");
+const bannermin327Loading = document.getElementById("bannermin327Loading");
+
+/* BANNER MINI 33 */
+onValue(ref(db, "Bannermini33"), (snapshot) => {
+    bannermin327Loading.style.display = "none";
+    bannermin327Wrap.innerHTML = "";
+
+    if (!snapshot.exists()) {
+        bannermin327Wrap.innerHTML = `
+            <div style="text-align:center;padding:30px;color:#64748b;grid-column:1/-1;">
+                Belum ada banner.
+            </div>
+        `;
+        return;
     }
 
-    return words.slice(0, maxWords).join(" ") + "...";
+    const data = snapshot.val();
+    Object.keys(data).reverse().forEach((key) => {
+        const item = data[key];
+        const a = document.createElement("a");
+        a.className = "bannermin327-card";
+        a.href = item["Link tujuan"] || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        a.innerHTML = `
+            <div class="bannermin327-image">
+                <img src="${item.Bannermini || ""}" loading="lazy" alt="Banner" onerror="this.style.display='none'">
+            </div>
+            <div class="bannermin327-footer">
+                <span class="bannermin327-update">${item["Diperbaharui oleh"] || ""}</span>
+                <span class="bannermin327-go">Buka &rarr;</span>
+            </div>
+        `;
+        bannermin327Wrap.appendChild(a);
+    });
+});
+
+/* SUKA APPS */
+onValue(ref(db, "Top-up_aplikasi"), (snap) => {
+    suka365List.innerHTML = "";
+    snap.forEach((child) => {
+        const g = child.val() || {};
+        const key = child.key;
+
+        suka365List.innerHTML += `
+            <div class="suka365-item" onclick="openSuka365('${key}')">
+                <img src="${g.logoAplikasi || ""}" onerror="this.style.display='none'" alt="${g.nama || key}">
+                <div class="suka365-name">${g.nama || g.aplikasi || key}</div>
+            </div>
+        `;
+    });
+});
+
+window.openSuka365 = (key) => {
+    location.href = `../halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
+};
+
+/* MOBILE + REKOMENDASI */
+onValue(ref(db, "Top-up game-Mobile"), (snap) => {
+    const arr = [];
+    snap.forEach((child) => {
+        arr.push({ id: child.key, ...child.val() });
+    });
+    renderRekomen365(arr);
+});
+
+function renderRekomen365(data) {
+    rekomen365List.innerHTML = "";
+    data.forEach((g) => {
+        const id = g.id;
+        const nama = g.nama || "-";
+        const pendek = nama.split(" ").slice(0, 5).join(" ") + (nama.split(" ").length > 5 ? "..." : "");
+
+        rekomen365List.innerHTML += `
+            <div class="rekomen365-item" onclick="openRekomen365('${id}')">
+                <img src="${g.thumbnail || ""}" onerror="this.style.display='none'" alt="${nama}">
+                <div class="rekomen365-name">${pendek}</div>
+            </div>
+        `;
+    });
 }
 
+window.openRekomen365 = (id) => {
+    location.href = "Halaman_mobile.html?id=" + encodeURIComponent(id);
+};
+
+/* APPS LIST */
+onValue(ref(db, "Top-up_aplikasi"), (snap) => {
+    listApps.innerHTML = "";
+    snap.forEach((child) => {
+        const g = child.val() || {};
+        const key = child.key;
+
+        listApps.innerHTML += `
+            <div class="app-item" onclick="openApp('${key}')">
+                <img src="${g.logoAplikasi || ""}" onerror="this.style.display='none'" alt="${g.nama || key}">
+                <div>
+                    <div class="app-name">${g.nama || g.aplikasi || key}</div>
+                    <div class="app-desc">${limitWords(g.deskripsi)}</div>
+                </div>
+            </div>
+        `;
+    });
+});
+
+window.openApp = (key) => {
+    location.href = "../halaman_menu_coin.html?app=" + encodeURIComponent(key);
+};
+
+function limitWords(text, maxWords = 20) {
+    if (!text) return "Aplikasi";
+    const words = text.split(" ");
+    if (words.length <= maxWords) return text;
+    return words.slice(0, maxWords).join(" ") + "...";
+}
 </script>
 
 </body>
 </html>
+

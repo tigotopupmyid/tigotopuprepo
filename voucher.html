@@ -3,472 +3,582 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voucher</title>
+<title>Voucher | PT. Agency TigoHost Indonesia</title>
 
 <!-- FONT AWESOME -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
+:root{
+    --primary:#0c85ff;
+    --primary-dark:#0864c4;
+    --accent:#1ea7ff;
+    --bg:#f2f5fb;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --shadow-sm:0 4px 14px rgba(15,23,42,0.05);
+    --shadow-md:0 12px 28px rgba(12,133,255,0.14);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
 
 body{
     margin:0;
-    font-family:system-ui, Arial;
-     background-color: #eae1f2;
-
-background-image: 
-    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-
-    color: #222;
-    overflow-x: hidden;
-    margin: 0 auto;
+    font-family:'Poppins',system-ui,Arial,sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    background-color:var(--bg);
+    background-image:
+        radial-gradient(circle at 10% 12%, rgba(12,133,255,0.11), transparent 36%),
+        radial-gradient(circle at 90% 85%, rgba(124,58,237,0.09), transparent 38%),
+        linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px);
+    background-size:auto, auto, 24px 24px, 24px 24px;
+    overflow-x:hidden;
 }
 
 /* HEADER */
 .header{
     position:sticky;
     top:0;
-    z-index:10;
-    background:#fff;
-    padding:20px 14px;
+    z-index:40;
+    background:linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+    padding:18px 20px;
     display:flex;
     align-items:center;
-    gap:10px;
-    border-bottom:1px solid #eee;
+    justify-content:space-between;
+    gap:12px;
+    color:#fff;
+    box-shadow:0 8px 24px rgba(8,100,196,0.22);
+    border-bottom:1px solid rgba(255,255,255,0.16);
 }
 
-.header i{
-    color:#0c85ff;
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.header-icon{
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    display:grid;
+    place-items:center;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.24);
+    font-size:16px;
 }
 
 .header .title{
-    font-size:15px;
+    font-size:17px;
     font-weight:800;
+    letter-spacing:-0.01em;
+    line-height:1.2;
 }
 
-/* SECTION */
-.section-title{
-    padding:10px 14px 6px;
-    font-size:12px;
+.header-sub{
+    font-size:11px;
+    font-weight:400;
+    color:rgba(255,255,255,0.88);
+    margin-top:2px;
+}
+
+.header-badge{
+    font-size:11px;
+    font-weight:600;
+    padding:6px 11px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.25);
+    white-space:nowrap;
+}
+
+/* BREADCRUMB */
+.breadcrumb-wrap{
+    max-width:1200px;
+    margin:14px auto 0;
+   
+}
+
+.breadcrumb{
+    display:inline-flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:8px 14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-sm);
+    font-size:12.5px;
+    font-weight:600;
+}
+
+.breadcrumb a{
+    color:var(--primary-dark);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:color .18s ease;
+}
+
+.breadcrumb a:hover{
+    color:var(--primary);
+    text-decoration:underline;
+}
+
+.breadcrumb .sep{
+    color:#94a3b8;
     font-weight:700;
-    color:#666;
+    user-select:none;
 }
 
-/* LIST (BUKAN GRID) */
+.breadcrumb .current{
+    color:var(--text);
+    font-weight:700;
+}
+
+/* MAIN CONTAINER */
+.page-container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:14px 14px 64px;
+}
+
+/* VOUCHER LIST (ASLI VOUCHER TOP UP) */
 #voucherList{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    padding:14px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
+    gap:18px;
+    margin-bottom:28px;
 }
 
 .voucher-card{
-
     position:relative;
-
+    display:flex;
+    align-items:stretch;
+    border-radius:20px;
     overflow:hidden;
-
-    border-radius:18px;
-
-    padding:18px;
-
-    color:#fff;
-
     cursor:pointer;
-
-    background:linear-gradient(135deg, #be3ef5, #b30015);
-
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
-
+    color:#fff;
+    background:linear-gradient(125deg, #1b1038 0%, #5b189a 48%, #0c5bd4 100%);
+    box-shadow:0 14px 32px rgba(15,23,42,0.18), inset 0 1px 0 rgba(255,255,255,0.22);
+    border:1px solid rgba(255,255,255,0.16);
+    transition:transform .22s ease, box-shadow .22s ease;
 }
 
-.voucher-pattern{
+.voucher-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px rgba(12,133,255,0.24), inset 0 1px 0 rgba(255,255,255,0.28);
+}
 
+.voucher-card:active{
+    transform:scale(0.985);
+}
+
+/* Efek potongan tiket / notch di sisi kiri & kanan */
+.voucher-card::before,
+.voucher-card::after{
+    content:"";
     position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--bg);
+    z-index:5;
+    box-shadow:inset 0 0 0 1px var(--border);
+}
 
-    inset:0;
-
-    background-image:
-    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
-
-    background-size:28px 28px;
-
-    opacity:.35;
-
+.voucher-card::before{
+    left:-11px;
 }
 
 .voucher-card::after{
+    right:-11px;
+}
 
-    content:"";
-
+/* Pattern holographic tipis */
+.voucher-pattern{
     position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(250,204,21,0.22), transparent 36%),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255,255,255,0.04) 0px,
+            rgba(255,255,255,0.04) 2px,
+            transparent 2px,
+            transparent 10px
+        );
+    z-index:1;
+}
 
-    right:-35px;
-
-    bottom:-35px;
-
-    width:180px;
-
-    height:180px;
-
-    border-radius:50%;
-
-    border:5px solid rgba(45, 0, 248, 0.811);
-
-    box-shadow:
-0 0 0 12px rgba(255, 208, 0, .45), 0 0 0 24px rgb(255 213 0 / 35%);
-
+/* Bagian utama voucher */
+.voucher-main{
+    position:relative;
+    z-index:2;
+    flex:1;
+    padding:18px 20px 18px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:14px;
 }
 
 .voucher-header{
-
-    position:relative;
-
-    z-index:2;
-
     display:flex;
-
-    justify-content:space-between;
-
     align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
 
+.voucher-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
 .voucher-logo{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    object-fit:cover;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.28);
+    padding:2px;
+}
 
-    width:90px;
-
-
-    padding:5px 8px;
-
-    border-radius:20px;
-
+.voucher-issuer{
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:rgba(255,255,255,0.78);
+    font-weight:600;
 }
 
 .voucher-type{
-
-    font-size:14px;
-
-    font-weight:600;
-
+    font-size:11px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(250,204,21,0.18);
+    border:1px solid rgba(250,204,21,0.55);
+    color:#fde047;
+    white-space:nowrap;
 }
 
 .voucher-title{
+    font-size:21px;
+    font-weight:900;
+    line-height:1.2;
+    letter-spacing:-0.01em;
+    color:#fff;
+    text-shadow:0 2px 10px rgba(0,0,0,0.35);
+}
 
-    position:relative;
-
-    z-index:2;
-
-    margin:30px 0 26px;
-
-    font-size:34px;
-
-    font-weight:800;
-
-    line-height:1.15;
-
+.voucher-serial{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:#e2e8f0;
+    background:rgba(0,0,0,0.28);
+    border:1px dashed rgba(255,255,255,0.32);
+    padding:5px 10px;
+    border-radius:8px;
+    width:fit-content;
 }
 
 .voucher-footer{
-
-    position:relative;
-
-    z-index:2;
-
     display:flex;
-
     align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    font-size:11.5px;
+    color:rgba(255,255,255,0.92);
+    padding-top:10px;
+    border-top:1px dashed rgba(255,255,255,0.24);
+}
 
+.voucher-verified{
+    display:inline-flex;
+    align-items:center;
     gap:6px;
-
-    font-size:13px;
-
+    font-weight:600;
 }
 
-.voucher-footer img{
-
+.voucher-verified img{
     width:16px;
-
     height:16px;
-
+    border-radius:50%;
 }
 
-
-
-
-
-
-
-
-
-.rekomen365-list{
-
-display:grid;
-
-grid-template-columns:repeat(5,1fr);
-
-gap:12px;
-    margin-bottom: 100px;
+/* Stub sobekan di sisi kanan voucher */
+.voucher-stub{
+    position:relative;
+    z-index:2;
+    width:82px;
+    flex-shrink:0;
+    padding:16px 10px;
+    border-left:2px dashed rgba(255,255,255,0.38);
+    background:rgba(7,11,26,0.28);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:6px;
 }
 
-
-
-.rekomen365-item{
-
-background:white;
-
-border-radius:16px;
-
-padding:10px;
-
-display:flex;
-
-align-items:center;
-
-gap:10px;
-
-box-shadow:0 5px 20px #0001;
-
-cursor:pointer;
-
+.voucher-stub-label{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#fde047;
 }
 
-
-
-.rekomen365-item img{
-
-width:45px;
-
-height:45px;
-
-border-radius:12px;
-
-object-fit:cover;
-
+.voucher-stub-cta{
+    font-size:10.5px;
+    font-weight:700;
+    color:#fff;
+    background:rgb(255 0 0);
+    padding:5px 7px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.24);
 }
 
-
-
-.rekomen365-name{
-
-font-size:13px;
-
-font-weight:800;
-
+.voucher-empty{
+    grid-column:1 / -1;
+    text-align:center;
+    padding:36px 20px;
+    background:var(--card);
+    border:1px dashed var(--border);
+    border-radius:18px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600;
 }
 
-
-
-@media(max-width:768px){
-
-
-.rekomen365-list{
-
-grid-template-columns:repeat(2,1fr);
-
+/* SECTION BOXES */
+.suka365-box,
+.rekomen365-box{
+    background:rgba(255,255,255,0.78);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:18px 16px;
+    margin-bottom:24px;
+    box-shadow:var(--shadow-sm);
 }
-
-
-}
-
-
-
-.suka365-list{
-
-display:grid;
-
-grid-template-columns:repeat(3,1fr);
-
-gap:10px;
-
-padding:5px;
-    margin-bottom: 40px;
-
-}
-
-
-
-.suka365-item{
-
-height:65px;
-
-background:white;
-
-border-radius:14px;
-
-display:flex;
-
-align-items:center;
-
-gap:8px;
-
-padding:10px;
-
-box-shadow:0 5px 15px #0001;
-
-cursor:pointer;
-
-}
-
-
-
-.suka365-item img{
-
-width:38px;
-
-height:38px;
-
-border-radius:10px;
-
-object-fit:cover;
-
-}
-
-
-
-.suka365-name{
-
-font-size:12px;
-
-font-weight:800;
-
-overflow:hidden;
-
-text-overflow:ellipsis;
-
-white-space:nowrap;
-
-}
-
-
-
-
-
-/* mobile */
-
-@media(max-width:768px){
-
-
-.suka365-list{
-
-grid-template-columns:repeat(2,1fr);
-
-}
-
-
-}
-
 
 .suka365-title,
 .rekomen365-title{
-
-display:inline-flex;
-
-align-items:center;
-
-gap:8px;
-
-background:#0c85ff;
-
-padding:8px 45px 8px 14px;
-
-font-weight:900;
-
-font-size:15px;
-
-color:white;
-
-clip-path:polygon(
-0 0,
-92% 0,
-100% 100%,
-0 100%
-);
-
-margin-bottom:15px;
-
-margin-left:-16px;
-
-padding-left:28px;
-
-font-family:Poppins,Arial;
-
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:linear-gradient(90deg, var(--primary-dark), var(--primary));
+    padding:9px 36px 9px 18px;
+    font-weight:800;
+    font-size:14px;
+    color:#fff;
+    clip-path:polygon(0 0, 92% 0, 100% 100%, 0 100%);
+    margin:0 0 16px -16px;
+    border-radius:0 8px 8px 0;
 }
 
-</style>
+/* SUKA LIST */
+.suka365-list{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:10px;
+}
 
+.suka365-item{
+    min-height:66px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.suka365-item:hover{
+    transform:translateY(-2px);
+    border-color:rgba(12,133,255,0.35);
+    box-shadow:var(--shadow-md);
+}
+
+.suka365-item img{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:11px;
+    object-fit:cover;
+    background:#eef2ff;
+}
+
+.suka365-name{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+/* REKOMENDASI LIST */
+.rekomen365-list{
+    display:grid;
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap:12px;
+}
+
+.rekomen365-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:11px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.rekomen365-item:hover{
+    transform:translateY(-2px);
+    border-color:rgba(12,133,255,0.35);
+    box-shadow:var(--shadow-md);
+}
+
+.rekomen365-item img{
+    width:44px;
+    height:44px;
+    flex-shrink:0;
+    border-radius:12px;
+    object-fit:cover;
+    background:#eef2ff;
+}
+
+.rekomen365-name{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text);
+    line-height:1.3;
+}
+
+@media(max-width:900px){
+    .rekomen365-list{
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:768px){
+    .header-badge{
+        display:none;
+    }
+    .suka365-list{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+    .rekomen365-list{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:480px){
+    #voucherList{
+        grid-template-columns:1fr;
+    }
+    .voucher-stub{
+        width:68px;
+        padding:12px 6px;
+    }
+    .voucher-title{
+        font-size:14px;
+    }
+}
+</style>
 </head>
 <body>
 
 <!-- HEADER -->
-<div class="header">
-    <i class="fa fa-ticket"></i>
-    <div class="title">Voucher</div>
-</div>
+<header class="header">
+    <div class="header-left">
+        <div class="header-icon">
+            <i class="fa-solid fa-ticket"></i>
+        </div>
+        <div>
+            <div class="header-title">Voucher</div>
+            <div class="header-sub">PT. Agency TigoHost Indonesia</div>
+        </div>
+    </div>
+    <div class="header-badge">Kode Digital Resmi</div>
+</header>
 
+<!-- BREADCRUMB -->
+<nav class="breadcrumb-wrap" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Beranda</a>
+        <span class="sep">&gt;</span>
+        <span class="current">voucher</span>
+    </div>
+</nav>
 
+<main class="page-container">
 
-<!-- LIST -->
-<div id="voucherList"></div>
+    <!-- VOUCHER LIST -->
+    <section id="voucherList" aria-label="Daftar voucher"></section>
 
+    <section class="suka365-box">
+        <h3 class="suka365-title">
+            <i class="fa-solid fa-sparkles"></i> Rekomendasi Pilihan Untuk Kamu
+        </h3>
+        <div id="suka365List" class="suka365-list"></div>
+    </section>
 
+    <section class="rekomen365-box">
+        <h3 class="rekomen365-title">
+            <i class="fa-solid fa-layer-group"></i> Aplikasi &amp; Layanan Lainnya
+        </h3>
+        <div id="rekomen365List" class="rekomen365-list"></div>
+    </section>
 
-
-
-
-
-<div class="suka365-box">
-
-
-<h3 class="suka365-title">
-Rekomendasi Pilihan Untuk Kamu
-</h3>
-
-
-<div id="suka365List" class="suka365-list"></div>
-
-
-</div>
-
-
-
-<div class="rekomen365-box">
-
-
-<h3 class="rekomen365-title">
-Aplikasi & Layanan Lainnya
-</h3>
-
-
-<div id="rekomen365List" class="rekomen365-list"></div>
-
-
-</div>
-
-
-
-
-
-
-
-
-
-
-
+</main>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 /* FIREBASE */
 const firebaseConfig = {
-apiKey:"AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
-authDomain:"users-96dc5.firebaseapp.com",
-databaseURL:"https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
-projectId:"users-96dc5"
+    apiKey:"AIzaSyDkkrmYKIh6hejmTWf3acvLVImIAMOMNKU",
+    authDomain:"users-96dc5.firebaseapp.com",
+    databaseURL:"https://users-96dc5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:"users-96dc5"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -482,166 +592,123 @@ const voucherList = document.getElementById("voucherList");
 /* =========================
    TOP UP APLIKASI (SUKA)
 ========================= */
-const sukaRef = ref(db,"Top-up_aplikasi");
+onValue(ref(db, "Top-up_aplikasi"), (snap) => {
+    suka365List.innerHTML = "";
+    snap.forEach((child) => {
+        const g = child.val() || {};
+        const key = child.key;
 
-onValue(sukaRef,(snap)=>{
-
-suka365List.innerHTML = "";
-
-snap.forEach((child)=>{
-
-const g = child.val();
-const key = child.key;
-
-suka365List.innerHTML += `
-<div class="suka365-item" onclick="openSuka365('${key}')">
-
-<img src="${g.logoAplikasi || ""}" 
-onerror="this.style.display='none'">
-
-<div class="suka365-name">
-${g.nama || g.aplikasi || key}
-</div>
-
-</div>
-`;
-
-});
-
-});
-
-window.openSuka365 = (key)=>{
-location.href = `../halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
-};
-
-
-/* =========================
-   MOBILE + REKOMENDASI
-========================= */
-const mobileRef = ref(db,"Top-up game-Mobile");
-
-onValue(mobileRef,(snap)=>{
-
-let arr = [];
-
-snap.forEach((child)=>{
-arr.push({id:child.key,...child.val()});
-});
-
-/* render 2 section */
-renderRekomen365(arr);
-renderVoucher(arr);
-
-});
-
-
-/* =========================
-   REKOMENDASI 365
-========================= */
-function renderRekomen365(data){
-
-rekomen365List.innerHTML = "";
-
-data.forEach(g=>{
-
-const id = g.id;
-
-rekomen365List.innerHTML += `
-<div class="rekomen365-item" onclick="openRekomen365('${id}')">
-
-<img src="${g.thumbnail || ""}">
-
-<div class="rekomen365-name">
-${
-    (g.nama || "-")
-    .split(" ")
-    .slice(0,5)
-    .join(" ")
-    +
-    ((g.nama || "").split(" ").length > 5 ? "..." : "")
-}
-</div>
-
-</div>
-`;
-
-});
-
-}
-
-window.openRekomen365 = (id)=>{
-location.href = "Halaman_mobile.html?id=" + id;
-};
-
-
-/* =========================
-   VOUCHER
-========================= */
-window.openMobile = (id)=>{
-    location.href = "Halaman_mobile.html?id=" + id;
-};
-
-function renderVoucher(data){
-
-    voucherList.innerHTML = "";
-
-    data.forEach(g=>{
-
-        if(g.kategori !== "Voucher") return;
-
-        voucherList.innerHTML += `
-
-        <div class="voucher-card" onclick="openMobile('${g.id}')">
-
-            <div class="voucher-pattern"></div>
-
-            <div class="voucher-header">
-
-                <img class="voucher-logo"
-                     src="${g.thumbnail || ''}"
-                     onerror="this.style.display='none'">
-
-                <div class="voucher-type">
-                    Voucher Digital
-                </div>
-
+        suka365List.innerHTML += `
+            <div class="suka365-item" onclick="openSuka365('${key}')">
+                <img src="${g.logoAplikasi || ""}" onerror="this.style.display='none'" alt="${g.nama || key}">
+                <div class="suka365-name">${g.nama || g.aplikasi || key}</div>
             </div>
-
-            <div class="voucher-title">
-                ${g.nama || ''}
-            </div>
-
-            <div class="voucher-footer">
-
-                <img src="../assets/gip/Verified.gif">
-
-                Voucher
-
-            </div>
-
-        </div>
-
         `;
+    });
+});
 
+window.openSuka365 = (key) => {
+    location.href = `../halaman_menu_coin.html?app=${encodeURIComponent(key)}`;
+};
+
+/* =========================
+   MOBILE + REKOMENDASI + VOUCHER
+========================= */
+onValue(ref(db, "Top-up game-Mobile"), (snap) => {
+    const arr = [];
+    snap.forEach((child) => {
+        arr.push({ id: child.key, ...child.val() });
     });
 
+    renderRekomen365(arr);
+    renderVoucher(arr);
+});
+
+function renderRekomen365(data){
+    rekomen365List.innerHTML = "";
+    data.forEach((g) => {
+        const id = g.id;
+        const nama = g.nama || "-";
+        const pendek = nama.split(" ").slice(0, 5).join(" ") + (nama.split(" ").length > 5 ? "..." : "");
+
+        rekomen365List.innerHTML += `
+            <div class="rekomen365-item" onclick="openRekomen365('${id}')">
+                <img src="${g.thumbnail || ""}" onerror="this.style.display='none'" alt="${nama}">
+                <div class="rekomen365-name">${pendek}</div>
+            </div>
+        `;
+    });
 }
-</script>
 
+window.openRekomen365 = (id) => {
+    location.href = "Halaman_mobile.html?id=" + encodeURIComponent(id);
+};
 
+window.openMobile = (id) => {
+    location.href = "Halaman_mobile.html?id=" + encodeURIComponent(id);
+};
 
+function formatSerial(id){
+    const clean = String(id || "VCH").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    return "TGO-" + (clean.slice(-8) || "2026TOPUP");
+}
 
+function renderVoucher(data){
+    voucherList.innerHTML = "";
 
+    const vouchers = data.filter((g) => g.kategori === "Voucher");
 
+    if (!vouchers.length) {
+        voucherList.innerHTML = `<div class="voucher-empty">Belum ada voucher tersedia saat ini.</div>`;
+        return;
+    }
 
+    vouchers.forEach((g) => {
+        const nama = g.nama || "Voucher Top Up";
+        const serial = formatSerial(g.id);
 
+        voucherList.innerHTML += `
+            <div class="voucher-card" onclick="openMobile('${g.id}')">
+                <div class="voucher-pattern"></div>
 
+                <div class="voucher-main">
+                    <div class="voucher-header">
+                        <div class="voucher-brand">
+                            <img class="voucher-logo" src="${g.thumbnail || ""}" onerror="this.style.display='none'" alt="${nama}">
+                            <div>
+                                <div class="voucher-issuer">TigoHost Voucher</div>
+                                <div style="font-size:12px;font-weight:700;">Top Up Voucher</div>
+                            </div>
+                        </div>
+                        <span class="voucher-type">Digital Pass</span>
+                    </div>
 
+                    <div>
+                        <div class="voucher-title">${nama}</div>
+                        <div class="voucher-serial">
+                            <i class="fa-solid fa-barcode"></i> ${serial}
+                        </div>
+                    </div>
 
+                    <div class="voucher-footer">
+                        <span class="voucher-verified">
+                            <img src="../assets/gip/Verified.gif" onerror="this.style.display='none'" alt="Verified">
+                            Terverifikasi Instan
+                        </span>
+                        <span>Voucher</span>
+                    </div>
+                </div>
 
-
-
+                <div class="voucher-stub">
+                    <span class="voucher-stub-label">VOUCHER</span>
+                    <span class="voucher-stub-cta">Klaim</span>
+                </div>
+            </div>
+        `;
+    });
+}
 </script>
 
 </body>
 </html>
+

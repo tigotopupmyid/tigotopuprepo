@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -7,6 +6,7 @@
 
 <!-- VIEWPORT -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080d2c">
 
 <!-- TITLE -->
 <title>Daftar Akun Top Up - PT Agency Tigohost Indonesia</title>
@@ -85,6 +85,10 @@ div {
     -webkit-tap-highlight-color: transparent;
 }
 
+html {
+    min-height: 100%;
+}
+
 body {
     user-select: none;
     -webkit-user-select: none;
@@ -104,6 +108,7 @@ select {
 /* BACKGROUND */
 
 body {
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
 
@@ -114,24 +119,18 @@ body {
     padding: 25px 15px;
 
     background-color: #080d2c;
-
     background-image:
-        radial-gradient(
-            ellipse at 15% 5%,
-            rgba(92,39,254,.22),
-            transparent 40%
-        ),
-        radial-gradient(
-            ellipse at 90% 85%,
-            rgba(114,65,255,.16),
-            transparent 40%
-        ),
         linear-gradient(
             135deg,
-            #080d2c,
-            #111438 55%,
-            #090e2c
-        );
+            rgba(8,13,44,.52),
+            rgba(17,20,56,.44) 55%,
+            rgba(9,14,44,.56)
+        ),
+        url("assets/images/tigohosttop-up.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
     color: #fff;
     overflow-x: hidden;
@@ -163,9 +162,10 @@ body::before {
         black,
         transparent 90%
     );
+    z-index: 0;
 }
 
-/* CARD */
+/* CARD (TRANSPARAN + TEKS JELAS) */
 
 .card {
     position: relative;
@@ -177,16 +177,19 @@ body::before {
 
     background: linear-gradient(
         160deg,
-        rgba(19,25,68,.97),
-        rgba(8,13,42,.98)
+        rgba(12,18,52,.54),
+        rgba(8,13,42,.64)
     );
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 
-    border: 1px solid rgba(151,128,255,.20);
+    border: 1px solid rgba(182,166,255,.28);
     border-radius: 27px;
 
     box-shadow:
         0 25px 80px rgba(0,0,0,.45),
-        0 0 40px rgba(92,39,254,.10);
+        0 0 40px rgba(92,39,254,.14),
+        inset 0 1px 0 rgba(255,255,255,.14);
 
     overflow: hidden;
     z-index: 1;
@@ -206,7 +209,7 @@ body::before {
 
     border-radius: 50%;
 
-    background: rgba(92,39,254,.13);
+    background: rgba(92,39,254,.14);
     filter: blur(60px);
 
     pointer-events: none;
@@ -224,7 +227,7 @@ body::before {
 
     border-radius: 50%;
 
-    background: rgba(115,76,255,.12);
+    background: rgba(115,76,255,.13);
     filter: blur(60px);
 
     pointer-events: none;
@@ -249,8 +252,8 @@ body::before {
 
     padding: 5px;
 
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.20);
 
     box-shadow: 0 8px 30px rgba(92,39,254,.25);
 }
@@ -264,17 +267,19 @@ body::before {
     font-weight: 700;
 
     letter-spacing: -.5px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.55);
 }
 
 .logo p {
     margin-top: 8px;
 
-    color: #a7afd2;
+    color: #dbe1f7;
 
     font-size: 11px;
     font-weight: 400;
 
     line-height: 1.9;
+    text-shadow: 0 1px 6px rgba(0,0,0,.55);
 }
 
 /* DIVIDER */
@@ -288,7 +293,7 @@ body::before {
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(156,139,255,.3),
+        rgba(176,162,255,.45),
         transparent
     );
 
@@ -309,10 +314,11 @@ body::before {
 
     margin-bottom: 9px;
 
-    color: #e3e5f7;
+    color: #f3f5ff;
 
     font-size: 13px;
     font-weight: 500;
+    text-shadow: 0 1px 6px rgba(0,0,0,.5);
 }
 
 .input-wrapper {
@@ -325,9 +331,9 @@ body::before {
 
     padding: 0 45px 0 16px;
 
-    background: rgba(255,255,255,.09);
+    background: rgba(8,13,42,.58);
 
-    border: 1px solid rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
     border-radius: 12px;
 
     outline: none;
@@ -341,15 +347,26 @@ body::before {
 }
 
 .form-group input::placeholder {
-    color: #858eae;
+    color: #b7c0e0;
 }
 
 .form-group input:focus {
-    background: rgba(92,39,254,.12);
+    background: rgba(15,21,62,.72);
 
-    border-color: #8059ff;
+    border-color: #9b7dff;
 
-    box-shadow: 0 0 0 3px rgba(92,39,254,.12);
+    box-shadow: 0 0 0 3px rgba(92,39,254,.22);
+}
+
+.form-group input.input-error {
+    border-color: #ef4444;
+    background: rgba(127,29,29,.28);
+    box-shadow: 0 0 0 3px rgba(239,68,68,.18);
+}
+
+.form-group input.input-valid {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.16);
 }
 
 .input-icon {
@@ -360,11 +377,79 @@ body::before {
 
     transform: translateY(-50%);
 
-    color: #9ba5c9;
+    color: #cfd6f2;
 
     font-size: 15px;
 
     pointer-events: none;
+}
+
+/* PREFIX +62 WHATSAPP */
+
+.phone-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.phone-prefix {
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    bottom: 1px;
+    width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: rgba(92,39,254,.22);
+    border-right: 1px solid rgba(255,255,255,.16);
+    border-radius: 11px 0 0 11px;
+    color: #f3f5ff;
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.phone-wrapper input {
+    padding-left: 72px;
+}
+
+/* PESAN VALIDASI DI BAWAH FORM */
+
+.field-hint {
+    display: none;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 7px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.field-hint.show {
+    display: flex;
+}
+
+.field-hint.error {
+    color: #fecaca;
+    background: rgba(239,68,68,.18);
+    border: 1px solid rgba(239,68,68,.38);
+}
+
+.field-hint.success {
+    color: #bbf7d0;
+    background: rgba(34,197,94,.16);
+    border: 1px solid rgba(34,197,94,.36);
+}
+
+.field-hint i {
+    margin-top: 2px;
+    font-size: 12px;
+    flex-shrink: 0;
 }
 
 /* BUTTON */
@@ -398,22 +483,27 @@ body::before {
     cursor: pointer;
 
     box-shadow:
-        0 7px 22px rgba(92,39,254,.30),
-        inset 0 1px 0 rgba(255,255,255,.2);
+        0 7px 22px rgba(92,39,254,.38),
+        inset 0 1px 0 rgba(255,255,255,.25);
 
     transition: .25s;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
     filter: brightness(1.12);
 
     transform: translateY(-2px);
 
-    box-shadow: 0 10px 28px rgba(92,39,254,.40);
+    box-shadow: 0 10px 28px rgba(92,39,254,.48);
 }
 
-.btn:active {
+.btn:active:not(:disabled) {
     transform: scale(.98);
+}
+
+.btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
 }
 
 /* LOGIN LINK */
@@ -426,13 +516,14 @@ body::before {
 
     margin-top: 25px;
 
-    color: #a4adce;
+    color: #dce2f8;
 
     font-size: 12px;
+    text-shadow: 0 1px 6px rgba(0,0,0,.55);
 }
 
 .login a {
-    color: #a58aff;
+    color: #c5b4ff;
 
     text-decoration: none;
 
@@ -447,6 +538,74 @@ body::before {
     color: #fff;
 }
 
+/* NOTIFIKASI TOAST */
+
+.show-notif {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(-120px);
+    opacity: 0;
+
+    transition: .35s;
+    z-index: 999999;
+    pointer-events: none;
+    width: calc(100% - 24px);
+    max-width: 380px;
+}
+
+.show-notif.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.show-notif-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 16px;
+    background: rgba(255,255,255,.97);
+    border-radius: 15px;
+
+    box-shadow: 0 12px 32px rgba(0,0,0,.35);
+}
+
+.show-notif-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 16px;
+    background: #0c85ff;
+    color: white;
+}
+
+.show-notif-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1f2937;
+    line-height: 1.45;
+}
+
+.show-notif.success .show-notif-icon {
+    background: #16a34a;
+}
+
+.show-notif.error .show-notif-icon {
+    background: #ef4444;
+}
+
+.show-notif.warning .show-notif-icon {
+    background: #f59e0b;
+}
+
 /* RESPONSIVE */
 
 @media(max-width: 480px) {
@@ -454,6 +613,7 @@ body::before {
     body {
         align-items: center;
         padding: 15px 12px;
+        background-attachment: scroll;
     }
 
     .card {
@@ -528,7 +688,7 @@ body::before {
 
     <div class="form-group">
 
-        <label>Email</label>
+        <label for="email">Email</label>
 
         <div class="input-wrapper">
 
@@ -542,13 +702,18 @@ body::before {
 
         </div>
 
+        <div id="emailHint" class="field-hint">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="emailHintText"></span>
+        </div>
+
     </div>
 
     <!-- PASSWORD -->
 
     <div class="form-group">
 
-        <label>Password</label>
+        <label for="password">Password</label>
 
         <div class="input-wrapper">
 
@@ -564,22 +729,56 @@ body::before {
 
     </div>
 
-    <!-- WHATSAPP -->
+    <!-- ULANGI PASSWORD -->
 
     <div class="form-group">
 
-        <label>Nomor WhatsApp (Aktif)</label>
+        <label for="confirmPassword">Ulangi Password</label>
 
         <div class="input-wrapper">
 
             <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Masukkan ulang password akun"
+                autocomplete="new-password">
+
+            <i class="fa-solid fa-lock input-icon"></i>
+
+        </div>
+
+        <div id="passwordHint" class="field-hint">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="passwordHintText"></span>
+        </div>
+
+    </div>
+
+    <!-- WHATSAPP -->
+
+    <div class="form-group">
+
+        <label for="whatsapp">Nomor WhatsApp (Aktif)</label>
+
+        <div class="input-wrapper phone-wrapper">
+
+            <span class="phone-prefix">+62</span>
+
+            <input
                 type="tel"
                 id="whatsapp"
-                placeholder="08xxxxxxxxxx"
-                autocomplete="tel">
+                placeholder="812xxxxxxxx"
+                inputmode="numeric"
+                maxlength="13"
+                autocomplete="tel-national">
 
             <i class="fa-brands fa-whatsapp input-icon"></i>
 
+        </div>
+
+        <div id="waHint" class="field-hint">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="waHintText"></span>
         </div>
 
     </div>
@@ -606,6 +805,17 @@ body::before {
 
     </div>
 
+</div>
+
+<div id="showNotif" class="show-notif">
+    <div class="show-notif-box">
+        <div id="showNotifIcon" class="show-notif-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div id="showNotifText" class="show-notif-text">
+            Pesan
+        </div>
+    </div>
 </div>
 
 <script type="module">
@@ -636,54 +846,295 @@ new URLSearchParams(
     location.search
 ).get("redirect");
 
-document
-.getElementById("btnDaftar")
-.onclick = async ()=>{
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+const waInput = document.getElementById("whatsapp");
+const btnDaftar = document.getElementById("btnDaftar");
 
-    const email =
-    document.getElementById("email")
-    .value.trim();
+const emailHint = document.getElementById("emailHint");
+const emailHintText = document.getElementById("emailHintText");
+const passwordHint = document.getElementById("passwordHint");
+const passwordHintText = document.getElementById("passwordHintText");
+const waHint = document.getElementById("waHint");
+const waHintText = document.getElementById("waHintText");
 
-    const password =
-    document.getElementById("password")
-    .value.trim();
+function showNotif(text, type = "success") {
+    const notif = document.getElementById("showNotif");
+    const icon = document.getElementById("showNotifIcon");
+    const txt = document.getElementById("showNotifText");
 
-    const whatsapp =
-    document.getElementById("whatsapp")
-    .value.trim();
+    txt.textContent = text;
+    notif.className = "show-notif " + type + " show";
 
-    if(!email){
-        alert("Email wajib diisi.");
-        return;
+    if (type === "success") {
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+    } else if (type === "error") {
+        icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    } else {
+        icon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
     }
 
-    if(!password){
-        alert("Password wajib diisi.");
-        return;
+    clearTimeout(window.notifTimer);
+    window.notifTimer = setTimeout(() => {
+        notif.classList.remove("show");
+    }, 3200);
+}
+
+function setHint(el, textEl, inputEl, type, message) {
+    el.className = "field-hint";
+    inputEl.classList.remove("input-error", "input-valid");
+
+    if (!message) return;
+
+    textEl.textContent = message;
+    el.classList.add("show", type);
+
+    const icon = el.querySelector("i");
+    if (icon) {
+        icon.className = type === "success"
+            ? "fa-solid fa-circle-check"
+            : "fa-solid fa-circle-exclamation";
     }
 
-    if(!whatsapp){
-        alert("Nomor WhatsApp wajib diisi.");
-        return;
-    }
+    inputEl.classList.add(type === "success" ? "input-valid" : "input-error");
+}
 
-    try{
+function validatePasswordMatch(showWhenEmpty = false) {
+    const pass = passwordInput.value;
+    const confirmPass = confirmPasswordInput.value;
 
-        const usersid =
-        "USR" + Date.now();
-
-        const cek =
-        await get(
-            ref(
-                db,
-                `users_topup/${usersid}`
-            )
-        );
-
-        if(cek.exists()){
-            alert(
-                "Silakan coba lagi."
+    if (!confirmPass) {
+        if (showWhenEmpty) {
+            setHint(
+                passwordHint,
+                passwordHintText,
+                confirmPasswordInput,
+                "error",
+                "Ulangi password wajib diisi untuk konfirmasi keamanan akun."
             );
+        } else {
+            setHint(passwordHint, passwordHintText, confirmPasswordInput, "", "");
+        }
+        return false;
+    }
+
+    if (pass !== confirmPass) {
+        setHint(
+            passwordHint,
+            passwordHintText,
+            confirmPasswordInput,
+            "error",
+            "Password tidak sama. Pastikan Ulangi Password sama persis dengan Password pertama."
+        );
+        return false;
+    }
+
+    setHint(
+        passwordHint,
+        passwordHintText,
+        confirmPasswordInput,
+        "success",
+        "Password sudah cocok."
+    );
+    return true;
+}
+
+function normalizeWaNumber(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (digits.startsWith("62")) {
+        digits = digits.slice(2);
+    }
+    while (digits.startsWith("0")) {
+        digits = digits.slice(1);
+    }
+    return digits;
+}
+
+function validateWa(digits, showWhenEmpty = false) {
+    if (!digits) {
+        if (showWhenEmpty) {
+            setHint(
+                waHint,
+                waHintText,
+                waInput,
+                "error",
+                "Nomor WhatsApp wajib diisi menggunakan nomor Indonesia aktif (+62)."
+            );
+        } else {
+            setHint(waHint, waHintText, waInput, "", "");
+        }
+        return false;
+    }
+
+    if (!digits.startsWith("8")) {
+        setHint(
+            waHint,
+            waHintText,
+            waInput,
+            "error",
+            "Format tidak sesuai. Nomor WhatsApp Indonesia setelah +62 harus diawali angka 8 (contoh: 812xxxxxxxx)."
+        );
+        return false;
+    }
+
+    if (digits.length < 9) {
+        setHint(
+            waHint,
+            waHintText,
+            waInput,
+            "error",
+            `Nomor WhatsApp wajib lengkap (${digits.length} digit). Masukkan 9–13 digit angka Indonesia setelah +62.`
+        );
+        return false;
+    }
+
+    if (digits.length > 13) {
+        setHint(
+            waHint,
+            waHintText,
+            waInput,
+            "error",
+            "Nomor WhatsApp terlalu panjang. Maksimal 13 digit angka setelah +62."
+        );
+        return false;
+    }
+
+    setHint(
+        waHint,
+        waHintText,
+        waInput,
+        "success",
+        `Format nomor valid: +62${digits}`
+    );
+    return true;
+}
+
+passwordInput.addEventListener("input", () => {
+    if (confirmPasswordInput.value) {
+        validatePasswordMatch(false);
+    }
+});
+
+confirmPasswordInput.addEventListener("input", () => {
+    validatePasswordMatch(false);
+});
+
+confirmPasswordInput.addEventListener("blur", () => {
+    if (confirmPasswordInput.value) {
+        validatePasswordMatch(false);
+    }
+});
+
+waInput.addEventListener("input", () => {
+    const cleaned = normalizeWaNumber(waInput.value).slice(0, 13);
+    if (waInput.value !== cleaned) {
+        waInput.value = cleaned;
+    }
+    validateWa(cleaned, false);
+});
+
+waInput.addEventListener("blur", () => {
+    const cleaned = normalizeWaNumber(waInput.value);
+    if (cleaned) {
+        validateWa(cleaned, false);
+    }
+});
+
+emailInput.addEventListener("input", () => {
+    setHint(emailHint, emailHintText, emailInput, "", "");
+});
+
+btnDaftar.onclick = async () => {
+
+    const email = emailInput.value.trim();
+    const emailLower = email.toLowerCase();
+    const password = passwordInput.value.trim();
+    const confirmPassword = confirmPasswordInput.value.trim();
+    const waDigits = normalizeWaNumber(waInput.value);
+
+    waInput.value = waDigits;
+
+    if (!email) {
+        setHint(emailHint, emailHintText, emailInput, "error", "Alamat email wajib diisi.");
+        showNotif("Email wajib diisi.", "warning");
+        emailInput.focus();
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        setHint(emailHint, emailHintText, emailInput, "error", "Format email tidak valid. Contoh: nama@domain.com");
+        showNotif("Format email tidak valid.", "warning");
+        emailInput.focus();
+        return;
+    }
+
+    if (!password) {
+        showNotif("Password wajib diisi.", "warning");
+        passwordInput.focus();
+        return;
+    }
+
+    if (!confirmPassword) {
+        validatePasswordMatch(true);
+        showNotif("Ulangi password wajib diisi.", "warning");
+        confirmPasswordInput.focus();
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        validatePasswordMatch(true);
+        showNotif("Password dan ulangi password tidak sama.", "error");
+        confirmPasswordInput.focus();
+        return;
+    }
+
+    if (!validateWa(waDigits, true)) {
+        showNotif("Nomor WhatsApp belum sesuai format Indonesia (+62).", "warning");
+        waInput.focus();
+        return;
+    }
+
+    const whatsapp = "+62" + waDigits;
+
+    btnDaftar.disabled = true;
+    btnDaftar.textContent = "Memproses...";
+
+    try {
+
+        // CEK EMAIL SUDAH TERDAFTAR ATAU BELUM
+        const allUsersSnap = await get(ref(db, "users_topup"));
+        if (allUsersSnap.exists()) {
+            const users = allUsersSnap.val();
+            const isEmailUsed = Object.values(users).some(
+                (u) => u && typeof u.email === "string" && u.email.trim().toLowerCase() === emailLower
+            );
+
+            if (isEmailUsed) {
+                setHint(
+                    emailHint,
+                    emailHintText,
+                    emailInput,
+                    "error",
+                    "Email ini sudah terdaftar. Pendaftaran ditolak, silakan gunakan email lain atau masuk ke akun Anda."
+                );
+                showNotif("Email sudah digunakan. Pendaftaran ditolak.", "error");
+                emailInput.focus();
+                btnDaftar.disabled = false;
+                btnDaftar.textContent = "Daftar Sekarang";
+                return;
+            }
+        }
+
+        const usersid = "USR" + Date.now();
+
+        const cek = await get(ref(db, `users_topup/${usersid}`));
+
+        if (cek.exists()) {
+            showNotif("Terjadi kendala ID. Silakan coba lagi.", "warning");
+            btnDaftar.disabled = false;
+            btnDaftar.textContent = "Daftar Sekarang";
             return;
         }
 
@@ -693,56 +1144,37 @@ document
             password,
             whatsapp,
             profil:
-            "https://ui-avatars.com/api/?name=" +
-            encodeURIComponent(
-                email.charAt(0)
-            ),
+                "https://ui-avatars.com/api/?name=" +
+                encodeURIComponent(email.charAt(0)),
 
             fotoSampul:
-            "https://res.cloudinary.com/yiqzinpc/image/upload/f_auto,q_auto:eco,w_1080,c_limit/v1789662371/qay6yoe39ceqacazcma5.jpg",
+                "https://res.cloudinary.com/yiqzinpc/image/upload/f_auto,q_auto:eco,w_1080,c_limit/v1789662371/qay6yoe39ceqacazcma5.jpg",
 
-            saldo:0,
-            dibuatPada:Date.now()
+            saldo: 0,
+            dibuatPada: Date.now()
         };
 
-        await set(
-            ref(
-                db,
-                `users_topup/${usersid}`
-            ),
-            dataUser
-        );
+        await set(ref(db, `users_topup/${usersid}`), dataUser);
 
-        localStorage.setItem(
-            "usersid",
-            usersid
-        );
+        localStorage.setItem("usersid", usersid);
+        localStorage.setItem("user_topup", JSON.stringify(dataUser));
 
-        localStorage.setItem(
-            "user_topup",
-            JSON.stringify(
-                dataUser
-            )
-        );
+        showNotif("Pendaftaran berhasil! Mengalihkan...", "success");
 
-        alert(
-            "Pendaftaran berhasil."
-        );
+        setTimeout(() => {
+            if (redirect) {
+                location.href = decodeURIComponent(redirect);
+            } else {
+                location.href = "index.html";
+            }
+        }, 900);
 
-        if(redirect){
-            location.href =
-            decodeURIComponent(
-                redirect
-            );
-        }else{
-            location.href =
-            "index.html";
-        }
-
-    }catch(err){
+    } catch (err) {
 
         console.error(err);
-        alert(err.message);
+        showNotif(err.message || "Gagal mendaftar. Silakan coba lagi.", "error");
+        btnDaftar.disabled = false;
+        btnDaftar.textContent = "Daftar Sekarang";
 
     }
 
@@ -750,34 +1182,31 @@ document
 
 // PROTEKSI
 
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("copy",e=>e.preventDefault());
-document.addEventListener("cut",e=>e.preventDefault());
-document.addEventListener("selectstart",e=>e.preventDefault());
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("copy", e => e.preventDefault());
+document.addEventListener("cut", e => e.preventDefault());
+document.addEventListener("selectstart", e => e.preventDefault());
 
-document.addEventListener("dragstart",e=>{
-    if(e.target.tagName==="IMG")e.preventDefault();
+document.addEventListener("dragstart", e => {
+    if (e.target.tagName === "IMG") e.preventDefault();
 });
 
-document.addEventListener("keydown",e=>{
-    if(
-        (e.ctrlKey&&["s","u","c"].includes(e.key.toLowerCase()))
-        ||e.key==="F12"
-    )e.preventDefault();
+document.addEventListener("keydown", e => {
+    if (
+        (e.ctrlKey && ["s", "u", "c"].includes(e.key.toLowerCase()))
+        || e.key === "F12"
+    ) e.preventDefault();
 });
 
-let lastTouch=0;
+let lastTouch = 0;
 
-document.addEventListener("touchend",e=>{
-    let now=Date.now();
+document.addEventListener("touchend", e => {
+    let now = Date.now();
+    if (now - lastTouch < 300) e.preventDefault();
+    lastTouch = now;
+}, { passive: false });
 
-    if(now-lastTouch<300)e.preventDefault();
-
-    lastTouch=now;
-
-},{passive:false});
-
-document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("gesturestart", e => e.preventDefault());
 
 // PROTEKSI
 
@@ -785,3 +1214,4 @@ document.addEventListener("gesturestart",e=>e.preventDefault());
 
 </body>
 </html>
+
