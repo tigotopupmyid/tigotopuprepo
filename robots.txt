@@ -19,4 +19,4 @@ Disallow: /Data&Verifikasi.html
 Disallow: /dumy.html
 Disallow: /404.html
 
-Sitemap: https://topup.my.id/sitemap.xml
+Sitemap: https://tigotopup.my.id/sitemap.xml
