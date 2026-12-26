@@ -2,10 +2,21 @@ User-agent: *
 Allow: /
 
 Disallow: /ADMIN_TOPUP/
-Disallow: /assets/
+Disallow: /checkout.html
+Disallow: /Checkout_game.html
+Disallow: /Checkout_game_mobile.html
+Disallow: /Halaman_Pembayaran.html
+Disallow: /Menu_pembayaran_mobile.html
+Disallow: /History_topup_saya.html
 Disallow: /profil_saya.html
+Disallow: /edit_profil.html
 Disallow: /keamanan_akun.html
+Disallow: /isi_saldo_topup.html
+Disallow: /notifikasi.html
 Disallow: /riwayat_bonus.html
 Disallow: /status-users.html
+Disallow: /Data&Verifikasi.html
+Disallow: /dumy.html
+Disallow: /404.html
 
-Sitemap: https://tigotopup.my.id/sitemap.xml
+Sitemap: https://topup.my.id/sitemap.xml

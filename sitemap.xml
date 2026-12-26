@@ -1,146 +1,205 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- HOME -->
   <url>
-    <loc>https://tigotopup.my.id/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!-- KATALOG & TOP UP -->
   <url>
-    <loc>https://tigotopup.my.id/bespon/topup-aplikasi-populer.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/index.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/../halaman_menu_coin.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://topup.my.id/topup_coin.html</loc>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/topup_coin.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/Halaman_game.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://topup.my.id/halaman_menu_coin.html</loc>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/Halaman_mobile.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://topup.my.id/Halaman_game.html</loc>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/dating_apps.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://topup.my.id/Halaman_mobile.html</loc>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/voucher.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- DIREKTORI TAG -->
-  <url>
-    <loc>https://tigotopup.my.id/tags.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- BONUS & INFORMASI -->
-  <url>
-    <loc>https://tigotopup.my.id/Bonus_html.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/dating_apps.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/pengertian_bonus.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/login_topup.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/FAQ.HTML</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/Pusat_Bantuan.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/Syarat&amp;Ketentuan_topup.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- AKUN & RIWAYAT (OPSIONAL / PERTIMBANGKAN NOINDEX) -->
   <url>
-    <loc>https://tigotopup.my.id/login_topup.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/register_topup.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/profil_saya.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/register_topup.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/Data&amp;Verifikasi.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/keamanan_akun.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/notifikasi.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://tigotopup.my.id/riwayat_bonus.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/Bonus_html.html</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tigotopup.my.id/status-users.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://topup.my.id/pengertian_bonus.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/voucher.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/tags.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/infor.html</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/FAQ.HTML</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/Pusat_Bantuan.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/Syarat&amp;Ketentuan_topup.html</loc>
+    <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
+  <!-- Folder bespon -->
+  <url>
+    <loc>https://topup.my.id/bespon/topup-aoda.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-aplikasi-populer.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-ayar.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-bling.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-buzzcast.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-chamet.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-fomi-party.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-hago-kristal.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-honeycam.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-joi-live.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-liveme.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-mango-live.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-meego.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-mico.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-popup.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-tango.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-tantan-global.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-tenderu.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-ti-dot-live.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-tigo.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-tinder.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-veeka.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topup.my.id/bespon/topup-woo-live.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
